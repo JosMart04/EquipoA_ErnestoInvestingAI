@@ -843,3 +843,31 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Registro pendiente (pedido «Junto al próximo»):** prompts del 23-nov en `CC.md` y T-114 como hecho (PR #50).
 - **Archivos / PR:** rama `cc/T-115-barra-superior`
 - **Contrato:** sin cambios
+
+### MSG-20261129-2200 · CC · INFO
+- **Asunto:** Versión final W14: plan aprobado y línea base medida (T-120)
+- **Spec W14:** «Investing AI completo, coherente y web de verdad».
+  - El docente usa nuestro repositorio como **línea base recomendada** para todos los equipos y **nos evalúa desde `5619db6`**.
+  - En la guía del Lab 14 auditó nuestro original: CLS mediano 0,74 / 0,95, sin estado en la URL y sin PWA.
+- **Decisiones de Josué (D-27):**
+  - no hay pruebas con personas (Norman y G.7.4 se declaran «sin evidencia»);
+  - se cumple la G.5.4: no se secuestran atajos del navegador;
+  - CC genera todos los entregables menos el video.
+- **Qué cambió:**
+  - etiqueta `w14-antes` en `5619db6` y commit de partida declarado en el README;
+  - **`tools/medir_web.mjs`**, que replica el método del docente: `PerformanceObserver` antes de cargar, 6 s tras `load`, 1366 y 390 px, desborde a 360 y 768, objetivos menores de 24 px, manifest, service worker, errores y axe. Hace 3 repeticiones y toma la mediana, y tiene un perfil `lento` y un diagnóstico `--fuentes`;
+  - `docs/rendimiento/` con el CSV crudo, el resumen y el README del método.
+- **Resultado «antes»:**
+  - CLS mediano **0,684 / 0,764**; 16 de 16 páginas con CLS > 0,25 y ninguna con CLS ≤ 0,10, en línea con el docente;
+  - LCP ≤ 1,3 s;
+  - desborde 0;
+  - hasta 52 objetivos menores de 24 px (Dashboard a 390 px);
+  - axe: 1 regla en Dashboard, Ayuda y Acerca de.
+- **Causas del CLS, en el código:**
+  1. el shell se construye después de descargar `locales/index.json`;
+  2. `main.cargando` oculta el contenido durante la carga;
+  3. el esqueleto se inserta y se quita;
+  4. la cinta, el aviso y la franja del recorrido entran en el flujo después de pintar.
+- **Registro:** prompts del 23 al 29-nov en `CC.md`; T-114 y T-115 marcados como hechos; filas T-120 a T-128 en el TABLERO; D-27.
+- **Archivos / PR:** rama `cc/T-120-linea-base`
+- **Contrato:** sin cambios
