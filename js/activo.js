@@ -41,13 +41,15 @@
   /* ═════════════ Pintado (DOM) ═════════════ */
   const { $ } = comun, esc = EIA.esc, t = (k, p) => EIA.t(k, p), I = (n, c) => EIA.ui.icono(n, c);
   let D = null, elegido = null, rango = "velas", enlazado = false;
+  // Estado de la vista en la URL (Spec W14 G.5.2): ?t= es el recurso (pushState); ?rango= refina (replaceState)
+  const vista = EIA.ruta.vista("activo", { rango: "velas" }, "t");
 
   function pintarControles() {
     $("#sel-activo").innerHTML = D.c10.map(a => `<option value="${esc(a.ticker)}"${a.ticker === elegido ? " selected" : ""}>${esc(t("dashboard.opcion_activo", { ticker: a.ticker, nombre: a.nombre }))}</option>`).join("");
     EIA.ui.segmentado($("#rango"), {
       etiqueta: t("dashboard.rango"), valor: rango,
       opciones: [["velas", t("dashboard.rango_velas", { n: D.c03.fechas.length })], ["1a", t("dashboard.rango_anios", { n: 1 })], ["max", t("dashboard.rango_max")]],
-      alCambiar(v) { rango = v; pintarGrafico(); }
+      alCambiar(v) { rango = v; vista.escribir({ rango }); pintarGrafico(); }
     });
   }
 
@@ -134,11 +136,12 @@
     $("#nota").innerHTML = EIA.textoDatos(nota);
   }
 
-  function elegir(tk, anunciar) {
+  /** nuevo = true cuando la persona elige otro activo (cambio de recurso: nueva entrada de historial). */
+  function elegir(tk, anunciar, nuevo) {
     elegido = tk;
-    EIA.setActivo(tk);
     // La URL refleja el activo: se puede compartir y las migas lo usan como contexto
-    try { const u = new URL(global.location.href); u.searchParams.set("t", tk); global.history.replaceState(null, "", u.pathname.split("/").pop() + u.search); } catch (e) { /* sin historial */ }
+    if (nuevo) EIA.setActivo(tk);
+    EIA.ruta.titulo(tk);
     const a = D.c10.find(x => x.ticker === tk);
     $("#sel-activo").value = tk;
     pintarCabecera(a); pintarKPIs(a); pintarGrafico(); pintarModelos(); pintarCorrelaciones(); pintarNota();
@@ -149,7 +152,7 @@
     if (enlazado) return;
     enlazado = true;
     const main = $("main");
-    main.addEventListener("change", e => { if (e.target.id === "sel-activo") elegir(e.target.value, true); });
+    main.addEventListener("change", e => { if (e.target.id === "sel-activo") elegir(e.target.value, true, true); });
     main.addEventListener("click", e => {
       const b = e.target.closest("button[data-watch]");
       if (!b) return;
@@ -162,8 +165,11 @@
 
   function pintar(datos) {
     D = datos;
-    const pedido = EIA.activo();
-    if (!elegido || !D.c10.some(a => a.ticker === elegido)) elegido = D.c10.some(a => a.ticker === pedido) ? pedido : D.c10[0].ticker;
+    // La vista sale de la URL en cada pintado (también con Atrás o Adelante); el rango se lee antes de asentar ?t=
+    const r = vista.leer().rango;
+    rango = RANGOS.some(x => x[0] === r) ? r : "velas";
+    elegido = EIA.ruta.activo(D.c10.map(a => a.ticker));
+    vista.escribir({ rango });
     enlazar();
     pintarControles();
     elegir(elegido, false);

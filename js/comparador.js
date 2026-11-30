@@ -36,9 +36,13 @@
   const { $ } = comun, esc = EIA.esc, t = (k, p) => EIA.t(k, p), I = (n, c) => EIA.ui.icono(n, c);
   let D = null, sel = [], periodo = "1a", enlazado = false;
 
-  function guardar() {
+  const PERIODO_POR_DEFECTO = "1a";
+  /** Guarda la selección y la lleva a la URL (Spec W14 G.5.2): ?activos= es el recurso (agregar o quitar uno crea
+      historial: nuevo = true → pushState); ?periodo= refina la vista (replaceState). */
+  function guardar(nuevo) {
     EIA.estado.set("eia_comparador", { activos: sel, periodo });
-    try { const u = new URL(global.location.href); u.searchParams.set("activos", sel.join(",")); global.history.replaceState(null, "", u.pathname.split("/").pop() + u.search); } catch (e) { /* sin historial */ }
+    EIA.ruta.escribir({ activos: sel.join(","), periodo: periodo === PERIODO_POR_DEFECTO ? null : periodo }, { nuevo });
+    EIA.ruta.titulo(EIA.fmt.lista(sel));
   }
 
   function pintarSeleccion() {
@@ -53,7 +57,7 @@
     EIA.ui.segmentado($("#periodo"), {
       etiqueta: t("dashboard.rango"), valor: periodo,
       opciones: PERIODOS.map(p => [p[0], p[2] ? t("dashboard.rango_" + p[2], { n: p[3] }) : t("dashboard.rango_max")]),
-      alCambiar(v) { periodo = v; guardar(); pintarResultados(); }
+      alCambiar(v) { periodo = v; guardar(false); pintarResultados(); }
     });
   }
 
@@ -127,7 +131,7 @@
       const tk = $("#agregar-activo").value;
       if (!tk || sel.length >= MAXIMO) return;
       sel = normalizar(sel.concat([tk]), D.c10.map(a => a.ticker));
-      guardar(); pintarSeleccion(); pintarResultados();
+      guardar(true); pintarSeleccion(); pintarResultados();
       EIA.ui.anunciar(t("comparador.anuncio_agregado", { ticker: tk }));
       const b = $("#btn-agregar"); if (b && !b.disabled) $("#agregar-activo").focus();
     });
@@ -136,7 +140,7 @@
       if (!b) return;
       const tk = b.dataset.quitar;
       sel = sel.filter(x => x !== tk);
-      guardar(); pintarSeleccion(); pintarResultados();
+      guardar(true); pintarSeleccion(); pintarResultados();
       EIA.ui.anunciar(t("comparador.anuncio_quitado", { ticker: tk }));
       const siguiente = $("#seleccion button[data-quitar]") || $("#agregar-activo"); if (siguiente) siguiente.focus();
     });
@@ -144,10 +148,18 @@
 
   function pintar(datos) {
     D = datos;
-    const universo = D.c10.map(a => a.ticker), guardado = EIA.estado.get("eia_comparador") || {};
-    const pedido = deTexto(new URLSearchParams(global.location.search).get("activos"));
-    if (!sel.length) sel = normalizar(pedido.length ? pedido : guardado.activos && guardado.activos.length ? guardado.activos : [EIA.activo() || universo[0], REFERENCIA_BETA], universo);
-    if (guardado.periodo && PERIODOS.some(p => p[0] === guardado.periodo) && !pedido.length) periodo = guardado.periodo;
+    // La vista sale de la URL en cada pintado (también con Atrás o Adelante). Sin parámetros (se llegó desde el menú)
+    // se recupera la última selección guardada; si la URL trae alguno, lo que falta vale lo de por defecto
+    const universo = D.c10.map(a => a.ticker), textoPedido = EIA.ruta.get("activos"), periodoPedido = EIA.ruta.get("periodo");
+    const guardado = textoPedido == null && periodoPedido == null ? (EIA.estado.get("eia_comparador") || {}) : {};
+    const pedido = deTexto(textoPedido), validos = normalizar(pedido, universo, pedido.length);
+    sel = normalizar(validos.length ? validos : guardado.activos && guardado.activos.length ? guardado.activos : [EIA.activo() || universo[0], REFERENCIA_BETA], universo);
+    const per = periodoPedido != null ? periodoPedido : guardado.periodo;
+    periodo = PERIODOS.some(p => p[0] === per) ? per : PERIODO_POR_DEFECTO;
+    // Ruta inválida con salida: se dice qué se omitió y qué se compara en su lugar (no se cae en silencio)
+    const inexistentes = pedido.filter(tk => !universo.includes(tk));
+    if (inexistentes.length) EIA.ui.rutaInvalida(t("ruta.activos_invalidos", { pedido: inexistentes.join(", ").slice(0, 60), lista: EIA.fmt.lista(sel) }));
+    guardar(false);
     enlazar();
     pintarSeleccion();
     pintarResultados();

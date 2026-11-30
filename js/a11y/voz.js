@@ -359,7 +359,7 @@
         const sel = $("#activo"), boton = $(`button[data-ticker="${a.valor}"]`);
         if (sel && Array.from(sel.options).some(o => o.value === a.valor)) { sel.value = a.valor; sel.dispatchEvent(new Event("change", { bubbles: true })); }
         else if (boton) boton.click();
-        else { EIA.setActivo(a.valor); sesion.set(CLAVE, "1"); const u = new URL(global.location.href); u.searchParams.set("t", a.valor); global.location.href = u.pathname + u.search; }
+        else { EIA.setActivo(a.valor, { url: false }); sesion.set(CLAVE, "1"); const u = new URL(global.location.href); u.searchParams.set("t", a.valor); global.location.href = u.pathname + u.search; }
         confirmar(t("voz.ok_activo", { ticker: a.valor })); return;
       }
       case "leer":

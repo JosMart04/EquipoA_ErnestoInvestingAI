@@ -32,7 +32,8 @@
     "si": "是",
     "no": "否",
     "cargando": "正在加载数据…",
-    "reintentar": "重试"
+    "reintentar": "重试",
+    "tabla_region": "表格：{titulo}"
   },
   "nav": {
     "etiqueta": "系统模块",
@@ -140,7 +141,11 @@
     "tour_5_t": "无障碍",
     "tour_5": "文字大小、对比度、朗读、语音命令和摄像头手势。",
     "tour_6_t": "你的账户",
-    "tour_6": "个人资料和风险画像、设置、帮助和致谢。"
+    "tour_6": "个人资料和风险画像、设置、帮助和致谢。",
+    "copiar_enlace": "复制链接",
+    "copiar_enlace_titulo": "复制此视图的链接，包括资产、筛选条件和期间",
+    "enlace_copiado": "链接已复制。打开它的人会看到同样的视图。",
+    "enlace_no_copiado": "无法复制；链接就在地址栏中。"
   },
   "aviso": {
     "profesor": {
@@ -1471,5 +1476,25 @@
     "figma": "Figma 原型",
     "ventana_nueva": "（在新窗口中打开）",
     "aviso": "这不是投资建议：预测具有不确定性。"
+  },
+  "ruta": {
+    "titulo_invalida": "没有找到你要的内容",
+    "activo_invalido": "资产范围中没有“{pedido}”。现在显示 {ticker}。",
+    "nivel_invalido": "没有“{pedido}”这个水平。现在显示 {nivel}。",
+    "ir_dashboard": "前往仪表板",
+    "buscar": "搜索资产",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "已略去资产范围中不存在的项（“{pedido}”）。正在比较 {lista}。"
+  },
+  "pagina404": {
+    "titulo_pagina": "页面未找到 · Ernesto Investing AI",
+    "titulo": "页面未找到",
+    "sub": "此地址不对应系统中的任何页面。",
+    "salidas": "你想去哪里？",
+    "texto": "链接可能拼写有误，或来自网站的旧版本。",
+    "pedida": "请求的地址：",
+    "inicio": "前往仪表板",
+    "buscar": "在系统中搜索",
+    "ayuda": "打开帮助"
   }
 }

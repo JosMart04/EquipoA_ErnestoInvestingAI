@@ -24,7 +24,8 @@
     "si": "Sí",
     "no": "No",
     "cargando": "Cargando datos…",
-    "reintentar": "Reintentar"
+    "reintentar": "Reintentar",
+    "tabla_region": "Tabla: {titulo}"
   },
   "nav": {
     "etiqueta": "Módulos del sistema",
@@ -134,7 +135,11 @@
     "tour_5_t": "Accesibilidad",
     "tour_5": "Tamaño del texto, contraste, lectura en voz alta, comandos de voz y gestos con la cámara.",
     "tour_6_t": "Tu cuenta",
-    "tour_6": "Tu perfil y tu perfil de riesgo, la configuración, la ayuda y los créditos."
+    "tour_6": "Tu perfil y tu perfil de riesgo, la configuración, la ayuda y los créditos.",
+    "copiar_enlace": "Copiar enlace",
+    "copiar_enlace_titulo": "Copiar el enlace de esta vista, con su activo, filtros y periodo",
+    "enlace_copiado": "Enlace copiado. Quien lo abra verá esta misma vista.",
+    "enlace_no_copiado": "No se pudo copiar; el enlace está en la barra de direcciones."
   },
   "aviso": {
     "profesor": {
@@ -1472,5 +1477,25 @@
     "figma": "Prototipo en Figma",
     "ventana_nueva": "(se abre en una ventana nueva)",
     "aviso": "No es asesoría de inversión: las predicciones tienen incertidumbre."
+  },
+  "ruta": {
+    "titulo_invalida": "No encontramos lo que pediste",
+    "activo_invalido": "No existe el activo «{pedido}» en el universo. Se muestra {ticker}.",
+    "nivel_invalido": "No existe el nivel «{pedido}». Se muestra {nivel}.",
+    "ir_dashboard": "Ir al Dashboard",
+    "buscar": "Buscar un activo",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "Se omitió lo que no existe en el universo («{pedido}»). Se comparan {lista}."
+  },
+  "pagina404": {
+    "titulo_pagina": "Página no encontrada · Ernesto Investing AI",
+    "titulo": "Página no encontrada",
+    "sub": "La dirección no corresponde a ninguna página del sistema.",
+    "salidas": "¿Adónde quieres ir?",
+    "texto": "Puede que el enlace esté mal escrito o sea de una versión anterior del sitio.",
+    "pedida": "Dirección pedida:",
+    "inicio": "Ir al Dashboard",
+    "buscar": "Buscar en el sistema",
+    "ayuda": "Ver la Ayuda"
   }
 }

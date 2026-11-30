@@ -32,7 +32,8 @@
     "si": "Ja",
     "no": "Nein",
     "cargando": "Daten werden geladen …",
-    "reintentar": "Erneut versuchen"
+    "reintentar": "Erneut versuchen",
+    "tabla_region": "Tabelle: {titulo}"
   },
   "nav": {
     "etiqueta": "Systemmodule",
@@ -142,7 +143,11 @@
     "tour_5_t": "Barrierefreiheit",
     "tour_5": "Textgröße, Kontrast, Vorlesen, Sprachbefehle und Kameragesten.",
     "tour_6_t": "Ihr Konto",
-    "tour_6": "Ihr Profil und Risikoprofil, Einstellungen, Hilfe und Danksagungen."
+    "tour_6": "Ihr Profil und Risikoprofil, Einstellungen, Hilfe und Danksagungen.",
+    "copiar_enlace": "Link kopieren",
+    "copiar_enlace_titulo": "Den Link zu dieser Ansicht kopieren, mit Wertpapier, Filtern und Zeitraum",
+    "enlace_copiado": "Link kopiert. Wer ihn öffnet, sieht dieselbe Ansicht.",
+    "enlace_no_copiado": "Kopieren nicht möglich; der Link steht in der Adressleiste."
   },
   "aviso": {
     "profesor": {
@@ -1499,5 +1504,25 @@
     "figma": "Prototyp in Figma",
     "ventana_nueva": "(öffnet sich in einem neuen Fenster)",
     "aviso": "Dies ist keine Anlageberatung: Prognosen sind unsicher."
+  },
+  "ruta": {
+    "titulo_invalida": "Wir haben nicht gefunden, was Sie gesucht haben",
+    "activo_invalido": "Das Wertpapier „{pedido}“ gibt es nicht. Angezeigt wird {ticker}.",
+    "nivel_invalido": "Die Stufe „{pedido}“ gibt es nicht. Angezeigt wird {nivel}.",
+    "ir_dashboard": "Zum Dashboard",
+    "buscar": "Wertpapier suchen",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "Was es nicht gibt, wurde ausgelassen („{pedido}“). Verglichen werden {lista}."
+  },
+  "pagina404": {
+    "titulo_pagina": "Seite nicht gefunden · Ernesto Investing AI",
+    "titulo": "Seite nicht gefunden",
+    "sub": "Diese Adresse passt zu keiner Seite des Systems.",
+    "salidas": "Wohin möchten Sie?",
+    "texto": "Der Link ist vielleicht falsch geschrieben oder stammt aus einer älteren Version der Website.",
+    "pedida": "Angefragte Adresse:",
+    "inicio": "Zum Dashboard",
+    "buscar": "Im System suchen",
+    "ayuda": "Hilfe öffnen"
   }
 }

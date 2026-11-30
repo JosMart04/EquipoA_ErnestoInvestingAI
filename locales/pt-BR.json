@@ -32,7 +32,8 @@
     "si": "Sim",
     "no": "Não",
     "cargando": "Carregando dados…",
-    "reintentar": "Tentar novamente"
+    "reintentar": "Tentar novamente",
+    "tabla_region": "Tabela: {titulo}"
   },
   "nav": {
     "etiqueta": "Módulos do sistema",
@@ -142,7 +143,11 @@
     "tour_5_t": "Acessibilidade",
     "tour_5": "Tamanho do texto, contraste, leitura em voz alta, comandos de voz e gestos com a câmera.",
     "tour_6_t": "Sua conta",
-    "tour_6": "Seu perfil e perfil de risco, as configurações, a ajuda e os créditos."
+    "tour_6": "Seu perfil e perfil de risco, as configurações, a ajuda e os créditos.",
+    "copiar_enlace": "Copiar link",
+    "copiar_enlace_titulo": "Copiar o link desta visualização, com o ativo, os filtros e o período",
+    "enlace_copiado": "Link copiado. Quem abrir verá esta mesma visualização.",
+    "enlace_no_copiado": "Não foi possível copiar; o link está na barra de endereços."
   },
   "aviso": {
     "profesor": {
@@ -1499,5 +1504,25 @@
     "figma": "Protótipo no Figma",
     "ventana_nueva": "(abre em uma nova janela)",
     "aviso": "Não é recomendação de investimento: as previsões têm incerteza."
+  },
+  "ruta": {
+    "titulo_invalida": "Não encontramos o que você pediu",
+    "activo_invalido": "Não existe o ativo «{pedido}» no universo. Mostrando {ticker}.",
+    "nivel_invalido": "Não existe o nível «{pedido}». Mostrando {nivel}.",
+    "ir_dashboard": "Ir para o painel",
+    "buscar": "Buscar um ativo",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "O que não existe no universo foi omitido («{pedido}»). Comparando {lista}."
+  },
+  "pagina404": {
+    "titulo_pagina": "Página não encontrada · Ernesto Investing AI",
+    "titulo": "Página não encontrada",
+    "sub": "Este endereço não corresponde a nenhuma página do sistema.",
+    "salidas": "Para onde você quer ir?",
+    "texto": "O link pode estar digitado errado ou ser de uma versão anterior do site.",
+    "pedida": "Endereço pedido:",
+    "inicio": "Ir para o painel",
+    "buscar": "Buscar no sistema",
+    "ayuda": "Abrir a Ajuda"
   }
 }

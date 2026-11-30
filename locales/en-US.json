@@ -24,7 +24,8 @@
     "si": "Yes",
     "no": "No",
     "cargando": "Loading data…",
-    "reintentar": "Try again"
+    "reintentar": "Try again",
+    "tabla_region": "Table: {titulo}"
   },
   "nav": {
     "etiqueta": "System modules",
@@ -134,7 +135,11 @@
     "tour_5_t": "Accessibility",
     "tour_5": "Text size, contrast, read aloud, voice commands and camera gestures.",
     "tour_6_t": "Your account",
-    "tour_6": "Your profile and risk profile, settings, help and credits."
+    "tour_6": "Your profile and risk profile, settings, help and credits.",
+    "copiar_enlace": "Copy link",
+    "copiar_enlace_titulo": "Copy the link to this view, with its asset, filters and period",
+    "enlace_copiado": "Link copied. Whoever opens it will see this same view.",
+    "enlace_no_copiado": "Could not copy; the link is in the address bar."
   },
   "aviso": {
     "profesor": {
@@ -1491,5 +1496,25 @@
     "figma": "Figma prototype",
     "ventana_nueva": "(opens in a new window)",
     "aviso": "This is not investment advice: predictions are uncertain."
+  },
+  "ruta": {
+    "titulo_invalida": "We couldn't find what you asked for",
+    "activo_invalido": "There is no asset “{pedido}” in the universe. Showing {ticker}.",
+    "nivel_invalido": "There is no level “{pedido}”. Showing {nivel}.",
+    "ir_dashboard": "Go to the Dashboard",
+    "buscar": "Search for an asset",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "What is not in the universe was left out (“{pedido}”). Comparing {lista}."
+  },
+  "pagina404": {
+    "titulo_pagina": "Page not found · Ernesto Investing AI",
+    "titulo": "Page not found",
+    "sub": "This address does not match any page of the system.",
+    "salidas": "Where do you want to go?",
+    "texto": "The link may be mistyped or come from an older version of the site.",
+    "pedida": "Requested address:",
+    "inicio": "Go to the Dashboard",
+    "buscar": "Search the system",
+    "ayuda": "Open Help"
   }
 }
