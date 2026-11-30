@@ -172,6 +172,9 @@ ${fila(t("trading.col_total"), `<strong>${esc(usd(total))}</strong>`)}${fila(t("
     D = datos;
     // ?t= elige el activo del formulario (un enlace o «Llevar a Trading»); uno inexistente avisa con salida (G.5.2)
     EIA.ruta.titulo($("#orden-activo").value || EIA.ruta.activo(D.c10.map(a => a.ticker)));
+    // ?lado=C|V llega desde una recomendación aceptada: preselecciona la operación (la orden igual pide confirmación)
+    const lado = EIA.ruta.get("lado");
+    if (lado === "C" || lado === "V") { const r = document.querySelector(`input[name="lado"][value="${lado}"]`); if (r) r.checked = true; }
     enlazar();
     pintarResumen();
     pintarAplicado();

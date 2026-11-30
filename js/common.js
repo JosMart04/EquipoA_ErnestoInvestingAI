@@ -43,6 +43,8 @@
     ["mercado", [["index.html", "nav.dashboard", "dashboard", "dashboard"], ["activo.html", "nav.activo", "activo", "activo"], ["comparador.html", "nav.comparador", "comparador", "comparar"]]],
     ["vigilancia", [["watchlist.html", "nav.watchlist", "watchlist", "estrella"], ["ordenes.html", "nav.ordenes", "ordenes", "historial"]]],
     ["modelos", [["clasificacion.html", "nav.clasificacion", "clasificacion", "clasificacion", 1], ["regresion.html", "nav.regresion", "regresion", "regresion", 1]]],
+    // Bloque nuevo de la Spec W14 (G.4): sugerencias educativas a partir de los modelos, entre Modelos y Cartera
+    ["recomendaciones", [["recomendaciones.html", "nav.recomendaciones", "recomendaciones", "recomendacion", 1]]],
     ["cartera", [["optimizador.html", "nav.optimizador", "optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", "portafolios", 1],
       ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1]]],
     ["operacion", [["trading.html", "nav.trading", "trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard", "trofeo"]]],

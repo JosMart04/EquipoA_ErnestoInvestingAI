@@ -916,3 +916,19 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/almacen.test.mjs` y `tests/unit/vigilancia.test.mjs` (11); `tests/e2e/vigilancia.spec.mjs` (5 casos a 1280 y 390 px, todos pasan). CLS 0 y axe sin violaciones en las 6 páginas tocadas.
 - **Archivos / PR:** rama `cc/T-123-vigilancia`; el PR se abre cuando se fusione T-122.
 - **Contrato:** sin cambios
+
+### MSG-20261130-0600 · CC · INFO
+- **Asunto:** Bloque nuevo Recomendaciones (T-124)
+- **Spec W14 G.4:** bloque Recomendaciones con regla declarada, señales en conflicto y decisión de la persona.
+- **Regla (en pantalla, con sus cifras):** tres señales direccionales y gana la que sostengan 2 de 3, siempre SUBE ▲ o BAJA ▼:
+  1. consenso de los 18 clasificadores (05), con desempate por probabilidad media ≥ `EIA.K.UMBRAL_SENAL`;
+  2. mediana del ensamble a 30 sesiones frente al último precio (06);
+  3. variación de un mes (10).
+  Si faltan señales y las que hay se contradicen, no hay recomendación (nunca «mantener»).
+- **Fuerza:** alta (3 de 3 y la banda p10–p90 no incluye el precio), media (3 de 3 con la banda que lo incluye, o 2 de 3 sin ella) y baja (2 de 3 con la banda que lo incluye). Con los datos del curso: 2 alta, 12 media y 12 baja; 12 SUBE y 14 BAJA.
+- **Perfil:** solo advierte «fuera de tu perfil» por volatilidad; los umbrales son los tercios del universo (derivados del archivo 10, se muestran con su cifra) y nunca cambian la dirección.
+- **Decisiones:** aceptar suma el activo a la watchlist y ofrece «Llevar a Trading» con `?t=` y `?lado=` (la orden sigue con confirmación); descartar y volver a pendiente tienen «Deshacer». Se guardan en `eia_reco` por modo y valen para su fecha de corte.
+- **URL:** `?estado=pendientes|aceptadas|descartadas` (replaceState) y `?t=` señala una tarjeta; un ticker inexistente avisa con salida.
+- **Pruebas:** `tests/unit/recomendaciones.test.mjs` (6, oráculo en los JSON de `data/`) y `tests/e2e/recomendaciones.spec.mjs` (4 casos a 1280 y 390 px) más axe en los 4 proyectos. CLS 0 en la página nueva.
+- **Archivos / PR:** rama `cc/T-124-recomendaciones`; el PR se abre tras fusionar #55.
+- **Contrato:** sin cambios (solo lee 05, 06 y 10)

@@ -61,7 +61,9 @@
     "ordenes": "Histórico de ordens",
     "perfil": "Perfil",
     "ayuda": "Ajuda",
-    "acerca": "Sobre"
+    "acerca": "Sobre",
+    "recomendaciones": "Recomendações",
+    "bloque_recomendaciones": "Recomendações"
   },
   "shell": {
     "datos": "Dados:",
@@ -163,7 +165,8 @@
       "optimizador": "NSGA-II e NSGA-III simulados: nenhum algoritmo evolutivo foi executado",
       "portafolios": "Dados sintéticos · resultados simulados",
       "backtesting": "Backtesting sobre histórico sintético · desempenho passado não garante resultados futuros",
-      "leaderboard": "Dados sintéticos · liga fictícia de exemplo"
+      "leaderboard": "Dados sintéticos · liga fictícia de exemplo",
+      "recomendaciones": "Dados sintéticos · recomendações educativas · Não é assessoria de investimento"
     },
     "real": {
       "global": "Dados reais do Yahoo Finance no fechamento de {fecha}, baixados com yfinance (projeto não afiliado ao Yahoo) para fins educativos; podem ter atraso ou erros. Modelos treinados pela Equipe A. Não é recomendação de investimento.",
@@ -176,7 +179,8 @@
         "one": "Atenção: estes dados têm {n} dia útil.",
         "other": "Atenção: estes dados têm {n} dias úteis."
       },
-      "corte_historico": "Você vê os modelos com corte em {corte}: eles usaram apenas dados até essa data."
+      "corte_historico": "Você vê os modelos com corte em {corte}: eles usaram apenas dados até essa data.",
+      "recomendaciones": "Dados reais do Yahoo Finance no fechamento de {fecha} · recomendações educativas calculadas com os modelos da Equipe A · Não é assessoria de investimento"
     }
   },
   "ficha": {
@@ -1575,7 +1579,8 @@
     "ir_dashboard": "Ir para o painel",
     "buscar": "Buscar um ativo",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "O que não existe no universo foi omitido («{pedido}»). Comparando {lista}."
+    "activos_invalidos": "O que não existe no universo foi omitido («{pedido}»). Comparando {lista}.",
+    "reco_invalida": "Não existe o ativo «{pedido}» no universo. Mostrando todas as recomendações."
   },
   "pagina404": {
     "titulo_pagina": "Página não encontrada · Ernesto Investing AI",
@@ -1591,5 +1596,65 @@
   "sim": {
     "insignia": "SIMULAÇÃO",
     "insignia_texto": "Sem dinheiro real: as ordens são fictícias e ficam salvas neste navegador."
+  },
+  "recomendaciones": {
+    "titulo_pagina": "Recomendações · Ernesto Investing AI",
+    "titulo": "Recomendações",
+    "sub": "Uma sugestão educativa por ativo, com a regra à vista. Você decide se aceita ou descarta.",
+    "como_titulo": "Como se decide",
+    "lista_titulo": "Recomendações por ativo",
+    "filtro": "Mostrar",
+    "regla_titulo": "A regra, com seus números",
+    "regla_clasificadores": "Classificadores (arquivo {archivo}): a direção com mais votos dos modelos; em caso de empate, SOBE quando a probabilidade média é de pelo menos {umbral}.",
+    "regla_regresion": "Regressão a {h} sessões (arquivo {archivo}): SOBE se a mediana do ensemble fica acima do último preço; senão, DESCE.",
+    "regla_tendencia": "Tendência do último mês (arquivo {archivo}): SOBE se a variação de um mês é positiva; senão, DESCE.",
+    "regla_decision": "A recomendação é a direção sustentada por dois dos três sinais: sempre SOBE ▲ ou DESCE ▼. Se faltam sinais e os que existem se contradizem, não há recomendação.",
+    "regla_fuerza": "Força: alta se os três coincidem e a faixa p10–p90 da regressão não inclui o preço atual; média se os três coincidem mas a faixa o inclui, ou dois coincidem sem incluí-lo; baixa se dois coincidem e a faixa o inclui.",
+    "regla_perfil": "Seu perfil de risco não muda a direção: só avisa se o ativo é mais volátil do que seu perfil sugere (Conservador até {conservador} de volatilidade anual; Moderado até {moderado}; Agressivo sem limite; são os terços do universo).",
+    "perfil_umbral": "Seu perfil é {nivel}: há aviso acima de {umbral}.",
+    "perfil_agresivo": "Seu perfil é Agressivo: não há aviso por volatilidade.",
+    "perfil_sin": "Você ainda não tem um perfil de risco.",
+    "perfil_completar": "Responder o questionário do Perfil",
+    "sin_recomendacion": {
+      "one": "{n} ativo não tem recomendação: faltam sinais e os que tem se contradizem.",
+      "other": "{n} ativos não têm recomendação: faltam sinais e os que têm se contradizem."
+    },
+    "estado_pendientes": "Pendentes ({n})",
+    "estado_aceptadas": "Aceitas ({n})",
+    "estado_descartadas": "Descartadas ({n})",
+    "anuncio_filtro": "Mostrando: {estado}.",
+    "direccion": "Direção:",
+    "fuerza_alta": "Força alta",
+    "fuerza_media": "Força média",
+    "fuerza_baja": "Força baixa",
+    "nombre_clasificadores": "Classificadores",
+    "nombre_regresion": "Regressão a {h} sessões",
+    "nombre_tendencia": "Último mês",
+    "senal_clasificadores": "{sube} de {n} modelos dizem SOBE e {baja}, DESCE (probabilidade média {prob}).",
+    "senal_regresion": "mediana {mediana} frente ao último preço {precio} ({retorno}).",
+    "senal_tendencia": "variação de um mês {variacion}.",
+    "en_contra": "Sinais contrários: {lista}.",
+    "sin_conflicto": "Os três sinais coincidem.",
+    "sin_conflicto_dos": "Os dois sinais disponíveis coincidem; falta o terceiro.",
+    "banda_cruza": "A faixa p10–p90 a {h} sessões ({p10} – {p90}) inclui o preço atual ({precio}): mais incerteza.",
+    "banda_no_cruza": "A faixa p10–p90 a {h} sessões ({p10} – {p90}) não inclui o preço atual ({precio}).",
+    "fuera_perfil": "Fora do seu perfil {nivel}: volatilidade anual {vol}, acima de {umbral}.",
+    "aceptar": "Aceitar",
+    "descartar": "Descartar",
+    "aceptada_el": "Aceita: {fecha}",
+    "descartada_el": "Descartada: {fecha}",
+    "llevar_compra": "Levar ao Trading: comprar {ticker}",
+    "llevar_venta": "Levar ao Trading: vender {ticker}",
+    "volver_pendiente": "Voltar para pendentes",
+    "recuperar": "Recuperar",
+    "aceptada": "Recomendação de {ticker} aceita e adicionada à sua watchlist.",
+    "descartada": "Recomendação de {ticker} descartada.",
+    "pendiente": "Recomendação de {ticker} pendente outra vez.",
+    "vacio_titulo_pendientes": "Não há recomendações pendentes",
+    "vacio_pendientes": "Você revisou todas. Pode ver as aceitas ou as descartadas.",
+    "vacio_titulo_aceptadas": "Você ainda não aceitou nenhuma",
+    "vacio_aceptadas": "Ao aceitar uma recomendação, o ativo vai para sua watchlist e você pode levá-lo ao Trading.",
+    "vacio_titulo_descartadas": "Você não descartou nenhuma",
+    "vacio_descartadas": "O que você descartar fica aqui e pode ser recuperado."
   }
 }

@@ -53,7 +53,9 @@
     "ordenes": "Order history",
     "perfil": "Profile",
     "ayuda": "Help",
-    "acerca": "About"
+    "acerca": "About",
+    "recomendaciones": "Recommendations",
+    "bloque_recomendaciones": "Recommendations"
   },
   "shell": {
     "datos": "Data:",
@@ -155,7 +157,8 @@
       "optimizador": "NSGA-II and NSGA-III are simulated: no evolutionary algorithm was run",
       "portafolios": "Synthetic data · simulated results",
       "backtesting": "Backtesting on synthetic history · past performance does not guarantee future results",
-      "leaderboard": "Synthetic data · fictional sample league"
+      "leaderboard": "Synthetic data · fictional sample league",
+      "recomendaciones": "Synthetic data · educational recommendations · Not investment advice"
     },
     "real": {
       "global": "Real Yahoo Finance data as of the {fecha} close, downloaded with yfinance (a project not affiliated with Yahoo) for educational purposes; it may be delayed or contain errors. Models trained by Team A. Not investment advice.",
@@ -168,7 +171,8 @@
         "one": "Note: this data is {n} business day old.",
         "other": "Note: this data is {n} business days old."
       },
-      "corte_historico": "You are viewing the models with a cut-off of {corte}: they only used data up to that date."
+      "corte_historico": "You are viewing the models with a cut-off of {corte}: they only used data up to that date.",
+      "recomendaciones": "Real Yahoo Finance data as of the {fecha} close · educational recommendations computed with Team A’s models · Not investment advice"
     }
   },
   "ficha": {
@@ -1567,7 +1571,8 @@
     "ir_dashboard": "Go to the Dashboard",
     "buscar": "Search for an asset",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "What is not in the universe was left out (“{pedido}”). Comparing {lista}."
+    "activos_invalidos": "What is not in the universe was left out (“{pedido}”). Comparing {lista}.",
+    "reco_invalida": "There is no asset “{pedido}” in the universe. Showing all recommendations."
   },
   "pagina404": {
     "titulo_pagina": "Page not found · Ernesto Investing AI",
@@ -1583,5 +1588,65 @@
   "sim": {
     "insignia": "SIMULATION",
     "insignia_texto": "No real money: orders are fictitious and stored in this browser."
+  },
+  "recomendaciones": {
+    "titulo_pagina": "Recommendations · Ernesto Investing AI",
+    "titulo": "Recommendations",
+    "sub": "One educational suggestion per asset, with the rule in plain sight. You decide whether to accept or dismiss it.",
+    "como_titulo": "How it is decided",
+    "lista_titulo": "Recommendations by asset",
+    "filtro": "Show",
+    "regla_titulo": "The rule, with its figures",
+    "regla_clasificadores": "Classifiers (file {archivo}): the direction with more model votes; on a tie, UP when the mean probability is at least {umbral}.",
+    "regla_regresion": "{h}-session regression (file {archivo}): UP if the ensemble median ends above the last price; otherwise DOWN.",
+    "regla_tendencia": "Last month’s trend (file {archivo}): UP if the one-month change is positive; otherwise DOWN.",
+    "regla_decision": "The recommendation is the direction backed by two of the three signals: always UP ▲ or DOWN ▼. If signals are missing and the remaining ones disagree, there is no recommendation.",
+    "regla_fuerza": "Strength: high if all three agree and the regression’s p10–p90 band does not include the current price; medium if all three agree but the band includes it, or two agree without it; low if two agree and the band includes it.",
+    "regla_perfil": "Your risk profile never changes the direction: it only warns if the asset is more volatile than your profile suggests (Conservative up to {conservador} annual volatility; Moderate up to {moderado}; Aggressive no limit; these are the universe’s thirds).",
+    "perfil_umbral": "Your profile is {nivel}: you are warned above {umbral}.",
+    "perfil_agresivo": "Your profile is Aggressive: there is no volatility warning.",
+    "perfil_sin": "You don’t have a risk profile yet.",
+    "perfil_completar": "Answer the Profile questionnaire",
+    "sin_recomendacion": {
+      "one": "{n} asset has no recommendation: it is missing signals and the ones it has disagree.",
+      "other": "{n} assets have no recommendation: they are missing signals and the ones they have disagree."
+    },
+    "estado_pendientes": "Pending ({n})",
+    "estado_aceptadas": "Accepted ({n})",
+    "estado_descartadas": "Dismissed ({n})",
+    "anuncio_filtro": "Showing: {estado}.",
+    "direccion": "Direction:",
+    "fuerza_alta": "High strength",
+    "fuerza_media": "Medium strength",
+    "fuerza_baja": "Low strength",
+    "nombre_clasificadores": "Classifiers",
+    "nombre_regresion": "{h}-session regression",
+    "nombre_tendencia": "Last month",
+    "senal_clasificadores": "{sube} of {n} models say UP and {baja}, DOWN (mean probability {prob}).",
+    "senal_regresion": "median {mediana} versus the last price {precio} ({retorno}).",
+    "senal_tendencia": "one-month change {variacion}.",
+    "en_contra": "Signals against: {lista}.",
+    "sin_conflicto": "All three signals agree.",
+    "sin_conflicto_dos": "The two available signals agree; the third is missing.",
+    "banda_cruza": "The {h}-session p10–p90 band ({p10} – {p90}) includes the current price ({precio}): more uncertainty.",
+    "banda_no_cruza": "The {h}-session p10–p90 band ({p10} – {p90}) does not include the current price ({precio}).",
+    "fuera_perfil": "Outside your {nivel} profile: annual volatility {vol}, above {umbral}.",
+    "aceptar": "Accept",
+    "descartar": "Dismiss",
+    "aceptada_el": "Accepted: {fecha}",
+    "descartada_el": "Dismissed: {fecha}",
+    "llevar_compra": "Take to Trading: buy {ticker}",
+    "llevar_venta": "Take to Trading: sell {ticker}",
+    "volver_pendiente": "Move back to pending",
+    "recuperar": "Restore",
+    "aceptada": "{ticker} recommendation accepted and added to your watchlist.",
+    "descartada": "{ticker} recommendation dismissed.",
+    "pendiente": "{ticker} recommendation is pending again.",
+    "vacio_titulo_pendientes": "No pending recommendations left",
+    "vacio_pendientes": "You reviewed them all. You can look at the accepted or dismissed ones.",
+    "vacio_titulo_aceptadas": "You haven’t accepted any yet",
+    "vacio_aceptadas": "When you accept a recommendation, the asset goes to your watchlist and you can take it to Trading.",
+    "vacio_titulo_descartadas": "You haven’t dismissed any",
+    "vacio_descartadas": "Whatever you dismiss stays here and can be restored."
   }
 }

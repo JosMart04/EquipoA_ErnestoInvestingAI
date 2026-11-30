@@ -71,6 +71,7 @@ El sitio funciona con dos fuentes de datos intercambiables:
 | **Leaderboard** | Liga ficticia con tu posición calculada desde tu cartera de Trading. |
 | **Clasificación** | 18 modelos (11 de Machine Learning y 7 de Deep Learning) dicen **SUBE** o **BAJA** a 30 sesiones. Incluye mapa de calor, consenso, métricas y matriz de confusión. |
 | **Regresión a 30 sesiones** | Pronóstico de precio con mediana, banda p10–p90 y cono de volatilidad. Se verifica el último precio contra el retorno proyectado. |
+| **Recomendaciones** | Una sugerencia educativa por activo: gana la dirección que sostengan 2 de 3 señales (consenso de los clasificadores, mediana de la regresión frente al precio y tendencia del último mes), siempre **SUBE ▲** o **BAJA ▼**, con su fuerza, las señales en contra y un aviso si el activo no encaja con tu perfil de riesgo. Aceptar la suma a la watchlist y la lleva a Trading; descartar se puede deshacer. |
 | **Optimizador** | Frontera de Markowitz y frentes NSGA-II y NSGA-III (con CVaR), composición de cada cartera y paso a Trading. |
 | **Portafolios** | Tres niveles de riesgo con la razón de cada activo. Se pueden excluir activos y llevar la cartera a Trading. |
 | **Backtesting** | Curvas de capital y caídas de las carteras frente a SPY, QQQ, EPU y 1/N, con línea de tiempo de rebalanceos e interpretación generada a partir de las cifras. |
