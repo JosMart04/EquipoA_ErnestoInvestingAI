@@ -319,6 +319,22 @@ main[aria-busy="true"] .reserva:empty { border-radius: var(--r-2); background: l
 .ruta-invalida .acciones .btn, .ruta-invalida .acciones button { display: inline-flex; align-items: center; }
 /* Página no encontrada (404.html): la dirección pedida se lee entera y nunca desborda */
 #ruta-pedida { overflow-wrap: anywhere; }
+/* «SIMULACIÓN» siempre visible en Operación (Spec W14 G.4): franja dentro de la cabecera fija (nunca tapa el contenido
+   ni el foco) y, en los diálogos de orden, insignia en su sitio. Palabra + símbolo, nunca solo color */
+.franja-sim { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: 0; padding: .3rem 1rem; min-height: calc(1.9rem + 1px); font-size: .88rem; background: var(--aviso); color: var(--fg); border-block-start: 2px solid var(--warn); overflow-wrap: anywhere; }
+.franja-sim strong, .insignia-sim strong { color: var(--warn); letter-spacing: .04em; }
+.insignia-sim-ico { color: var(--warn); }
+.insignia-sim { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; width: fit-content; max-width: 100%; margin: 0 0 .75rem; padding: .35rem .8rem; border: 2px solid var(--warn); border-radius: 999px; background: var(--aviso); color: var(--fg); font-size: .9rem; overflow-wrap: anywhere; }
+/* Aviso con «Deshacer»: el texto y el botón en una fila que se parte si no cabe */
+.nota-deshacer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.nota-deshacer span { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.nota-accion { font-weight: 700; color: var(--ac); border-color: var(--ac); }
+/* «Dónde se guardan tus datos» */
+.datos-locales { min-height: 12rem; }
+.datos-locales code { font-size: .85rem; white-space: nowrap; }
+#tabla-datos td:last-child button { white-space: nowrap; }
+/* Edición en línea de una alerta: el tipo se elige en la fila */
+.tipo-alerta { max-width: 14rem; }
 .estado-error { border-inline-start: 4px solid var(--dn); margin: .75rem 0; }
 .estado-error h2 { margin-top: 0; }
 main.sin-datos > :not(h1):not(.sub):not(.aviso):not(.estado-error) { display: none; }
@@ -518,6 +534,11 @@ button.enlace, th button.orden { min-width: 1.5rem; } /* objetivo mínimo de 24 
 .mapa button.enlace { min-width: 2.75rem; }
 @media (max-width: 640px) {
   header.top { position: static; } /* en el celular la cabecera ocupa varias filas: no se fija para no tapar el contenido */
+  /* Sin cabecera fija, la franja «SIMULACIÓN» se fija abajo; el contenido y el foco se apartan de ella */
+  .franja-sim { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; box-shadow: 0 -2px 8px rgb(0 0 0 / .2); }
+  body:has(.franja-sim) main { padding-bottom: 4.5rem; }
+  html:has(.franja-sim) { scroll-padding-bottom: 4rem; }
+  body:has(.franja-sim) #eia-notas, body:has(.franja-sim) .franja-tour { bottom: 3.75rem; }
   html { scroll-padding-top: 1rem; }
   main { padding: .75rem; }
   .chart { height: 18rem; }
@@ -713,6 +734,10 @@ table.corr th, table.corr td { text-align: center; position: static; }
 .lista-notif { list-style: none; margin: 0; padding: .3rem; }
 .lista-notif a { display: flex; gap: .6rem; align-items: flex-start; padding: .55rem .6rem; border-radius: var(--r-1); color: var(--fg); text-decoration: none; }
 .lista-notif a:hover { background: var(--hl); }
+/* Cada notificación se puede borrar (con deshacer): el enlace ocupa la fila y el botón queda al final */
+.lista-notif li { display: flex; align-items: flex-start; gap: .25rem; }
+.lista-notif li > a { flex: 1; min-width: 0; }
+.notif-borrar { flex: none; align-self: center; min-width: 2rem; min-height: 2rem; padding: .25rem; }
 .lista-notif .no-leida a { font-weight: 600; box-shadow: inset calc(3px * var(--sentido)) 0 0 var(--ac); }
 .notif-ico { margin-top: .15rem; color: var(--mut); }
 .notif-cuerpo { display: grid; gap: .1rem; min-width: 0; }

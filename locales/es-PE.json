@@ -25,7 +25,9 @@
     "no": "No",
     "cargando": "Cargando datos…",
     "reintentar": "Reintentar",
-    "tabla_region": "Tabla: {titulo}"
+    "tabla_region": "Tabla: {titulo}",
+    "deshacer": "Deshacer",
+    "deshecho": "Se deshizo: {accion}"
   },
   "nav": {
     "etiqueta": "Módulos del sistema",
@@ -139,7 +141,10 @@
     "copiar_enlace": "Copiar enlace",
     "copiar_enlace_titulo": "Copiar el enlace de esta vista, con su activo, filtros y periodo",
     "enlace_copiado": "Enlace copiado. Quien lo abra verá esta misma vista.",
-    "enlace_no_copiado": "No se pudo copiar; el enlace está en la barra de direcciones."
+    "enlace_no_copiado": "No se pudo copiar; el enlace está en la barra de direcciones.",
+    "notif_borrar": "Borrar la notificación: {texto}",
+    "notif_borrar_corto": "Borrar",
+    "notif_borrada": "Notificación borrada."
   },
   "aviso": {
     "profesor": {
@@ -465,7 +470,12 @@
     "alerta_borrada": "Alerta borrada: {condicion}.",
     "segun_cierre": "Según el cierre del {fecha}: {hora_local} ({zona}).",
     "vacia_titulo": "Nada en seguimiento",
-    "vacia_accion": "Explorar los activos"
+    "vacia_accion": "Explorar los activos",
+    "col_creada": "Creada",
+    "creada_ejemplo": "De ejemplo (archivo del curso)",
+    "disparada_cierre": "según el cierre del {fecha}",
+    "tipo_aria": "Tipo de la alerta {condicion}",
+    "alerta_editada": "Alerta cambiada: {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "Trading simulado · Ernesto Investing AI",
@@ -1189,7 +1199,60 @@
       "Lasso": "Lasso",
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
-    }
+    },
+    "titulo": "Dónde se guardan tus datos",
+    "intro": "No hay cuentas ni servidores: todo lo que el sitio recuerda se guarda en este navegador (localStorage), con claves que empiezan por «eia_». Nadie más lo ve y no viaja por internet. Puedes llevarlo a otro navegador con «Exportar» e «Importar», o borrarlo.",
+    "tabla": "Datos guardados en este navegador",
+    "col_que": "Qué",
+    "col_donde": "Dónde",
+    "col_claves": "Clave",
+    "col_tamano": "Tamaño",
+    "col_acciones": "Acciones",
+    "donde": "Este navegador (localStorage)",
+    "sin_guardar": "Nada guardado todavía",
+    "sin_guardar_corto": "—",
+    "borrar": "Borrar",
+    "borrar_aria": "Borrar {que}",
+    "total": "Total",
+    "sesion": "Los permisos de la cámara y de la voz se recuerdan solo mientras la pestaña está abierta (sessionStorage).",
+    "exportar": "Exportar mis datos (JSON)",
+    "importar": "Importar desde un archivo",
+    "borrar_todo": "Borrar todos mis datos",
+    "exportado": {
+      "one": "Se descargó un archivo con {n} dato guardado.",
+      "other": "Se descargó un archivo con {n} datos guardados."
+    },
+    "error_json": "El archivo no es un JSON válido.",
+    "error_formato": "El archivo no es una exportación de Ernesto Investing AI.",
+    "error_version": "El archivo es de una versión que este sitio no reconoce.",
+    "error_vacio": "El archivo no trae datos.",
+    "error_clave": "El archivo trae una clave que no es del sitio: «{clave}». No se importó nada.",
+    "error_tamano": "El archivo pesa más de {max}. No se importó nada.",
+    "importar_titulo": "¿Importar estos datos?",
+    "importar_texto": {
+      "one": "Se guardará {n} dato en este navegador y reemplazará al que tenga la misma clave. Después la página se recarga.",
+      "other": "Se guardarán {n} datos en este navegador y reemplazarán a los que tengan la misma clave. Después la página se recarga."
+    },
+    "importar_confirmar": "Importar",
+    "importado": {
+      "one": "Se importó {n} dato.",
+      "other": "Se importaron {n} datos."
+    },
+    "borrado": "Se borró: {que}.",
+    "borrar_todo_titulo": "¿Borrar todos tus datos?",
+    "borrar_todo_texto": "Se borran la watchlist, las alertas, la cartera y las órdenes simuladas, las notificaciones, el perfil y las preferencias de este navegador. No se puede deshacer; si quieres conservarlos, expórtalos antes.",
+    "borrar_todo_confirmar": "Borrar todo",
+    "borrado_todo": "Se borraron tus datos. La página se recarga.",
+    "g_watchlist": "Watchlist",
+    "g_alertas": "Alertas",
+    "g_cartera": "Cartera simulada",
+    "g_ordenes": "Órdenes simuladas",
+    "g_notificaciones": "Notificaciones",
+    "g_recomendaciones": "Recomendaciones aceptadas o descartadas",
+    "g_perfil": "Perfil",
+    "g_preferencias": "Preferencias (idioma, tema, modo, accesibilidad)",
+    "g_vistas": "Últimas vistas y filtros",
+    "g_otros": "Otros"
   },
   "config": {
     "titulo_pagina": "Configuración · Ernesto Investing AI",
@@ -1497,5 +1560,9 @@
     "inicio": "Ir al Dashboard",
     "buscar": "Buscar en el sistema",
     "ayuda": "Ver la Ayuda"
+  },
+  "sim": {
+    "insignia": "SIMULACIÓN",
+    "insignia_texto": "Sin dinero real: las órdenes son ficticias y se guardan en este navegador."
   }
 }

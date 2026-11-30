@@ -59,6 +59,7 @@ El sitio funciona con dos fuentes de datos intercambiables:
 - **Medición antes y después:** `node tools/medir_web.mjs` replica la auditoría de laboratorio del docente (LCP, CLS, desborde, objetivos menores de 24 px, manifiesto, service worker y axe), con 3 repeticiones y la mediana. Los resultados están en [`docs/rendimiento/`](docs/rendimiento/).
 - **Estabilidad visual (T-121):** CLS 0 en las 16 páginas, a 1366 y 390 px (antes 0,684 / 0,764), y ningún control menor de 24 px.
 - **Una web que se comporta como web (T-122):** el activo, el nivel y los filtros de cada vista viven en la URL. Cambiar de recurso crea historial y refinar no lo llena; Atrás, Adelante, recargar, guardar un marcador o compartir el enlace («Copiar enlace») devuelven la misma vista. Una ruta inválida muestra una salida, y `404.html` atiende las rutas desconocidas. El mapa de rutas está en [`docs/web/`](docs/web/).
+- **Vigilancia, Operación y Cuenta (T-123):** las alertas se editan en la fila (tipo y umbral, con validación) y quitar un activo, borrar una alerta o una notificación se puede deshacer. «SIMULACIÓN» queda siempre a la vista en Trading, Historial y Leaderboard, y en cada confirmación de orden. Perfil y Configuración muestran **dónde se guardan tus datos** (este navegador, clave `eia_*` y tamaño), con exportar e importar en JSON y borrar por concepto.
 
 ## Módulos
 

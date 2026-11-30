@@ -33,7 +33,9 @@
     "no": "아니요",
     "cargando": "데이터를 불러오는 중…",
     "reintentar": "다시 시도",
-    "tabla_region": "표: {titulo}"
+    "tabla_region": "표: {titulo}",
+    "deshacer": "실행 취소",
+    "deshecho": "실행 취소됨: {accion}"
   },
   "nav": {
     "etiqueta": "시스템 모듈",
@@ -145,7 +147,10 @@
     "copiar_enlace": "링크 복사",
     "copiar_enlace_titulo": "자산, 필터, 기간이 포함된 이 화면의 링크 복사",
     "enlace_copiado": "링크를 복사했습니다. 여는 사람에게 같은 화면이 보입니다.",
-    "enlace_no_copiado": "복사하지 못했습니다. 링크는 주소 표시줄에 있습니다."
+    "enlace_no_copiado": "복사하지 못했습니다. 링크는 주소 표시줄에 있습니다.",
+    "notif_borrar": "알림 삭제: {texto}",
+    "notif_borrar_corto": "삭제",
+    "notif_borrada": "알림을 삭제했습니다."
   },
   "aviso": {
     "profesor": {
@@ -464,7 +469,12 @@
     "alerta_borrada": "알림을 삭제했습니다: {condicion}.",
     "segun_cierre": "{fecha} 종가 기준: {hora_local}({zona}).",
     "vacia_titulo": "관심 자산이 없습니다",
-    "vacia_accion": "자산 둘러보기"
+    "vacia_accion": "자산 둘러보기",
+    "col_creada": "생성 시각",
+    "creada_ejemplo": "예시(강의 파일)",
+    "disparada_cierre": "{fecha} 종가 기준",
+    "tipo_aria": "알림 {condicion}의 유형",
+    "alerta_editada": "알림 변경: {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "모의 거래 · Ernesto Investing AI",
@@ -1174,6 +1184,56 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "데이터가 저장되는 곳",
+    "intro": "계정도 서버도 없습니다. 사이트가 기억하는 모든 것은 “eia_”로 시작하는 키로 이 브라우저(localStorage)에 저장됩니다. 다른 사람은 볼 수 없고 인터넷으로 전송되지도 않습니다. “내보내기”와 “가져오기”로 다른 브라우저로 옮기거나 삭제할 수 있습니다.",
+    "tabla": "이 브라우저에 저장된 데이터",
+    "col_que": "항목",
+    "col_donde": "위치",
+    "col_claves": "키",
+    "col_tamano": "크기",
+    "col_acciones": "작업",
+    "donde": "이 브라우저(localStorage)",
+    "sin_guardar": "아직 저장된 것이 없습니다",
+    "sin_guardar_corto": "—",
+    "borrar": "삭제",
+    "borrar_aria": "{que} 삭제",
+    "total": "합계",
+    "sesion": "카메라와 음성 권한은 탭이 열려 있는 동안만 기억됩니다(sessionStorage).",
+    "exportar": "내 데이터 내보내기(JSON)",
+    "importar": "파일에서 가져오기",
+    "borrar_todo": "내 데이터 모두 삭제",
+    "exportado": {
+      "other": "저장된 항목 {n}개가 담긴 파일을 내려받았습니다."
+    },
+    "error_json": "파일이 올바른 JSON이 아닙니다.",
+    "error_formato": "Ernesto Investing AI에서 내보낸 파일이 아닙니다.",
+    "error_version": "이 사이트가 인식하지 못하는 버전의 파일입니다.",
+    "error_vacio": "파일에 데이터가 없습니다.",
+    "error_clave": "사이트에 속하지 않는 키가 있습니다: “{clave}”. 아무것도 가져오지 않았습니다.",
+    "error_tamano": "파일이 {max}보다 큽니다. 아무것도 가져오지 않았습니다.",
+    "importar_titulo": "이 데이터를 가져올까요?",
+    "importar_texto": {
+      "other": "항목 {n}개를 이 브라우저에 저장하고 같은 키의 항목을 대체합니다. 그 후 페이지를 다시 불러옵니다."
+    },
+    "importar_confirmar": "가져오기",
+    "importado": {
+      "other": "항목 {n}개를 가져왔습니다."
+    },
+    "borrado": "삭제됨: {que}.",
+    "borrar_todo_titulo": "데이터를 모두 삭제할까요?",
+    "borrar_todo_texto": "이 브라우저의 관심 목록, 알림, 모의 포트폴리오와 주문, 알림 기록, 프로필, 환경설정이 삭제됩니다. 되돌릴 수 없으니 보관하려면 먼저 내보내세요.",
+    "borrar_todo_confirmar": "모두 삭제",
+    "borrado_todo": "데이터를 삭제했습니다. 페이지를 다시 불러옵니다.",
+    "g_watchlist": "관심 목록",
+    "g_alertas": "알림 조건",
+    "g_cartera": "모의 포트폴리오",
+    "g_ordenes": "모의 주문",
+    "g_notificaciones": "알림",
+    "g_recomendaciones": "수락하거나 넘긴 추천",
+    "g_perfil": "프로필",
+    "g_preferencias": "환경설정(언어, 테마, 모드, 접근성)",
+    "g_vistas": "최근 화면과 필터",
+    "g_otros": "기타",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#}(시뮬레이션)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "낮은 변동성과 하락 시 더 작은 기대 손실을 우선합니다.",
@@ -1496,5 +1556,9 @@
     "inicio": "대시보드로 이동",
     "buscar": "시스템 검색",
     "ayuda": "도움말 열기"
+  },
+  "sim": {
+    "insignia": "시뮬레이션",
+    "insignia_texto": "실제 돈은 쓰이지 않습니다. 주문은 가상이며 이 브라우저에 저장됩니다."
   }
 }

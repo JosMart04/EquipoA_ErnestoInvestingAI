@@ -903,3 +903,16 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/ruta.test.mjs` (17); `tests/e2e/web.spec.mjs` (22 casos del P04 a 1280 y 390 px, todos pasan); resultado en `docs/web/S14_rutas_probadas_PRUEBA_TECNICA_BOT.csv`.
 - **Archivos / PR:** rama `cc/T-122-rutas`; `EIA.version` sube a 1.4.0 para refrescar idiomas y el sprite en caché.
 - **Contrato:** sin cambios
+
+### MSG-20261130-0400 · CC · INFO
+- **Asunto:** Vigilancia con edición y deshacer, «SIMULACIÓN» siempre visible y dónde se guardan tus datos (T-123)
+- **Spec W14 G.4 que se cubre:** «edición y deshacer» (Vigilancia), «simulado siempre visible» (Operación) y «dónde se guardan los datos» (Cuenta, guía L.5.5).
+- **Qué cambió:**
+  - `EIA.ui.deshacer(texto, fn)`: aviso con botón «Deshacer» que dura 10 s y no se va mientras tiene foco o puntero (WCAG 2.2.1); `EIA.deshacerUltimo()` lo usará la tecla z (T-125);
+  - Watchlist: quitar un activo y borrar una alerta se deshacen (vuelven a su posición); tipo y umbral se editan en la fila con validación junto al campo; columna «Creada» con hora local y, si está disparada, «según el cierre del…»;
+  - notificaciones: cada una se puede borrar desde el panel, con «Deshacer», sin cerrarlo;
+  - franja «SIMULACIÓN» (palabra + ◆) dentro de la cabecera fija de Trading, Historial y Leaderboard, para que nunca tape el contenido ni el foco (WCAG 2.4.11); en el celular va fija abajo; también en la confirmación de la orden y en «Llevar a Trading»;
+  - «Dónde se guardan tus datos» en Perfil y Configuración: tabla por concepto (lugar, clave `eia_*`, tamaño con `Intl`), exportar JSON, importar con validación (formato, versión, claves, tamaño) y confirmación, borrar por concepto con «Deshacer» y borrar todo con confirmación. Reemplaza el botón suelto «Borrar mis datos locales».
+- **Pruebas:** `tests/unit/almacen.test.mjs` y `tests/unit/vigilancia.test.mjs` (11); `tests/e2e/vigilancia.spec.mjs` (5 casos a 1280 y 390 px, todos pasan). CLS 0 y axe sin violaciones en las 6 páginas tocadas.
+- **Archivos / PR:** rama `cc/T-123-vigilancia`; el PR se abre cuando se fusione T-122.
+- **Contrato:** sin cambios

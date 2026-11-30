@@ -76,18 +76,6 @@
 <p class="mut">${esc(t("perfil.resultado_aviso"))}</p></div>`;
   }
 
-  function borrarDatos() {
-    EIA.ui.confirmar({ titulo: t("perfil.borrar_titulo"), contenido: `<p>${esc(t("perfil.borrar_texto"))}</p>`, aceptar: t("perfil.borrar_confirmar"), cancelar: t("comun.cancelar") }).then(si => {
-      if (!si) return;
-      // Todo lo del sitio empieza por «eia_» (watchlist, alertas, cartera, órdenes, notificaciones, perfil y preferencias)
-      for (const almacen of [global.localStorage, global.sessionStorage]) {
-        try { Object.keys(almacen).filter(k => k.indexOf("eia_") === 0).forEach(k => almacen.removeItem(k)); } catch (e) { /* sin almacenamiento */ }
-      }
-      EIA.ui.notificar(t("perfil.borrado"), "ok");
-      setTimeout(() => global.location.reload(), 600);
-    });
-  }
-
   function enlazar() {
     if (enlazado) return;
     enlazado = true;
@@ -111,8 +99,7 @@
       }
     });
     main.addEventListener("click", e => {
-      if (e.target.closest("#borrar")) borrarDatos();
-      else if (e.target.closest("#abrir-a11y")) EIA.abrirAccesibilidad();
+      if (e.target.closest("#abrir-a11y")) EIA.abrirAccesibilidad();
     });
   }
 
@@ -122,6 +109,7 @@
       const [c10, c11] = await EIA.todos([EIA.universo(), EIA.datos("11_watchlist_alertas_portafolio_demo.json")]);
       return { c10, c11 };
     },
-    pintar(datos) { D = datos; enlazar(); pintarDatos(); pintarActividad(); pintarPreguntas(); }
+    // «Dónde se guardan tus datos»: tabla, exportar, importar y borrar (núcleo, la comparte Configuración)
+    pintar(datos) { D = datos; enlazar(); pintarDatos(); pintarActividad(); pintarPreguntas(); EIA.ui.datosLocales($("#datos-locales")); }
   });
 })(typeof window !== "undefined" ? window : globalThis);

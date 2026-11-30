@@ -33,7 +33,9 @@
     "no": "Não",
     "cargando": "Carregando dados…",
     "reintentar": "Tentar novamente",
-    "tabla_region": "Tabela: {titulo}"
+    "tabla_region": "Tabela: {titulo}",
+    "deshacer": "Desfazer",
+    "deshecho": "Desfeito: {accion}"
   },
   "nav": {
     "etiqueta": "Módulos do sistema",
@@ -147,7 +149,10 @@
     "copiar_enlace": "Copiar link",
     "copiar_enlace_titulo": "Copiar o link desta visualização, com o ativo, os filtros e o período",
     "enlace_copiado": "Link copiado. Quem abrir verá esta mesma visualização.",
-    "enlace_no_copiado": "Não foi possível copiar; o link está na barra de endereços."
+    "enlace_no_copiado": "Não foi possível copiar; o link está na barra de endereços.",
+    "notif_borrar": "Apagar a notificação: {texto}",
+    "notif_borrar_corto": "Apagar",
+    "notif_borrada": "Notificação apagada."
   },
   "aviso": {
     "profesor": {
@@ -473,7 +478,12 @@
     "alerta_borrada": "Alerta excluído: {condicion}.",
     "segun_cierre": "Conforme o fechamento de {fecha}: {hora_local} ({zona}).",
     "vacia_titulo": "Nada em acompanhamento",
-    "vacia_accion": "Explorar os ativos"
+    "vacia_accion": "Explorar os ativos",
+    "col_creada": "Criada",
+    "creada_ejemplo": "De exemplo (arquivo do curso)",
+    "disparada_cierre": "segundo o fechamento de {fecha}",
+    "tipo_aria": "Tipo do alerta {condicion}",
+    "alerta_editada": "Alerta alterado: {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "Negociação simulada · Ernesto Investing AI",
@@ -1198,6 +1208,59 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "Onde seus dados ficam salvos",
+    "intro": "Não há contas nem servidores: tudo o que o site lembra fica salvo neste navegador (localStorage), com chaves que começam por «eia_». Ninguém mais vê e nada trafega pela internet. Você pode levar os dados a outro navegador com «Exportar» e «Importar», ou apagá-los.",
+    "tabla": "Dados salvos neste navegador",
+    "col_que": "O quê",
+    "col_donde": "Onde",
+    "col_claves": "Chave",
+    "col_tamano": "Tamanho",
+    "col_acciones": "Ações",
+    "donde": "Este navegador (localStorage)",
+    "sin_guardar": "Nada salvo ainda",
+    "sin_guardar_corto": "—",
+    "borrar": "Apagar",
+    "borrar_aria": "Apagar {que}",
+    "total": "Total",
+    "sesion": "As permissões de câmera e voz só são lembradas enquanto a aba está aberta (sessionStorage).",
+    "exportar": "Exportar meus dados (JSON)",
+    "importar": "Importar de um arquivo",
+    "borrar_todo": "Apagar todos os meus dados",
+    "exportado": {
+      "one": "Foi baixado um arquivo com {n} dado salvo.",
+      "other": "Foi baixado um arquivo com {n} dados salvos."
+    },
+    "error_json": "O arquivo não é um JSON válido.",
+    "error_formato": "O arquivo não é uma exportação do Ernesto Investing AI.",
+    "error_version": "O arquivo é de uma versão que este site não reconhece.",
+    "error_vacio": "O arquivo não traz dados.",
+    "error_clave": "O arquivo traz uma chave que não é do site: «{clave}». Nada foi importado.",
+    "error_tamano": "O arquivo tem mais de {max}. Nada foi importado.",
+    "importar_titulo": "Importar estes dados?",
+    "importar_texto": {
+      "one": "{n} dado será salvo neste navegador e substituirá o que tiver a mesma chave. Depois a página é recarregada.",
+      "other": "{n} dados serão salvos neste navegador e substituirão os que tiverem a mesma chave. Depois a página é recarregada."
+    },
+    "importar_confirmar": "Importar",
+    "importado": {
+      "one": "{n} dado importado.",
+      "other": "{n} dados importados."
+    },
+    "borrado": "Apagado: {que}.",
+    "borrar_todo_titulo": "Apagar todos os seus dados?",
+    "borrar_todo_texto": "Serão apagados a watchlist, os alertas, a carteira e as ordens simuladas, as notificações, o perfil e as preferências deste navegador. Não dá para desfazer; se quiser guardá-los, exporte antes.",
+    "borrar_todo_confirmar": "Apagar tudo",
+    "borrado_todo": "Seus dados foram apagados. A página está recarregando.",
+    "g_watchlist": "Watchlist",
+    "g_alertas": "Alertas",
+    "g_cartera": "Carteira simulada",
+    "g_ordenes": "Ordens simuladas",
+    "g_notificaciones": "Notificações",
+    "g_recomendaciones": "Recomendações aceitas ou descartadas",
+    "g_perfil": "Perfil",
+    "g_preferencias": "Preferências (idioma, tema, modo, acessibilidade)",
+    "g_vistas": "Últimas visualizações e filtros",
+    "g_otros": "Outros",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#} (simulado)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "Prioriza baixa volatilidade e menor perda esperada nas quedas.",
@@ -1524,5 +1587,9 @@
     "inicio": "Ir para o painel",
     "buscar": "Buscar no sistema",
     "ayuda": "Abrir a Ajuda"
+  },
+  "sim": {
+    "insignia": "SIMULAÇÃO",
+    "insignia_texto": "Sem dinheiro real: as ordens são fictícias e ficam salvas neste navegador."
   }
 }

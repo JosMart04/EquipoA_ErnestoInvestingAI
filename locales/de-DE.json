@@ -33,7 +33,9 @@
     "no": "Nein",
     "cargando": "Daten werden geladen …",
     "reintentar": "Erneut versuchen",
-    "tabla_region": "Tabelle: {titulo}"
+    "tabla_region": "Tabelle: {titulo}",
+    "deshacer": "Rückgängig",
+    "deshecho": "Rückgängig gemacht: {accion}"
   },
   "nav": {
     "etiqueta": "Systemmodule",
@@ -147,7 +149,10 @@
     "copiar_enlace": "Link kopieren",
     "copiar_enlace_titulo": "Den Link zu dieser Ansicht kopieren, mit Wertpapier, Filtern und Zeitraum",
     "enlace_copiado": "Link kopiert. Wer ihn öffnet, sieht dieselbe Ansicht.",
-    "enlace_no_copiado": "Kopieren nicht möglich; der Link steht in der Adressleiste."
+    "enlace_no_copiado": "Kopieren nicht möglich; der Link steht in der Adressleiste.",
+    "notif_borrar": "Benachrichtigung löschen: {texto}",
+    "notif_borrar_corto": "Löschen",
+    "notif_borrada": "Benachrichtigung gelöscht."
   },
   "aviso": {
     "profesor": {
@@ -473,7 +478,12 @@
     "alerta_borrada": "Alarm gelöscht: {condicion}.",
     "segun_cierre": "Stand Schlusskurs vom {fecha}: {hora_local} ({zona}).",
     "vacia_titulo": "Nichts in Beobachtung",
-    "vacia_accion": "Wertpapiere entdecken"
+    "vacia_accion": "Wertpapiere entdecken",
+    "col_creada": "Erstellt",
+    "creada_ejemplo": "Beispiel (Kursdatei)",
+    "disparada_cierre": "laut Schlusskurs vom {fecha}",
+    "tipo_aria": "Art des Alarms {condicion}",
+    "alerta_editada": "Alarm geändert: {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "Simulierter Handel · Ernesto Investing AI",
@@ -1198,6 +1208,59 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "Wo Ihre Daten gespeichert sind",
+    "intro": "Es gibt keine Konten und keine Server: Alles, was sich die Website merkt, wird in diesem Browser gespeichert (localStorage), unter Schlüsseln, die mit „eia_“ beginnen. Niemand sonst sieht es, und nichts geht über das Internet. Mit „Exportieren“ und „Importieren“ können Sie die Daten in einen anderen Browser übertragen oder sie löschen.",
+    "tabla": "In diesem Browser gespeicherte Daten",
+    "col_que": "Was",
+    "col_donde": "Wo",
+    "col_claves": "Schlüssel",
+    "col_tamano": "Größe",
+    "col_acciones": "Aktionen",
+    "donde": "Dieser Browser (localStorage)",
+    "sin_guardar": "Noch nichts gespeichert",
+    "sin_guardar_corto": "—",
+    "borrar": "Löschen",
+    "borrar_aria": "{que} löschen",
+    "total": "Gesamt",
+    "sesion": "Kamera- und Sprachberechtigungen werden nur gespeichert, solange der Tab geöffnet ist (sessionStorage).",
+    "exportar": "Meine Daten exportieren (JSON)",
+    "importar": "Aus einer Datei importieren",
+    "borrar_todo": "Alle meine Daten löschen",
+    "exportado": {
+      "one": "Eine Datei mit {n} gespeicherten Eintrag wurde heruntergeladen.",
+      "other": "Eine Datei mit {n} gespeicherten Einträgen wurde heruntergeladen."
+    },
+    "error_json": "Die Datei ist kein gültiges JSON.",
+    "error_formato": "Die Datei ist kein Export von Ernesto Investing AI.",
+    "error_version": "Die Datei stammt aus einer Version, die diese Website nicht kennt.",
+    "error_vacio": "Die Datei enthält keine Daten.",
+    "error_clave": "Die Datei enthält einen Schlüssel, der nicht zur Website gehört: „{clave}“. Es wurde nichts importiert.",
+    "error_tamano": "Die Datei ist größer als {max}. Es wurde nichts importiert.",
+    "importar_titulo": "Diese Daten importieren?",
+    "importar_texto": {
+      "one": "{n} Eintrag wird in diesem Browser gespeichert und ersetzt den mit demselben Schlüssel. Danach wird die Seite neu geladen.",
+      "other": "{n} Einträge werden in diesem Browser gespeichert und ersetzen die mit demselben Schlüssel. Danach wird die Seite neu geladen."
+    },
+    "importar_confirmar": "Importieren",
+    "importado": {
+      "one": "{n} Eintrag importiert.",
+      "other": "{n} Einträge importiert."
+    },
+    "borrado": "Gelöscht: {que}.",
+    "borrar_todo_titulo": "Alle Ihre Daten löschen?",
+    "borrar_todo_texto": "Gelöscht werden Watchlist, Alarme, simuliertes Portfolio und Orders, Benachrichtigungen, Profil und Einstellungen in diesem Browser. Das lässt sich nicht rückgängig machen; exportieren Sie die Daten vorher, wenn Sie sie behalten möchten.",
+    "borrar_todo_confirmar": "Alles löschen",
+    "borrado_todo": "Ihre Daten wurden gelöscht. Die Seite wird neu geladen.",
+    "g_watchlist": "Watchlist",
+    "g_alertas": "Alarme",
+    "g_cartera": "Simuliertes Portfolio",
+    "g_ordenes": "Simulierte Orders",
+    "g_notificaciones": "Benachrichtigungen",
+    "g_recomendaciones": "Angenommene oder verworfene Empfehlungen",
+    "g_perfil": "Profil",
+    "g_preferencias": "Einstellungen (Sprache, Design, Modus, Barrierefreiheit)",
+    "g_vistas": "Letzte Ansichten und Filter",
+    "g_otros": "Sonstiges",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#} (simuliert)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "Bevorzugt geringe Volatilität und einen geringeren erwarteten Verlust bei Kursrückgängen.",
@@ -1524,5 +1587,9 @@
     "inicio": "Zum Dashboard",
     "buscar": "Im System suchen",
     "ayuda": "Hilfe öffnen"
+  },
+  "sim": {
+    "insignia": "SIMULATION",
+    "insignia_texto": "Kein echtes Geld: Die Orders sind fiktiv und werden in diesem Browser gespeichert."
   }
 }

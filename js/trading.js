@@ -122,7 +122,7 @@
     const fila = (k, v) => `<tr><th scope="row" class="l">${esc(k)}</th><td>${v}</td></tr>`;
     EIA.ui.confirmar({
       titulo: t("trading.confirmar_titulo"),
-      contenido: `<p>${esc(t("trading.confirmar_texto"))}</p><table class="resumen-orden"><caption class="sr">${esc(t("trading.confirmar_titulo"))}</caption><tbody>
+      contenido: `${EIA.ui.insigniaSimulacion("en-dialogo")}<p>${esc(t("trading.confirmar_texto"))}</p><table class="resumen-orden"><caption class="sr">${esc(t("trading.confirmar_titulo"))}</caption><tbody>
 ${fila(t("trading.col_activo"), `<bdi>${esc(o.ticker)}</bdi>`)}${fila(t("trading.col_lado"), esc(t(o.lado === "C" ? "trading.compra" : "trading.venta")))}
 ${fila(t("trading.col_cantidad"), esc(EIA.fmt.ent(n)))}${fila(t("trading.col_precio"), esc(usd(p)))}
 ${fila(t("trading.col_total"), `<strong>${esc(usd(total))}</strong>`)}${fila(t("trading.efectivo_despues"), esc(usd(despues)))}</tbody></table>`,

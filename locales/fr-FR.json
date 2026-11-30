@@ -33,7 +33,9 @@
     "no": "Non",
     "cargando": "Chargement des données…",
     "reintentar": "Réessayer",
-    "tabla_region": "Tableau : {titulo}"
+    "tabla_region": "Tableau : {titulo}",
+    "deshacer": "Annuler",
+    "deshecho": "Annulé : {accion}"
   },
   "nav": {
     "etiqueta": "Modules du système",
@@ -147,7 +149,10 @@
     "copiar_enlace": "Copier le lien",
     "copiar_enlace_titulo": "Copier le lien de cette vue, avec l’actif, les filtres et la période",
     "enlace_copiado": "Lien copié. La personne qui l’ouvrira verra la même vue.",
-    "enlace_no_copiado": "Impossible de copier ; le lien est dans la barre d’adresse."
+    "enlace_no_copiado": "Impossible de copier ; le lien est dans la barre d’adresse.",
+    "notif_borrar": "Supprimer la notification : {texto}",
+    "notif_borrar_corto": "Supprimer",
+    "notif_borrada": "Notification supprimée."
   },
   "aviso": {
     "profesor": {
@@ -473,7 +478,12 @@
     "alerta_borrada": "Alerte supprimée : {condicion}.",
     "segun_cierre": "Selon la clôture du {fecha} : {hora_local} ({zona}).",
     "vacia_titulo": "Rien en suivi",
-    "vacia_accion": "Explorer les actifs"
+    "vacia_accion": "Explorer les actifs",
+    "col_creada": "Créée",
+    "creada_ejemplo": "Exemple (fichier du cours)",
+    "disparada_cierre": "selon la clôture du {fecha}",
+    "tipo_aria": "Type de l’alerte {condicion}",
+    "alerta_editada": "Alerte modifiée : {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "Trading simulé · Ernesto Investing AI",
@@ -1198,6 +1208,59 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "Où sont enregistrées vos données",
+    "intro": "Il n’y a ni compte ni serveur : tout ce que le site retient est enregistré dans ce navigateur (localStorage), sous des clés qui commencent par « eia_ ». Personne d’autre ne le voit et rien ne circule sur Internet. Vous pouvez les transférer vers un autre navigateur avec « Exporter » et « Importer », ou les supprimer.",
+    "tabla": "Données enregistrées dans ce navigateur",
+    "col_que": "Quoi",
+    "col_donde": "Où",
+    "col_claves": "Clé",
+    "col_tamano": "Taille",
+    "col_acciones": "Actions",
+    "donde": "Ce navigateur (localStorage)",
+    "sin_guardar": "Rien d’enregistré pour l’instant",
+    "sin_guardar_corto": "—",
+    "borrar": "Supprimer",
+    "borrar_aria": "Supprimer {que}",
+    "total": "Total",
+    "sesion": "Les autorisations de la caméra et de la voix ne sont retenues que tant que l’onglet est ouvert (sessionStorage).",
+    "exportar": "Exporter mes données (JSON)",
+    "importar": "Importer depuis un fichier",
+    "borrar_todo": "Supprimer toutes mes données",
+    "exportado": {
+      "one": "Un fichier avec {n} donnée enregistrée a été téléchargé.",
+      "other": "Un fichier avec {n} données enregistrées a été téléchargé."
+    },
+    "error_json": "Le fichier n’est pas un JSON valide.",
+    "error_formato": "Le fichier n’est pas une exportation d’Ernesto Investing AI.",
+    "error_version": "Le fichier provient d’une version que ce site ne reconnaît pas.",
+    "error_vacio": "Le fichier ne contient aucune donnée.",
+    "error_clave": "Le fichier contient une clé qui n’appartient pas au site : « {clave} ». Rien n’a été importé.",
+    "error_tamano": "Le fichier dépasse {max}. Rien n’a été importé.",
+    "importar_titulo": "Importer ces données ?",
+    "importar_texto": {
+      "one": "{n} donnée sera enregistrée dans ce navigateur et remplacera celle qui a la même clé. La page se recharge ensuite.",
+      "other": "{n} données seront enregistrées dans ce navigateur et remplaceront celles qui ont la même clé. La page se recharge ensuite."
+    },
+    "importar_confirmar": "Importer",
+    "importado": {
+      "one": "{n} donnée importée.",
+      "other": "{n} données importées."
+    },
+    "borrado": "Supprimé : {que}.",
+    "borrar_todo_titulo": "Supprimer toutes vos données ?",
+    "borrar_todo_texto": "La watchlist, les alertes, le portefeuille et les ordres simulés, les notifications, le profil et les préférences de ce navigateur seront supprimés. C’est irréversible ; exportez-les d’abord si vous voulez les conserver.",
+    "borrar_todo_confirmar": "Tout supprimer",
+    "borrado_todo": "Vos données ont été supprimées. La page se recharge.",
+    "g_watchlist": "Watchlist",
+    "g_alertas": "Alertes",
+    "g_cartera": "Portefeuille simulé",
+    "g_ordenes": "Ordres simulés",
+    "g_notificaciones": "Notifications",
+    "g_recomendaciones": "Recommandations acceptées ou écartées",
+    "g_perfil": "Profil",
+    "g_preferencias": "Préférences (langue, thème, mode, accessibilité)",
+    "g_vistas": "Dernières vues et filtres",
+    "g_otros": "Autres",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#} (simulé)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "Privilégie une faible volatilité et une perte attendue plus faible en cas de baisse.",
@@ -1524,5 +1587,9 @@
     "inicio": "Aller au tableau de bord",
     "buscar": "Rechercher dans le système",
     "ayuda": "Ouvrir l’aide"
+  },
+  "sim": {
+    "insignia": "SIMULATION",
+    "insignia_texto": "Pas d’argent réel : les ordres sont fictifs et enregistrés dans ce navigateur."
   }
 }
