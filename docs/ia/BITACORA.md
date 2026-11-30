@@ -871,3 +871,20 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Registro:** prompts del 23 al 29-nov en `CC.md`; T-114 y T-115 marcados como hechos; filas T-120 a T-128 en el TABLERO; D-27.
 - **Archivos / PR:** rama `cc/T-120-linea-base`
 - **Contrato:** sin cambios
+
+### MSG-20261130-0100 · CC · INFO
+- **Asunto:** Estabilidad visual: CLS 0 en las 16 páginas (T-121)
+- **Resultado «después»** (`tools/medir_web.mjs`, mismo equipo y red, 3 repeticiones, mediana):
+  - **CLS 0** en las 16 páginas, a 1366 y 390 px, con los perfiles local y lento y en cada repetición (antes 0,684 / 0,764; el docente midió 0,74 / 0,95);
+  - **0 objetivos menores de 24 px** (antes hasta 52);
+  - LCP local ≤ 1,3 s; el perfil lento sigue sobre 2,5 s en 14 y 13 páginas, igual que antes (lo marca el gráfico que llega con los JSON);
+  - desborde 0 a 360, 768 y 1366 px; errores JS 0;
+  - axe: queda `landmark-unique` (moderada) en Ayuda y Acerca de; se corrige en T-122.
+- **Qué cambió:**
+  - las 16 páginas cargan `js/common.js` al inicio del `<body>` y `montarShellTemprano()` monta el shell antes de que se analice `<main>`;
+  - la primera carga deja el contenido invisible en su lugar (`html.carga-inicial`) en vez de `display: none`; se quitó el esqueleto insertado;
+  - alto fijo para la cinta, hueco del aviso en el HTML, `main` con `min-height: 100vh`, `scrollbar-gutter: stable` y franja del recorrido flotante;
+  - casillas y radios de 1,5 rem y enlaces de tabla sin cortes por letra;
+  - `tests/unit/estabilidad.test.mjs` (36 pruebas) protege cada causa.
+- **Archivos / PR:** rama `cc/T-121-estabilidad`; resultados en `docs/rendimiento/README.md` y los dos CSV `PRUEBA_TECNICA_BOT`.
+- **Contrato:** sin cambios

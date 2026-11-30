@@ -366,7 +366,9 @@
      Zona 2 del Lab (recursos externalizados): textos en locales/<tag>.json con claves por función, respaldo en es-PE
      para la clave que falte, lang y dir en <html>, formatos con Intl en caché por idioma y zona, plurales con
      Intl.PluralRules y orden con Intl.Collator. La divisa nunca se convierte al cambiar de idioma (Lab L.2 y L.8). */
-  let _idioma = null, _dic = {}, _dicRespaldo = null;
+  // _dicCargado: hasta que llega el primer diccionario, el shell se monta con rótulos vacíos (misma geometría, sin
+  // «⟦clave⟧» ni avisos en la consola) para que la página se pinte ya con su estructura final (Spec W14 G.5.3, CLS)
+  let _idioma = null, _dic = {}, _dicRespaldo = null, _dicCargado = false;
   const avisados = new Set();
   /** Herramienta de calidad (pseudolocalización y medición): js/lib/i18n-calidad.js, cargado antes que este archivo. */
   const calidad = () => (global.EIALib && global.EIALib.i18nCalidad) || (typeof require === "function" ? require("./lib/i18n-calidad.js") : null);
@@ -423,6 +425,7 @@
       v = typeof v[cat] === "string" ? v[cat] : v.other;
     }
     if (typeof v !== "string") {
+      if (!_dicCargado) return ""; // arranque: el diccionario aún no llegó
       if (!avisados.has(clave) && global.console) { avisados.add(clave); console.warn("i18n: falta la clave " + clave); }
       return "⟦" + clave + "⟧";
     }
@@ -462,7 +465,7 @@
   };
   /** Solo para pruebas y para el arranque: instala un diccionario ya cargado (y, opcional, el de respaldo es-PE). */
   EIA.usarDiccionario = function (dic, idioma, respaldo) {
-    _dic = dic || {}; _dicRespaldo = respaldo || null;
+    _dic = dic || {}; _dicRespaldo = respaldo || null; _dicCargado = true;
     if (idioma) _idioma = idioma;
     formateadores.clear();
   };
@@ -1228,8 +1231,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   function ofrecerTour() {
     if (document.body.dataset.page !== "dashboard" || EIA.estado.get("eia_tour") || $(".franja-tour")) return;
     const t = EIA.t, cinta = $("#cinta");
-    const f = document.createElement("div");
-    f.className = "franja-tour"; f.setAttribute("role", "note");
+    // <aside> con nombre: es una región complementaria (axe «region»: todo el contenido dentro de un landmark)
+    const f = document.createElement("aside");
+    f.className = "franja-tour"; f.setAttribute("aria-label", t("shell.accion_tour"));
     f.innerHTML = `${EIA.ui.icono("ayuda")}<span>${esc(t("shell.tour_franja"))}</span><button type="button" class="primary" data-franja="si">${esc(t("shell.tour_iniciar"))}</button><button type="button" data-franja="no">${esc(t("shell.tour_descartar"))}</button>`;
     f.addEventListener("click", e => {
       const b = e.target.closest("button[data-franja]"); if (!b) return;
@@ -1356,14 +1360,38 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     aplicarLateral();
     const b = $("#btn-plegar"); if (b) b.setAttribute("aria-pressed", String(plegado()));
   }
+  /** Montaje temprano del shell (Spec W14 G.5.3): js/common.js se carga al inicio del <body>, antes de <main>, y aquí
+      se inserta ya la barra lateral, la barra superior y el hueco de la cinta con su geometría final (tema, tamaño de
+      texto, barra lateral plegada y dirección del idioma pedido). Así la primera pintura ya tiene la estructura y el
+      contenido no se desplaza cuando llegan el diccionario y los datos: los rótulos se completan sin mover nada. */
+  function montarShellTemprano() {
+    if (!hayDOM || !document.body || $("header.top")) return;
+    applyTheme(EIA.estado.get("eia_theme"));
+    EIA.aplicarPreferencias();
+    aplicarLateral();
+    // Dirección provisional según el idioma pedido (el manifiesto aún no llegó): una página en árabe ya se pinta en RTL
+    const pedido = String(parametros().get("lang") || EIA.estado.get("eia_lang") || "");
+    if (pedido) { document.documentElement.lang = pedido; document.documentElement.dir = ESCRITURAS_RTL.includes(pedido.split("-")[0].toLowerCase()) ? "rtl" : "ltr"; }
+    document.body.classList.add("con-lateral");
+    // Primera carga: el contenido ocupa su lugar sin verse hasta que el módulo se pinta (css: html.carga-inicial).
+    // Respaldo: si algo falla antes de terminar, a los 10 s se muestra igual.
+    document.documentElement.classList.add("carga-inicial");
+    global.setTimeout(finCargaInicial, 10000);
+    document.body.insertAdjacentHTML("afterbegin", '<a class="skip" href="#contenido"></a><nav class="lateral" id="lateral"></nav><div class="lat-fondo" hidden></div><header class="top"></header><div id="cinta" class="cinta" role="region"></div>');
+    $("#lateral").innerHTML = plantillaLateral();
+    $("header.top").innerHTML = plantillaCabecera();
+    ajustarBarra(); // la misma distribución (filas, marca solo con logo) que tendrá cuando lleguen los textos
+  }
+  /** Fin de la primera carga: el contenido, que ya ocupaba su lugar, se hace visible de una vez (sin desplazamientos). */
+  function finCargaInicial() { if (hayDOM) document.documentElement.classList.remove("carga-inicial"); }
   /** Construye la estructura fija de la página (una sola vez). Conserva el nombre de la base. */
+  let _shellListo = false;
   function buildShell() {
     applyTheme(EIA.estado.get("eia_theme"));
     EIA.aplicarPreferencias();
-    if ($("header.top")) return;
-    aplicarLateral();
-    document.body.classList.add("con-lateral");
-    document.body.insertAdjacentHTML("afterbegin", '<a class="skip" href="#contenido"></a><nav class="lateral" id="lateral"></nav><div class="lat-fondo" hidden></div><header class="top"></header><div id="cinta" class="cinta" role="region" hidden></div>');
+    if (_shellListo) return;
+    _shellListo = true;
+    montarShellTemprano(); // si la página carga common.js al final (base del curso), se monta aquí
     const main = $("main");
     if (main) { main.id = "contenido"; main.setAttribute("tabindex", "-1"); }
     prepararMigas();
@@ -1553,26 +1581,6 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       d.abrir();
     });
   };
-  /** Esqueleto de carga con la forma de la página (main[data-esqueleto] = "kpis,grafico,tabla"). Decorativo. */
-  const FORMAS_ESQUELETO = {
-    kpis: '<div class="esq-fila">' + '<div class="esq esq-kpi"></div>'.repeat(3) + "</div>",
-    grafico: '<div class="esq esq-grafico"></div>',
-    tabla: '<div class="esq-tabla">' + '<div class="esq esq-linea"></div>'.repeat(6) + "</div>",
-    texto: '<div class="esq-tabla">' + '<div class="esq esq-linea"></div>'.repeat(3) + "</div>"
-  };
-  EIA.ui.esqueleto = formas => `<div class="esqueleto-pagina" aria-hidden="true">${String(formas || "kpis,grafico,tabla").split(",").map(f => FORMAS_ESQUELETO[f.trim()] || "").join("")}</div>`;
-  function mostrarEsqueleto(main) {
-    if ($(":scope > .esqueleto-pagina", main)) return;
-    const ref = $(":scope > .aviso", main) || $(":scope > .sub", main) || $("h1", main);
-    const tmp = document.createElement("div"); tmp.innerHTML = EIA.ui.esqueleto(main.dataset.esqueleto);
-    if (ref) ref.after(tmp.firstChild); else main.prepend(tmp.firstChild);
-    main.classList.add("cargando");
-    EIA.ui.anunciar(EIA.t("comun.cargando"));
-  }
-  function quitarEsqueleto(main) {
-    $$(":scope > .esqueleto-pagina", main).forEach(n => n.remove());
-    main.classList.remove("cargando");
-  }
 
   /** Ficha de la IA (Amershi G1, G2, G11, G17, G10). filas = {que_hace, que_tan_bien, por_que, controlas, ignorar} ya traducidas. */
   EIA.ui.fichaIA = function (destino, filas) {
@@ -2123,9 +2131,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   let _modulo = null, _datos = null, _vuelta = 0, _listo = false;
   async function correr(recargar) {
     const vuelta = ++_vuelta, main = $("main");
+    // Mientras carga, el contenido NO se oculta ni se inserta un esqueleto aparte (las dos cosas desplazaban la página,
+    // Spec W14 G.5.3): cada contenedor reserva su alto y, vacío, muestra el brillo de carga en su sitio (css: .reserva)
     if (main) main.setAttribute("aria-busy", "true");
-    // El esqueleto solo aparece si la carga tarda: con datos en caché no parpadea
-    const reloj = main && (recargar || _datos === null) ? setTimeout(() => { if (vuelta === _vuelta) mostrarEsqueleto(main); }, 150) : null;
     try {
       _parcial = false;
       await EIA.meta();
@@ -2137,8 +2145,8 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     } catch (e) {
       if (vuelta === _vuelta) { EIA.ui.aviso(_modulo.id); EIA.ui.error(e); }
     } finally {
-      clearTimeout(reloj);
-      if (vuelta === _vuelta && main) { main.removeAttribute("aria-busy"); quitarEsqueleto(main); }
+      if (vuelta === _vuelta && main) main.removeAttribute("aria-busy");
+      if (vuelta === _vuelta) finCargaInicial();
     }
   }
   /** Registra el módulo de la página: {id, cargar: async () => datos, pintar: datos => void}.
@@ -2156,6 +2164,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     catch (e) {
       // Último recurso: sin diccionario no hay textos; se informa en los dos idiomas.
       const m = $("main");
+      finCargaInicial();
       if (m) m.insertAdjacentHTML("afterbegin", '<p class="err" role="alert">No se pudo cargar locales/. Abra el sitio desde un servidor (GitHub Pages o <code>python -m http.server</code>). / Could not load locales/. Open the site from a web server.</p>');
       return;
     }
@@ -2180,6 +2189,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       // Páginas de la base que aún usan window.init
       EIA.ui.aviso(document.body.dataset.page || "generico");
       if (global.init) { try { await global.init(); } catch (e) { EIA.ui.error(e); } }
+      finCargaInicial();
     }
     reanudarAccesibilidad();
   }
@@ -2215,6 +2225,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   if (hayDOM) {
     Object.assign(global, api);
     if (!global.I18N) global.I18N = EIA.i18n;
+    montarShellTemprano(); // ya hay <body> (common.js va al inicio del body): el shell sale en la primera pintura
     document.addEventListener("DOMContentLoaded", arrancar);
   }
 })(typeof window !== "undefined" ? window : globalThis);

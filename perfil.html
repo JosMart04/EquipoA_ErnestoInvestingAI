@@ -16,10 +16,13 @@
 <link rel="alternate" hreflang="qu-PE" href="perfil.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="perfil.html">
 </head>
-<body data-page="perfil"><main data-esqueleto="kpis,texto">
+<body data-page="perfil">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="perfil.titulo">Perfil</h1>
 <p class="sub" data-i18n="perfil.sub">Tu alias, tu perfil de riesgo y tu actividad en la demo. Todo se guarda solo en este navegador.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <div class="dos-col">
   <section class="card" aria-labelledby="h-datos">
     <h2 id="h-datos" data-i18n="perfil.datos_titulo">Tus datos</h2>
@@ -58,7 +61,5 @@
     <p><button type="button" id="borrar" class="peligro" data-i18n="perfil.borrar">Borrar mis datos locales</button></p>
   </section>
 </div>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/perfil.js"></script>
 </main></body></html>

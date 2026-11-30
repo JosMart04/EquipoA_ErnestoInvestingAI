@@ -62,7 +62,9 @@ const JS = `()=>{const q=s=>[...document.querySelectorAll(s)];
   lang:document.documentElement.lang||'', desborde:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth),
   obj_menor24:vis.filter(e=>{const r=e.getBoundingClientRect();return r.width<24||r.height<24}).length,
   lcp_ms:Math.round(__v.lcp), cls:+__v.cls.toFixed(3), kb:Math.round(rec.reduce((s,r)=>s+(r.transferSize||r.encodedBodySize||0),0)/1024),
-  manifest:q('link[rel=manifest]').length>0, fuentes:__v.fuentes}}`;
+  manifest:q('link[rel=manifest]').length>0, fuentes:__v.fuentes,
+  pequenos:vis.filter(e=>{const r=e.getBoundingClientRect();return r.width<24||r.height<24}).slice(0,12).map(e=>{const r=e.getBoundingClientRect();
+   return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):'')+(e.type?'['+e.type+']':'')+' '+Math.round(r.width)+'×'+Math.round(r.height)+' «'+(e.textContent||'').trim().slice(0,18)+'»'})}}`;
 
 const puertoLibre = () => new Promise(ok => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => ok(p)); }); });
 async function esperarServidor(url) {
@@ -125,7 +127,10 @@ try {
     filas.push(fila);
     console.log(`${VERSION} ${PERFIL} ${pagina} ${ancho}px #${rep} → CLS ${m.cls} · LCP ${m.lcp_ms} ms · desborde ${m.desborde} · <24px ${m.obj_menor24} · errores ${errores.length}` +
       (fila.axe_reglas !== "" ? ` · axe ${fila.axe_reglas}/${fila.axe_nodos}` : ""));
-    if (FUENTES) for (const f of m.fuentes.filter(x => x.v >= 0.005)) console.log(`    ${String(f.t).padStart(5)} ms  ${f.v.toFixed(4)}  ${f.n}`);
+    if (FUENTES) {
+      for (const f of m.fuentes.filter(x => x.v >= 0.005)) console.log(`    ${String(f.t).padStart(5)} ms  ${f.v.toFixed(4)}  ${f.n}`);
+      if (m.pequenos.length) console.log("    < 24 px: " + m.pequenos.join(" · "));
+    }
     await ctx.close();
   }
 } finally {

@@ -48,6 +48,37 @@ node tools/medir_web.mjs --fuentes --paginas index --anchos 1366    # diagnósti
 3. el esqueleto se inserta a los 150 ms y se quita al llegar los datos;
 4. la cinta, el aviso de simulación y la franja del recorrido entran dentro del flujo, después de pintar.
 
-## Después
+## Después: T-121 (estabilidad visual)
 
-Se completa al cerrar T-121 (estabilidad visual), con el mismo método, equipo y red.
+Mismo método, equipo y red; 3 repeticiones por página y ancho, mediana.
+
+| Perfil | Ancho | CLS mediano de las 16 páginas | Páginas con CLS ≤ 0,10 | LCP mediano | Objetivos < 24 px (máximo) | Desborde |
+|---|---|---|---|---|---|---|
+| local | 1366 px | **0,000** (antes 0,684) | **16 de 16** (antes 0) | 392 ms (antes 370) | **0** (antes 21) | 0 px (también a 768 y 360) |
+| local | 390 px | **0,000** (antes 0,764) | **16 de 16** (antes 0) | 370 ms (antes 308) | **0** (antes 52) | 0 px |
+| lento | 1366 px | **0,000** (antes 0,236) | **16 de 16** (antes 0) | 4302 ms (antes 4398) | **0** (antes 21) | 0 px |
+| lento | 390 px | **0,000** (antes 0,328) | **16 de 16** (antes 0) | 4074 ms (antes 3574) | **0** (antes 52) | 0 px |
+
+- **CLS:** 0 en las 16 páginas, en los dos anchos y en los dos perfiles, en cada una de las 3 repeticiones. Ya no hay
+  «tres peores páginas» de CLS; ninguna se desplaza.
+- **LCP (perfil local):** ≤ 1,3 s en todas las páginas (meta ≤ 2,5 s). Las tres más lentas son Optimizador a 1366 px
+  (1288 ms), Regresión a 390 px (1252 ms) y Dashboard a 1366 px (1220 ms): las tres esperan un gráfico de ECharts.
+- **LCP (perfil lento):** sigue por encima de 2,5 s en 14 y 13 páginas, igual que antes (14 y 12). Es un perfil de
+  estrés (CPU ×4, 1,6 Mbps, 150 ms) que el docente no usa; el LCP lo marca el gráfico o la tabla que llegan con los
+  JSON, y T-121 no cambia cuánto se descarga ni cuánto se calcula. Las tres más lentas: Dashboard a 1366 px (7964 ms),
+  Optimizador a 390 px (7872 ms) y Regresión a 390 px (7864 ms).
+- **Errores JS y recursos fallidos:** 0 en todas las páginas.
+- **axe:** queda una regla moderada (`landmark-unique`) en Ayuda y Acerca de: la sección y la tabla desplazable que
+  contiene tienen el mismo nombre. La del Dashboard desapareció. Se corrige en T-122.
+
+**Qué se corrigió** (detalle en `tests/unit/estabilidad.test.mjs`, que protege cada causa):
+1. `js/common.js` se carga al inicio del `<body>` y `montarShellTemprano()` inserta la barra lateral, la barra
+   superior y la cinta antes de que el navegador analice `<main>`; los rótulos quedan vacíos hasta que llega el
+   diccionario, con la misma geometría;
+2. la primera carga deja el contenido **invisible en su lugar** (`html.carga-inicial` + `visibility: hidden`) en
+   vez de sacarlo del flujo con `display: none`, y termina siempre (al pintar el módulo, con error o a los 10 s);
+3. ya no se inserta ni se quita un esqueleto aparte: cada contenedor reserva su alto y brilla en su sitio;
+4. la cinta tiene alto fijo, el aviso de simulación tiene su hueco en el HTML, `main` ocupa al menos la ventana (el
+   pie empieza fuera de la vista), la barra de desplazamiento tiene su espacio reservado (`scrollbar-gutter`) y la
+   franja del recorrido es un aviso flotante;
+5. objetivos de 24 px: casillas y radios de 1,5 rem y enlaces de tabla que no se parten letra a letra.

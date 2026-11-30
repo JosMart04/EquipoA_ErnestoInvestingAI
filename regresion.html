@@ -16,10 +16,13 @@
 <link rel="alternate" hreflang="qu-PE" href="regresion.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="regresion.html">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="regresion"><main>
+<body data-page="regresion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="regresion.titulo">Regresión de precios a 30 sesiones</h1>
 <p class="sub" data-i18n="regresion.sub">¿Hacia dónde podría ir el precio? Cada modelo proyecta un camino; la banda muestra cuánto discrepan.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <div id="ficha"></div>
 
 <section class="card" id="corte-real" hidden>
@@ -63,7 +66,5 @@
     <dt data-i18n="regresion.col_mejora">Mejora frente a la persistencia</dt><dd data-i18n="regresion.def_mejora">Cuánto reduce el MAPE frente a suponer que el precio no cambia. Positivo: el modelo aporta algo.</dd>
   </dl>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/regresion.js"></script>
 </main></body></html>

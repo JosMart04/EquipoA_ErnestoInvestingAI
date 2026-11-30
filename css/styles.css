@@ -127,11 +127,21 @@
 * { box-sizing: border-box; }
 /* El atributo hidden siempre oculta: un display del autor (p. ej. .row o .acciones con flex) lo anulaba */
 [hidden] { display: none !important; }
-html { scroll-padding-top: 7rem; } /* el foco nunca queda tapado por la cabecera fija (WCAG 2.4.11) */
+html { scroll-padding-top: 7rem; scrollbar-gutter: stable; } /* la barra de desplazamiento no corre el contenido al aparecer (CLS) */
+/* el foco nunca queda tapado por la cabecera fija (WCAG 2.4.11) */
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif; overflow-wrap: break-word; }
 a { color: var(--ac); }
+/* Enlaces en texto y tablas: relleno vertical para un objetivo de 24 px de alto sin cambiar el alto de la línea (WCAG 2.5.8) */
+:where(main, footer.pie) a:not(.btn) { padding-block: .2rem; }
 :focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
-main { max-width: 86rem; margin: 0 auto; padding: 1.25rem 1.5rem 2.5rem; overflow-wrap: anywhere; }
+main { max-width: 86rem; margin: 0 auto; padding: 1.25rem 1.5rem 2.5rem; overflow-wrap: anywhere; min-height: 100vh; } /* el pie empieza fuera de la vista: crecer el contenido no lo desplaza (CLS) */
+/* Primera carga (Spec W14 G.5.3): el contenido ocupa su lugar pero no se ve hasta que el módulo termina de pintarse.
+   Aparecer no es un desplazamiento; ocultarlo con display:none (como antes) sí movía la página al mostrarlo.
+   El título, el subtítulo y el aviso se ven desde el inicio; detrás, un brillo indica que carga. */
+html.carga-inicial main { position: relative; isolation: isolate; }
+html.carga-inicial main > :not(h1):not(.sub):not(.aviso):not(.migas):not(.estado-error) { visibility: hidden; }
+html.carga-inicial main::before { content: ""; position: absolute; z-index: -1; inset-inline: 1.5rem; top: 9rem; height: min(26rem, 55vh); border-radius: var(--r-3);
+  background: linear-gradient(90deg, var(--hl) 25%, var(--panel-2) 50%, var(--hl) 75%); background-size: 200% 100%; animation: eia-brillo 1.4s ease-in-out infinite; opacity: .7; }
 main:focus { outline: none; }
 h1 { font-size: 1.65rem; margin: .5rem 0; letter-spacing: -.015em; }
 h2 { font-size: 1.15rem; margin: 1.2rem 0 .5rem; }
@@ -165,7 +175,7 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 button.enlace { border: 0; background: none; padding: 0; min-height: 1.75rem; color: var(--ac); text-decoration: underline; font-weight: inherit; text-align: start; }
 label { display: block; font-weight: 600; margin: .5rem 0 .2rem; }
 input, select { font: inherit; padding: .4rem .6rem; border: 1px solid var(--bd-ctl); border-radius: 8px; background: var(--panel); color: var(--fg); width: 100%; max-width: 20rem; min-height: 2.25rem; }
-input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; min-height: 0; padding: 0; accent-color: var(--ac); vertical-align: middle; }
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; flex: none; min-height: 0; padding: 0; margin: 0; accent-color: var(--ac); vertical-align: middle; } /* 24 px (WCAG 2.5.8) */
 .casilla { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; margin: 0; min-height: 2.25rem; cursor: pointer; }
 .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
 .seg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0; }
@@ -279,16 +289,12 @@ header.top[data-barra~="6"] .controles { order: 5; width: 100%; }
 footer.pie { max-width: 86rem; margin: 0 auto; padding: 1rem 1.5rem 2.5rem; border-top: 1px solid var(--bd); }
 .pie-creditos { color: var(--mut); font-size: .85rem; margin: .6rem 0 0; }
 
-/* Estados: carga (esqueleto), vacío y error */
-.esqueleto-pagina { display: grid; gap: 1rem; margin: 1rem 0; }
-.esq-fila { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-.esq { border-radius: var(--r-2); background: linear-gradient(90deg, var(--hl) 25%, var(--panel-2) 50%, var(--hl) 75%); background-size: 200% 100%; animation: eia-brillo 1.4s ease-in-out infinite; }
-.esq-kpi { height: 5.5rem; }
-.esq-grafico { height: 18rem; }
-.esq-tabla { display: grid; gap: .6rem; }
-.esq-linea { height: 1.25rem; }
+/* Estados: carga, vacío y error. La carga NO oculta el contenido ni inserta un esqueleto aparte (eso desplazaba la
+   página, Spec W14 G.5.3): cada contenedor que llega tarde reserva su alto y, mientras está vacío, brilla en su sitio. */
+main[aria-busy="true"] .reserva:empty { border-radius: var(--r-2); background: linear-gradient(90deg, var(--hl) 25%, var(--panel-2) 50%, var(--hl) 75%); background-size: 200% 100%; animation: eia-brillo 1.4s ease-in-out infinite; }
 @keyframes eia-brillo { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-main.cargando > :not(h1):not(.sub):not(.aviso):not(.migas):not(.esqueleto-pagina):not(.estado-error) { display: none; }
+/* Hueco del aviso de simulación: reserva su línea desde la primera pintura y se muestra cuando js/common.js lo llena */
+.aviso:empty { visibility: hidden; min-height: calc(2.626rem + 2px); }
 .vacio { display: grid; justify-items: center; text-align: center; gap: .35rem; padding: 2rem 1rem; border: 1px dashed var(--bd-ctl); border-radius: var(--r-3); background: var(--panel-2); }
 .vacio-ico { width: 2.5rem; height: 2.5rem; color: var(--mut); }
 .vacio-titulo { font-weight: 700; font-size: 1.05rem; margin: .25rem 0 0; }
@@ -318,7 +324,8 @@ main[aria-busy="true"] { cursor: progress; }
 .kpi .v { font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; }
 .stub { border: 2px dashed var(--ac); border-radius: 12px; padding: 1rem; background: var(--panel); min-width: 0; }
 .tag { display: inline-block; padding: .05rem .5rem; border-radius: 999px; border: 1px solid var(--bd-ctl); font-size: .8rem; }
-table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: .93rem; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: .93rem; overflow-wrap: break-word; } /* en una tabla, «anywhere» dejaba columnas de un carácter */
+table a { white-space: nowrap; display: inline-block; min-width: 1.5rem; text-align: center; } /* «B» o «XLF» también ocupan 24 px */
 caption { text-align: start; padding: .4rem .6rem; color: var(--mut); font-size: .88rem; }
 th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--bd); text-align: end; }
 th:first-child, td:first-child, td.l, th.l { text-align: start; }
@@ -620,7 +627,7 @@ legend { font-weight: 600; padding-inline: .3rem; }
 .idiomas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .5rem; }
 .opcion { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; font-weight: 400; margin: .25rem 0; padding: .45rem .6rem; border: 1px solid var(--bd); border-radius: 8px; cursor: pointer; }
 .opcion:has(input:checked) { border-color: var(--ac); background: var(--hl); }
-.opcion input { width: auto; min-height: 0; margin: 0; }
+.opcion input { min-height: 0; margin: 0; } /* conserva los 24 px de input[type=radio] */
 .opciones-fila .opcion { display: inline-flex; margin-inline-end: .5rem; }
 .endonimo { font-weight: 600; font-size: 1.02rem; }
 .idioma-detalle { flex-basis: 100%; font-size: .82rem; }
@@ -700,7 +707,8 @@ table.corr th, table.corr td { text-align: center; position: static; }
 .notif-vacio { margin: 0; padding: 1rem .8rem; }
 .nota-enlace { color: var(--ac); font-weight: 600; }
 /* Cinta de cotizaciones: se pausa al pasar el puntero, al enfocarla o con su botón; quieta con «reducir movimiento» */
-.cinta { display: flex; align-items: center; gap: .5rem; background: var(--panel-2); border-bottom: 1px solid var(--bd); font-size: .85rem; padding-inline-start: .5rem; }
+.cinta { display: flex; align-items: center; gap: .5rem; background: var(--panel-2); border-bottom: 1px solid var(--bd); font-size: .85rem; padding-inline-start: .5rem;
+  height: calc(2.02rem + 1px); overflow: hidden; } /* alto fijo desde la primera pintura: llenarla no desplaza el contenido (CLS) */
 .cinta-pausa { flex: none; min-height: 1.9rem; min-width: 1.9rem; padding: 0; border-color: transparent; background: transparent; display: inline-grid; place-items: center; }
 .cinta-pausa > .ico:first-child { margin: 0; width: 1rem; height: 1rem; }
 .cinta-ventana { display: flex; overflow: hidden; min-width: 0; flex: 1 1 auto; }
@@ -745,7 +753,8 @@ kbd { font: inherit; font-size: .78em; padding: .05rem .35rem; border: 1px solid
 .tour-paso { font-size: .8rem; }
 .tour .acciones { justify-content: flex-end; }
 .tour-objetivo { outline: 3px solid var(--warn) !important; outline-offset: 4px !important; border-radius: var(--r-2); position: relative; z-index: 21; }
-.franja-tour { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .5rem 1.5rem; background: var(--hl); border-bottom: 1px solid var(--bd); font-size: .9rem; }
+/* Franja «¿Primera vez?»: flotante, fuera del flujo, para no empujar el contenido al aparecer (CLS) */
+.franja-tour { position: fixed; z-index: 60; inset-block-end: 1rem; inset-inline-end: 1rem; max-width: min(30rem, calc(100vw - 2rem)); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .75rem 1rem; background: var(--panel); border: 1px solid var(--bd); border-inline-start: 4px solid var(--ac); border-radius: var(--r-2); box-shadow: var(--sombra-3); font-size: .9rem; }
 .franja-tour > span { flex: 1 1 16rem; }
 /* Menú de la cuenta: saludo y acción del recorrido */
 .menu-hola { margin: .25rem .5rem 0; font-weight: 700; }

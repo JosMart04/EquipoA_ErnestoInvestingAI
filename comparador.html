@@ -16,10 +16,15 @@
 <link rel="alternate" hreflang="qu-PE" href="comparador.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="comparador.html">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="comparador"><main data-esqueleto="grafico,tabla">
+<body data-page="comparador">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/estadistica.js"></script>
+<script src="js/lib/mercado.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="comparador.titulo">Comparador de activos</h1>
 <p class="sub" data-i18n="comparador.sub">Compara la evolución de varios activos en la misma escala y su riesgo en el mismo periodo.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <section class="card" aria-labelledby="h-seleccion">
   <h2 id="h-seleccion" data-i18n="comparador.activos_titulo">Activos comparados</h2>
   <ul id="seleccion" class="seleccion"></ul>
@@ -40,9 +45,5 @@
   <h2 id="h-corr" data-i18n="comparador.corr_titulo">Correlación entre los activos elegidos</h2>
   <div id="correlacion"></div>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/lib/estadistica.js"></script>
-<script src="js/lib/mercado.js"></script>
-<script src="js/common.js"></script>
 <script src="js/comparador.js"></script>
 </main></body></html>

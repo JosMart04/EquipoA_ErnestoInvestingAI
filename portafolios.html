@@ -16,10 +16,13 @@
 <link rel="alternate" hreflang="qu-PE" href="portafolios.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="portafolios.html">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="portafolios"><main>
+<body data-page="portafolios">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="portafolios.titulo">Portafolios en tres niveles de riesgo</h1>
 <p class="sub" data-i18n="portafolios.sub">Tres carteras del frente NSGA-II para distintos gustos de riesgo. Compáralas, elige una y, si quieres, llévala a Trading.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <div id="ficha"></div>
 
 <section class="card" id="corte-real" hidden>
@@ -30,7 +33,5 @@
 <div class="grid niveles" id="niveles"></div>
 <div id="grafico"></div>
 <section class="card" id="razones"></section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/portafolios.js"></script>
 </main></body></html>
