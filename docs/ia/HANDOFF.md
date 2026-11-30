@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-11-29 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-121-estabilidad` (versión final W14: estabilidad visual, CLS 0)
+- Rama / último commit: `cc/T-122-rutas` (versión final W14: estado en la URL, historial y 404)
 
 ## Hecho (con evidencia)
 
@@ -82,13 +82,13 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso. En la guía del Lab 14 midió nuestro CLS: 0,74 / 0,95.
   - **T-120** (PR #52): `tools/medir_web.mjs` replica su método. «Antes» da CLS mediano 0,684 / 0,764, con 16 de 16 páginas por encima de 0,25.
   - **T-121** está en revisión en `cc/T-121-estabilidad`: **CLS 0 en las 16 páginas** (1366 y 390 px, perfiles local y lento, 3 repeticiones) y 0 objetivos < 24 px. El shell se monta antes de `<main>` (`montarShellTemprano`), la primera carga oculta con `visibility` (`html.carga-inicial`) y hay huecos reservados. Resultados en `docs/rendimiento/README.md`.
-  - **T-122** avanza en el worktree `../EIA-T122` (rama `cc/T-122-rutas`, basada en T-121): `EIA.ruta` (pushState para el recurso, replaceState para refinar, popstate), estado en la URL en 10 módulos, ruta inválida con salida, «Copiar enlace», `404.html` y `tests/e2e/web.spec.mjs` con los 8 casos del P04.
+  - **T-122** está en revisión en `cc/T-122-rutas` (basada en T-121): `EIA.ruta` en `js/common.js` (pushState para el recurso, replaceState para refinar, `popstate` repinta desde la URL, enfoca el `<h1>` y anuncia el título), estado en la URL en 10 módulos, título por vista, ruta inválida con salida (`EIA.ui.rutaInvalida`), «Copiar enlace» en 8 páginas, `404.html` y `tests/e2e/web.spec.mjs` con los 8 casos del P04. Mapa de rutas en `docs/web/README.md`.
   - Faltan, en orden: **T-123** Vigilancia y Cuenta; **T-124** Recomendaciones; **T-125** aceleradores; **T-126** modelo conceptual y glosario; **T-127** PWA; **T-128** entregables.
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08). El plan está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.
 
 ## Siguiente paso exacto
 0. **Versión final W14:**
-   - fusionar T-121 con la CI en verde; traer `main` a `cc/T-122-rutas`, correr su E2E y abrir su PR. No reintroducir `display: none` durante la carga ni insertar nada en el flujo después de pintar: `tests/unit/estabilidad.test.mjs` lo vigila;
+   - fusionar T-121 y luego T-122 con la CI en verde; seguir con T-123 (Vigilancia con edición y deshacer, «SIMULACIÓN» visible, «Dónde se guardan tus datos»). Un módulo nuevo con estado lo lee con `EIA.ruta.vista(...)`/`EIA.ruta.activo(...)` en cada `pintar` y nunca toca `history` directamente (`tests/unit/ruta.test.mjs`). No reintroducir `display: none` durante la carga ni insertar nada en el flujo después de pintar: `tests/unit/estabilidad.test.mjs` lo vigila;
    - medir con `node tools/medir_web.mjs --version despues --anexar` (y `--perfil lento`); diagnosticar con `--fuentes`;
    - si cambia algo visible: `node tools/capturas_ui.mjs <nombre>` (la etiqueta `ui-antes` es la interfaz anterior) y, si afecta al informe, `node tools/capturas.mjs <nombre>`;
    - `tools/i18n/medir_i18n.mjs` (versión B) ya mide por defecto todas las páginas de `PAGINAS_NAV`;

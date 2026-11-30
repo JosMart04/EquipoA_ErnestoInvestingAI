@@ -29,12 +29,18 @@
   /* ═════════════ Pintado (DOM) ═════════════ */
   const { $ } = comun, esc = EIA.esc, t = (k, p) => EIA.t(k, p);
   let D = null, elegido = null, S = null, enlazado = false, grafico = null;
-  const leerFiltros = () => Object.assign({ grupo: "", rango: PREAJUSTE_POR_DEFECTO, desde: "", hasta: "" }, (EIA.estado.get("eia_filtros") || {}).dashboard);
-  function guardarFiltros(cambio) {
-    const todo = EIA.estado.get("eia_filtros") || {};
-    todo.dashboard = Object.assign(leerFiltros(), cambio);
-    EIA.estado.set("eia_filtros", todo);
+  // Estado de la vista en la URL (Spec W14 G.5.2): ?t= es el recurso (pushState al cambiarlo); rango, fechas y grupo
+  // refinan la vista (replaceState). Un valor que no existe vuelve al de por defecto.
+  const vista = EIA.ruta.vista("dashboard", { rango: PREAJUSTE_POR_DEFECTO, desde: "", hasta: "", grupo: "" }, "t");
+  const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+  function leerFiltros() {
+    const f = vista.leer();
+    if (f.rango !== "fechas" && !PREAJUSTES.some(p => p[0] === f.rango)) f.rango = PREAJUSTE_POR_DEFECTO;
+    for (const k of ["desde", "hasta"]) if (!FECHA.test(f[k])) f[k] = "";
+    if (f.grupo && !D.c10.some(a => a.grupo === f.grupo)) f.grupo = "";
+    return f;
   }
+  const guardarFiltros = cambio => vista.escribir(cambio);
   const rangoActual = () => {
     const f = leerFiltros();
     if (f.rango === "fechas") return { desde: f.desde || undefined, hasta: f.hasta || undefined };
@@ -125,7 +131,8 @@
 
   function elegir(tk) {
     elegido = tk;
-    EIA.setActivo(tk);
+    EIA.setActivo(tk); // cambio de recurso: nueva entrada de historial
+    EIA.ruta.titulo(tk);
     $("#activo").value = tk;
     pintarGrafico();
     pintarTabla();
@@ -159,8 +166,12 @@
 
   function pintar(datos) {
     D = datos;
-    const pedido = EIA.activo();
-    if (!elegido || !D.c10.some(a => a.ticker === elegido)) elegido = D.c10.some(a => a.ticker === pedido) ? pedido : D.c10[0].ticker;
+    // La vista sale de la URL en cada pintado (también al volver con Atrás o Adelante). Los filtros se leen antes de
+    // asentar ?t=: sin parámetros (se llegó desde el menú) valen los últimos guardados
+    const f = leerFiltros();
+    elegido = EIA.ruta.activo(D.c10.map(a => a.ticker));
+    vista.escribir(f);
+    EIA.ruta.titulo(elegido);
     enlazar();
     pintarKPIs();
     pintarControles();

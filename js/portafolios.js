@@ -151,6 +151,9 @@ ${r.menores.length ? `<p class="mut">${esc(t("portafolios.menores", { lista: r.m
     EIA.estado.set("eia_elegido", { modo: EIA.modo(), nivel: n.nivel, origen: n.origen, fecha: D.c08.fecha, pesos: n.pesos, excluidos: leerExcluidos(n.nivel),
       llevado_a_trading: !!(previo.nivel === n.nivel && previo.llevado_a_trading), aplicado: previo.aplicado || null });
     visto = n.nivel;
+    // Otro nivel es otro recurso: ?nivel= con nueva entrada de historial (Spec W14 G.5.2)
+    EIA.ruta.escribir({ nivel: n.nivel }, { nuevo: true });
+    EIA.ruta.titulo(EIA.nombre("nivel", n.nivel));
     pintarTarjetas(); pintarRazones();
     const b = $$("button[data-elegir-nivel]").find(x => x.dataset.elegirNivel === nivel); if (b) b.focus();
     EIA.ui.anunciar(t("portafolios.anuncio_elegido", { nivel: EIA.nombre("nivel", n.nivel) }));
@@ -182,8 +185,12 @@ ${r.menores.length ? `<p class="mut">${esc(t("portafolios.menores", { lista: r.m
 
   function pintar(datos) {
     D = datos;
-    const e = elegido(), pedido = new URLSearchParams(global.location.search).get("nivel");
-    if (!visto) visto = (D.c08.niveles.find(n => n.nivel === pedido) || {}).nivel || (e && e.nivel) || D.c08.niveles[0].nivel;
+    // El nivel sale de la URL en cada pintado (también con Atrás o Adelante); sin ?nivel=, el elegido o el primero.
+    // Un nivel inexistente muestra el aviso de ruta inválida con salida
+    const e = elegido(), niveles = D.c08.niveles.map(n => n.nivel);
+    visto = EIA.ruta.recurso("nivel", niveles, e && niveles.includes(e.nivel) ? e.nivel : niveles[0],
+      (pedido, nivel) => t("ruta.nivel_invalido", { pedido, nivel: EIA.nombre("nivel", nivel) }));
+    EIA.ruta.titulo(EIA.nombre("nivel", visto));
     enlazar();
     pintarFicha();
     EIA.ui.selectorCorte($("#corte-real"));

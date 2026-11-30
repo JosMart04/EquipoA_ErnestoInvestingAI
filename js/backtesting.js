@@ -223,7 +223,7 @@
     idxTL = Math.min(idxTL, c.rebalanceos.length - 1);
     EIA.ui.segmentado($("#tl-cartera"), {
       etiqueta: t("backtesting.tl_cartera"), valor: carteraTL, opciones: claves.map(k => [k, EIA.nombre("nivel", k)]),
-      alCambiar(v) { carteraTL = v; pintarLineaTiempo(); }
+      alCambiar(v) { carteraTL = v; EIA.ruta.escribir({ nivel: v }); pintarLineaTiempo(); } // refina la vista: replaceState
     });
     $("#tl-fechas").innerHTML = c.rebalanceos.map((r, i) => `<li><button type="button" data-rebalanceo="${i}" aria-pressed="${i === idxTL}">${esc(t("backtesting.tl_boton", { n: i + 1, fecha: EIA.fmt.fecha(r.fecha) }))}</button></li>`).join("");
     pintarRebalanceo();
@@ -307,7 +307,9 @@ ${x.causas.length ? `<p>${esc(t("backtesting.causas_intro"))}</p><ul>${x.causas.
     if (recalc && recalc.modo !== EIA.modo()) recalc = null; // al volver al Modo profesor se descarta
     D = recalc ? Object.assign({}, datos, { c09: recalc.c09 }) : datos;
     S = series(D.c09);
-    if (!carteraTL) { const pedido = new URLSearchParams(global.location.search).get("nivel"); carteraTL = D.c09.carteras[pedido] ? pedido : null; }
+    // La cartera de la línea de tiempo sale de ?nivel= en cada pintado (Spec W14 G.5.2); uno inexistente avisa con salida
+    const claves = Object.keys(D.c09.carteras);
+    carteraTL = EIA.ruta.recurso("nivel", claves, claves[0], (pedido, nivel) => t("ruta.nivel_invalido", { pedido, nivel: EIA.nombre("nivel", nivel) }));
     enlazar();
     pintarFicha();
     pintarSeries();

@@ -306,6 +306,19 @@ main[aria-busy="true"] .reserva:empty { border-radius: var(--r-2); background: l
 .aviso { display: flex; gap: .5rem; align-items: flex-start; background: var(--aviso); border: 1px solid var(--bd); border-inline-start: 4px solid var(--warn); padding: .6rem .9rem; border-radius: var(--r-2); color: var(--fg); font-size: .92rem; margin: .75rem 0; }
 .aviso-ico { color: var(--warn); font-weight: 700; }
 .aviso-extra { font-weight: 600; }
+/* La vista se comparte por su URL (Spec W14 G.5.2): «Copiar enlace» va discreto, al final de la línea, sobre el
+   contenido; está en el HTML desde la primera pintura, así que no desplaza nada al aparecer */
+.acciones-vista { display: flex; justify-content: flex-end; margin: -.25rem 0 .75rem; }
+.btn-enlace { display: inline-flex; align-items: center; font-size: .92rem; }
+/* Ruta inválida con salida (P04): qué se pidió, qué se muestra en su lugar y dos salidas (Dashboard y buscador) */
+.ruta-invalida { border-inline-start: 4px solid var(--warn); }
+.ruta-invalida h2 { display: flex; align-items: center; gap: .4rem; font-size: 1.05rem; margin: 0 0 .35rem; }
+.ruta-invalida h2 .ico { color: var(--warn); flex: none; }
+.ruta-invalida p { overflow-wrap: anywhere; margin: 0; }
+.ruta-invalida .acciones { margin-top: .6rem; }
+.ruta-invalida .acciones .btn, .ruta-invalida .acciones button { display: inline-flex; align-items: center; }
+/* Página no encontrada (404.html): la dirección pedida se lee entera y nunca desborda */
+#ruta-pedida { overflow-wrap: anywhere; }
 .estado-error { border-inline-start: 4px solid var(--dn); margin: .75rem 0; }
 .estado-error h2 { margin-top: 0; }
 main.sin-datos > :not(h1):not(.sub):not(.aviso):not(.estado-error) { display: none; }

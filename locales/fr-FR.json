@@ -32,7 +32,8 @@
     "si": "Oui",
     "no": "Non",
     "cargando": "Chargement des données…",
-    "reintentar": "Réessayer"
+    "reintentar": "Réessayer",
+    "tabla_region": "Tableau : {titulo}"
   },
   "nav": {
     "etiqueta": "Modules du système",
@@ -142,7 +143,11 @@
     "tour_5_t": "Accessibilité",
     "tour_5": "Taille du texte, contraste, lecture à voix haute, commandes vocales et gestes avec la caméra.",
     "tour_6_t": "Votre compte",
-    "tour_6": "Votre profil et votre profil de risque, les paramètres, l’aide et les crédits."
+    "tour_6": "Votre profil et votre profil de risque, les paramètres, l’aide et les crédits.",
+    "copiar_enlace": "Copier le lien",
+    "copiar_enlace_titulo": "Copier le lien de cette vue, avec l’actif, les filtres et la période",
+    "enlace_copiado": "Lien copié. La personne qui l’ouvrira verra la même vue.",
+    "enlace_no_copiado": "Impossible de copier ; le lien est dans la barre d’adresse."
   },
   "aviso": {
     "profesor": {
@@ -1499,5 +1504,25 @@
     "figma": "Prototype sur Figma",
     "ventana_nueva": "(s’ouvre dans une nouvelle fenêtre)",
     "aviso": "Ce n’est pas un conseil en investissement : les prédictions sont incertaines."
+  },
+  "ruta": {
+    "titulo_invalida": "Nous n’avons pas trouvé ce que vous cherchiez",
+    "activo_invalido": "L’actif « {pedido} » n’existe pas dans l’univers. Affichage de {ticker}.",
+    "nivel_invalido": "Le niveau « {pedido} » n’existe pas. Affichage de {nivel}.",
+    "ir_dashboard": "Aller au tableau de bord",
+    "buscar": "Rechercher un actif",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "Ce qui n’existe pas dans l’univers a été omis (« {pedido} »). Comparaison de {lista}."
+  },
+  "pagina404": {
+    "titulo_pagina": "Page introuvable · Ernesto Investing AI",
+    "titulo": "Page introuvable",
+    "sub": "Cette adresse ne correspond à aucune page du système.",
+    "salidas": "Où voulez-vous aller ?",
+    "texto": "Le lien est peut-être mal saisi ou provient d’une ancienne version du site.",
+    "pedida": "Adresse demandée :",
+    "inicio": "Aller au tableau de bord",
+    "buscar": "Rechercher dans le système",
+    "ayuda": "Ouvrir l’aide"
   }
 }

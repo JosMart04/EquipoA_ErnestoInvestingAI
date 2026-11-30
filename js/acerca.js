@@ -27,7 +27,7 @@
     $("#datos").innerHTML = `<ul class="ayuda-lista">${lista.join("")}</ul>${
       p13.que_es_real ? `<h3>${esc(t("acerca.real_titulo"))}</h3><p>${EIA.textoDatos(p13.que_es_real)}</p>` : ""}${
       p13.que_es_sintetico ? `<h3>${esc(t("acerca.sintetico_titulo"))}</h3><p>${EIA.textoDatos(p13.que_es_sintetico)}</p>` : ""}`;
-    $("#tecnologias").innerHTML = `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("acerca.tec_titulo"))}"><table><caption class="sr">${esc(t("acerca.tec_titulo"))}</caption><thead><tr><th scope="col" class="l">${esc(t("acerca.col_tec"))}</th><th scope="col" class="l">${esc(t("acerca.col_uso"))}</th><th scope="col">${esc(t("acerca.col_version"))}</th><th scope="col">${esc(t("acerca.col_licencia"))}</th></tr></thead><tbody>${
+    $("#tecnologias").innerHTML = `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("acerca.tec_titulo") }))}"><table><caption class="sr">${esc(t("acerca.tec_titulo"))}</caption><thead><tr><th scope="col" class="l">${esc(t("acerca.col_tec"))}</th><th scope="col" class="l">${esc(t("acerca.col_uso"))}</th><th scope="col">${esc(t("acerca.col_version"))}</th><th scope="col">${esc(t("acerca.col_licencia"))}</th></tr></thead><tbody>${
       TECNOLOGIAS.map(([n, v, l, u]) => `<tr><th scope="row" class="l">${esc(n[0] === "@" ? t(n.slice(1)) : n)}</th><td class="l">${esc(t("acerca." + u))}</td><td><bdi>${esc(v)}</bdi></td><td><bdi>${esc(l)}</bdi></td></tr>`).join("")}</tbody></table></div>`;
     $("#enlaces").innerHTML = ENLACES.map(([u, k]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t("acerca." + k))}${EIA.ui.icono("externo")}<span class="sr"> ${esc(t("acerca.ventana_nueva"))}</span></a></li>`).join("");
   }

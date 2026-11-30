@@ -7,7 +7,8 @@
   "use strict";
 
   const hayDOM = typeof document !== "undefined";
-  const EIA = { version: "1.0.0", ui: {} };
+  // version: sufijo ?v= de idiomas, sprite, scripts y workers; se sube cuando cambian (1.4: Semana 14)
+  const EIA = { version: "1.4.0", ui: {} };
 
   /* ───────────── Constantes de método (docs/CONTRATO_DATOS.md §6) ───────────── */
   EIA.K = {
@@ -61,13 +62,103 @@
   let _uid = 0;
 
   const parametros = () => new URLSearchParams(hayDOM ? global.location.search : "");
-  function quitarParametro(nombre) {
-    if (!hayDOM || !global.history || !global.history.replaceState) return;
-    const u = new URL(global.location.href);
-    if (!u.searchParams.has(nombre)) return;
-    u.searchParams.delete(nombre);
-    global.history.replaceState(null, "", u.pathname + u.search + u.hash);
-  }
+
+  /* ───────────── Rutas: el estado de la vista vive en la URL (Spec W14 G.5.2 · prompt P04) ─────────────
+     Una sola regla para todos los módulos:
+     · CAMBIAR DE RECURSO (otro activo, otro nivel de cartera, otro conjunto comparado) crea una entrada de historial
+       (pushState): Atrás vuelve al recurso anterior.
+     · REFINAR LA VISTA (rango, filtros, familia, búsqueda) reemplaza la entrada actual (replaceState): la URL se puede
+       guardar o compartir, pero Atrás no se llena de pasos pequeños.
+     · Atrás/Adelante (popstate) vuelve a pintar el módulo desde la URL, lleva el foco al <h1> y anuncia el título.
+     · Si la URL no trae ningún parámetro del módulo (se llegó desde el menú), se recupera la última vista guardada en
+       eia_filtros y se escribe en la URL; si trae alguno, lo que falta vale lo de por defecto, para que un enlace
+       compartido se vea igual en cualquier navegador.
+     · Un recurso inexistente (?t=XYZ) no cae en silencio a otro: aviso con salida (Dashboard y buscador). */
+  const normalizarBusqueda = s => s.replace(/%2C/gi, ","); // las listas (?activos=NVDA,AAPL) quedan legibles
+  // Última consulta que pintó el módulo: popstate solo repinta si cambió (un enlace a #contenido también lo dispara)
+  let _busquedaVista = hayDOM ? normalizarBusqueda(global.location.search) : "";
+  EIA.ruta = {
+    /** Valor de un parámetro de la URL actual, o null. */
+    get: nombre => parametros().get(nombre),
+    /** Escribe parámetros en la URL (null, undefined o "" los quitan). {nuevo: true} → pushState (cambio de recurso);
+        si no, replaceState (refinar). Devuelve true si la URL cambió. */
+    escribir(cambios, opciones) {
+      if (!hayDOM || !global.history || !global.history.replaceState) return false;
+      const u = new URL(global.location.href), antes = normalizarBusqueda(u.search);
+      for (const [k, v] of Object.entries(cambios || {})) {
+        if (v == null || v === "") u.searchParams.delete(k); else u.searchParams.set(k, String(v));
+      }
+      const busqueda = normalizarBusqueda(u.search);
+      if (busqueda === antes) return false;
+      const destino = u.pathname + busqueda + u.hash;
+      if (opciones && opciones.nuevo) global.history.pushState({ eia: 1 }, "", destino);
+      else global.history.replaceState(global.history.state, "", destino);
+      _busquedaVista = busqueda;
+      return true;
+    },
+    /** Estado de vista de un módulo. defectos = {parametro: valor por defecto (texto)}; recurso = parámetro que
+        identifica lo que se mira (p. ej. "t"), que también cuenta como «la URL trae estado». Devuelve {leer, escribir}.
+        Los valores viajan como texto: cada módulo valida y convierte lo que lee. */
+    vista(modulo, defectos, recurso) {
+      const claves = Object.keys(defectos);
+      const v = {
+        leer() {
+          const p = parametros(), conRuta = (recurso && p.has(recurso)) || claves.some(k => p.has(k));
+          const g = conRuta ? {} : ((EIA.estado.get("eia_filtros") || {})[modulo] || {}), r = {};
+          for (const k of claves) r[k] = p.has(k) ? p.get(k) : g[k] != null ? String(g[k]) : defectos[k];
+          return r;
+        },
+        /** Guarda la vista (con los cambios) y la lleva a la URL; lo que vale lo de por defecto no se escribe. */
+        escribir(cambios, opciones) {
+          const estado = Object.assign(v.leer(), cambios || {}), url = {};
+          const todo = EIA.estado.get("eia_filtros") || {};
+          todo[modulo] = Object.assign({}, todo[modulo], estado);
+          EIA.estado.set("eia_filtros", todo);
+          for (const k of claves) url[k] = String(estado[k]) === String(defectos[k]) ? null : estado[k];
+          return EIA.ruta.escribir(url, opciones);
+        }
+      };
+      return v;
+    },
+    /** Recurso de la vista leído de ?param=: si existe en validos (sin distinguir mayúsculas) se usa; si no, el
+        respaldo, y si la URL pedía uno inexistente se muestra el aviso de ruta inválida con aviso(pedido, respaldo).
+        La URL queda con el resultado (replaceState: asentar la vista no crea historial). */
+    recurso(param, validos, respaldo, aviso) {
+      const pedido = parametros().get(param);
+      const igual = x => String(x).trim().toUpperCase() === String(pedido).trim().toUpperCase();
+      let valor = pedido != null && pedido !== "" ? validos.find(igual) : undefined;
+      if (valor === undefined) {
+        valor = respaldo;
+        // Lo pedido se muestra recortado y siempre como texto (nunca como HTML)
+        if (pedido) EIA.ui.rutaInvalida(aviso(String(pedido).slice(0, 40), valor));
+      }
+      EIA.ruta.escribir({ [param]: valor });
+      return valor;
+    },
+    /** Activo de la vista (?t=): el de la URL si existe; si no, el último elegido o el primero de la lista. */
+    activo(lista) {
+      const guardado = EIA.estado.get("eia_activo"), respaldo = lista.includes(guardado) ? guardado : lista[0];
+      const tk = EIA.ruta.recurso("t", lista, respaldo, (pedido, ticker) => EIA.t("ruta.activo_invalido", { pedido, ticker }));
+      if (guardado !== tk) EIA.estado.set("eia_activo", tk);
+      return tk;
+    },
+    /** Título único por vista (Spec W14 G.5.2): «NVDA · Detalle de activo · Ernesto Investing AI». */
+    titulo(recurso) {
+      if (!hayDOM) return;
+      const el = document.querySelector("head > title"), clave = el && el.getAttribute("data-i18n");
+      const pagina = clave ? EIA.t(clave) : "";
+      if (pagina) document.title = recurso ? EIA.t("ruta.titulo_vista", { recurso, pagina }) : pagina;
+    },
+    /** Lleva el foco al <h1> sin mover el desplazamiento que restauró el navegador. */
+    enfocar() {
+      const h1 = hayDOM && document.querySelector("main h1");
+      if (!h1) return;
+      if (!h1.hasAttribute("tabindex")) h1.setAttribute("tabindex", "-1");
+      h1.focus({ preventScroll: true });
+    }
+  };
+  /** Quita un parámetro de un solo uso (?modo=, ?lang=) una vez aplicado. */
+  const quitarParametro = nombre => { EIA.ruta.escribir({ [nombre]: null }); };
 
   /* ───────────── Eventos ───────────── */
   const oyentes = new Map();
@@ -353,12 +444,13 @@
   }
   EIA.revisarAlertas = revisarAlertas;
   EIA.activo = () => parametros().get("t") || EIA.estado.get("eia_activo");
-  EIA.setActivo = function (t) {
+  /** Cambia el activo que se mira. Por defecto es un CAMBIO DE RECURSO: ?t= con pushState (Atrás vuelve al anterior).
+      opciones.nuevo = false → replaceState (p. ej. el activo del formulario de Trading); opciones.url = false → no toca
+      la URL (quien llama va a navegar a otra página). */
+  EIA.setActivo = function (t, opciones) {
+    const o = opciones || {};
     // Primero la URL y después el aviso: quien escuche "eia:estado" ya lee el activo nuevo con EIA.activo()
-    if (hayDOM && global.history && global.history.replaceState && parametros().has("t")) {
-      const u = new URL(global.location.href); u.searchParams.set("t", t);
-      global.history.replaceState(null, "", u.pathname + u.search + u.hash);
-    }
+    if (o.url !== false) EIA.ruta.escribir({ t }, { nuevo: o.nuevo !== false });
     EIA.estado.set("eia_activo", t);
   };
 
@@ -1430,6 +1522,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     document.addEventListener("click", e => {
       if (cuentaAbierta && !e.target.closest(".cuenta")) alternarCuenta(false);
       if (notifAbierta && !e.target.closest(".notif")) alternarNotif(false);
+      // Botones de cualquier página: «Copiar enlace» de la vista y «Buscar» de los avisos de ruta inválida y del 404
+      if (e.target.closest("[data-copiar-enlace]")) EIA.copiarEnlace();
+      else if (e.target.closest("[data-abrir-buscador]")) EIA.abrirBuscador();
     });
     cab.addEventListener("focusout", e => { if (cuentaAbierta && !(e.relatedTarget && e.relatedTarget.closest(".cuenta")) && e.relatedTarget) alternarCuenta(false); });
     // La barra superior se vuelve a ajustar cuando cambia su ancho (ventana, barra lateral plegada o abierta, barra de
@@ -1504,6 +1599,48 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     if (enlace && enlace.href) { const a = document.createElement("a"); a.href = enlace.href; a.textContent = enlace.texto; a.className = "nota-enlace"; n.appendChild(document.createTextNode(" ")); n.appendChild(a); }
     caja.appendChild(n);
     setTimeout(() => n.remove(), enlace ? 12000 : 6000);
+  };
+
+  /** Ruta inválida con salida (Spec W14 G.5.2, P04): dice qué se pidió y qué se muestra en su lugar, y ofrece el
+      Dashboard y el buscador. Va tras el aviso del módulo; correr() lo quita antes de cada pintado. */
+  EIA.ui.rutaInvalida = function (texto) {
+    const main = $("main"); if (!main) return;
+    let caja = $(":scope > .ruta-invalida", main);
+    if (!caja) {
+      caja = document.createElement("div"); caja.className = "card ruta-invalida"; caja.setAttribute("role", "alert");
+      const ref = $(":scope > .aviso", main) || $("h1", main);
+      if (ref) ref.after(caja); else main.prepend(caja);
+    }
+    const t = EIA.t, I = EIA.ui.icono;
+    caja.innerHTML = `<h2>${I("alerta")}<span>${esc(t("ruta.titulo_invalida"))}</span></h2><p>${esc(texto)}</p>
+<p class="acciones"><a class="btn" href="index.html">${I("dashboard")}<span>${esc(t("ruta.ir_dashboard"))}</span></a>
+<button type="button" data-abrir-buscador>${I("buscar")}<span>${esc(t("ruta.buscar"))}</span></button></p>`;
+  };
+
+  /** Enlace de la vista actual para compartir: la URL ya lleva el recurso, los filtros y el periodo. Se agrega el modo
+      solo si es «real», para que quien lo abra vea los mismos datos (Profesor es el modo por defecto). */
+  EIA.enlaceVista = function () {
+    const u = new URL(global.location.href);
+    u.searchParams.delete("lang"); // el idioma es de cada persona
+    if (EIA.modo() === "real") u.searchParams.set("modo", "real"); else u.searchParams.delete("modo");
+    return u.origin + u.pathname + normalizarBusqueda(u.search) + u.hash;
+  };
+  /** «Copiar enlace»: en pantallas táctiles con Web Share abre la hoja de compartir; si no, copia al portapapeles. */
+  EIA.copiarEnlace = async function () {
+    const url = EIA.enlaceVista();
+    try {
+      if (navigator.share && global.matchMedia && global.matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ title: document.title, url });
+        return true;
+      }
+      await navigator.clipboard.writeText(url);
+      EIA.ui.notificar(EIA.t("shell.enlace_copiado"), "ok");
+      return true;
+    } catch (e) {
+      if (e && e.name === "AbortError") return false; // la persona cerró la hoja de compartir
+      EIA.ui.notificar(EIA.t("shell.enlace_no_copiado"), "error");
+      return false;
+    }
   };
 
   /** Aviso de simulación o de datos reales del módulo, según el modo (R-INT-08). Se inserta tras el título. */
@@ -2139,7 +2276,8 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       await EIA.meta();
       if (recargar || _datos === null) { await EIA.watch.cargar(); _datos = await _modulo.cargar(); }
       if (vuelta !== _vuelta) return;
-      if (main) { main.classList.remove("sin-datos"); $$(".estado-error", main).forEach(n => n.remove()); }
+      // El aviso de ruta inválida también se quita: si la URL sigue pidiendo algo inexistente, el módulo lo repone
+      if (main) { main.classList.remove("sin-datos"); $$(".estado-error, .ruta-invalida", main).forEach(n => n.remove()); }
       EIA.ui.aviso(_modulo.id);
       _modulo.pintar(_datos);
     } catch (e) {
@@ -2171,6 +2309,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     aplicarIdiomaDocumento();
     pintarShell();
     EIA.traducir();
+    // Ícono de «Copiar enlace»: el HTML trae el botón sin él (con su alto ya reservado) para no fijar la versión del
+    // sprite en 8 páginas; se agrega mientras el contenido aún está oculto por la primera carga
+    $$("[data-copiar-enlace]").forEach(b => { if (!$("svg", b)) b.insertAdjacentHTML("afterbegin", EIA.ui.icono("enlace")); });
     EIA.on("eia:modo", () => { if (_modulo) correr(true); else global.location.reload(); });
     EIA.on("eia:corte", () => { if (_modulo) correr(true); else global.location.reload(); });
     EIA.on("eia:idioma", () => { if (_modulo) correr(false); else global.location.reload(); });
@@ -2178,6 +2319,17 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     EIA.on("eia:modo", () => { pintarCinta(); revisarAlertas().then(pintarCampana); });
     EIA.on("eia:idioma", () => { pintarCinta(); const f = $(".franja-tour"); if (f) { f.remove(); ofrecerTour(); } });
     EIA.on("eia:estado", d => { if (d.clave === "eia_perfil") pintarShell(); });
+    // Atrás/Adelante (Spec W14 G.5.2, P04): el módulo se vuelve a pintar desde la URL, sin recargar la página; después
+    // el foco va al <h1> y se anuncia el título de la vista, como en una navegación nueva
+    global.addEventListener("popstate", async () => {
+      const busqueda = normalizarBusqueda(global.location.search);
+      if (!_modulo || busqueda === _busquedaVista) return; // solo cambió el #fragmento: el navegador ya lo resolvió
+      _busquedaVista = busqueda;
+      await correr(false);
+      pintarMigas();
+      EIA.ruta.enfocar();
+      EIA.ui.anunciar(document.title);
+    });
     _listo = true;
     EIA.emit("eia:listo");
     await EIA.meta();

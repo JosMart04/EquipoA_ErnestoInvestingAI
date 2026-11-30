@@ -32,7 +32,8 @@
     "si": "はい",
     "no": "いいえ",
     "cargando": "データを読み込み中…",
-    "reintentar": "再試行"
+    "reintentar": "再試行",
+    "tabla_region": "表：{titulo}"
   },
   "nav": {
     "etiqueta": "システムのモジュール",
@@ -140,7 +141,11 @@
     "tour_5_t": "アクセシビリティ",
     "tour_5": "文字サイズ、コントラスト、読み上げ、音声コマンド、カメラのジェスチャー。",
     "tour_6_t": "アカウント",
-    "tour_6": "プロフィールとリスクプロファイル、設定、ヘルプ、クレジット。"
+    "tour_6": "プロフィールとリスクプロファイル、設定、ヘルプ、クレジット。",
+    "copiar_enlace": "リンクをコピー",
+    "copiar_enlace_titulo": "銘柄・フィルター・期間を含むこの表示のリンクをコピー",
+    "enlace_copiado": "リンクをコピーしました。開いた人には同じ表示が見えます。",
+    "enlace_no_copiado": "コピーできませんでした。リンクはアドレスバーにあります。"
   },
   "aviso": {
     "profesor": {
@@ -1471,5 +1476,25 @@
     "figma": "Figma のプロトタイプ",
     "ventana_nueva": "（新しいウィンドウで開きます）",
     "aviso": "投資助言ではありません。予測には不確実性があります。"
+  },
+  "ruta": {
+    "titulo_invalida": "お探しのものが見つかりませんでした",
+    "activo_invalido": "銘柄「{pedido}」はユニバースにありません。{ticker} を表示しています。",
+    "nivel_invalido": "水準「{pedido}」はありません。{nivel} を表示しています。",
+    "ir_dashboard": "ダッシュボードへ",
+    "buscar": "銘柄を検索",
+    "titulo_vista": "{recurso} · {pagina}",
+    "activos_invalidos": "ユニバースにないものは除外しました（「{pedido}」）。{lista} を比較しています。"
+  },
+  "pagina404": {
+    "titulo_pagina": "ページが見つかりません · Ernesto Investing AI",
+    "titulo": "ページが見つかりません",
+    "sub": "このアドレスはシステムのどのページにも対応していません。",
+    "salidas": "どこへ移動しますか？",
+    "texto": "リンクの入力ミスか、サイトの以前のバージョンのリンクかもしれません。",
+    "pedida": "要求されたアドレス：",
+    "inicio": "ダッシュボードへ",
+    "buscar": "システム内を検索",
+    "ayuda": "ヘルプを開く"
   }
 }

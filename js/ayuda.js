@@ -33,7 +33,7 @@
       seccion("inicio", t("ayuda.inicio_titulo"), `<ol class="ayuda-lista">${["inicio_1", "inicio_2", "inicio_3", "inicio_4"].map(k => `<li class="ayuda-item">${esc(t("ayuda." + k))}</li>`).join("")}</ol>`),
       seccion("modulos", t("ayuda.modulos_titulo"), comun.NAVEGACION.map(([b, l]) => `<h3>${esc(t("nav.bloque_" + b))}</h3><dl class="ayuda-dl">${l.map(p =>
         `<div class="ayuda-item"><dt><a href="${p[0]}">${esc(t(p[1]))}</a></dt><dd>${esc(t(SUBTITULO[p[2]] || p[2] + ".sub"))}</dd></div>`).join("")}</dl>`).join("")),
-      seccion("atajos", t("ayuda.atajos_titulo"), `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("ayuda.atajos_titulo"))}"><table><caption class="sr">${esc(t("ayuda.atajos_titulo"))}</caption><thead><tr><th scope="col" class="l">${esc(t("ayuda.col_atajo"))}</th><th scope="col" class="l">${esc(t("ayuda.col_accion"))}</th></tr></thead><tbody>${
+      seccion("atajos", t("ayuda.atajos_titulo"), `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("ayuda.atajos_titulo") }))}"><table><caption class="sr">${esc(t("ayuda.atajos_titulo"))}</caption><thead><tr><th scope="col" class="l">${esc(t("ayuda.col_atajo"))}</th><th scope="col" class="l">${esc(t("ayuda.col_accion"))}</th></tr></thead><tbody>${
         ATAJOS.map(([k, d]) => `<tr class="ayuda-item"><th scope="row" class="l"><kbd>${esc(k)}</kbd></th><td class="l">${esc(t("ayuda." + d))}</td></tr>`).join("")}</tbody></table></div>`),
       seccion("voz", t("ayuda.voz_titulo"), `<p class="mut">${esc(t("voz.ayuda_intro"))}</p><ul class="ayuda-lista">${VOZ.map(k => `<li class="ayuda-item">${esc(t("voz." + k))}</li>`).join("")}</ul>`),
       seccion("glosario", t("ayuda.glosario_titulo"), `<dl class="ayuda-dl">${GLOSARIO.map(([term, d]) => `<div class="ayuda-item"><dt>${esc(termino(term))}</dt><dd>${esc(t("ayuda." + d))}</dd></div>`).join("")}</dl>`),
@@ -58,9 +58,15 @@
   function enlazar() {
     if (enlazado) return;
     enlazado = true;
-    $("#ayuda-q").addEventListener("input", filtrar);
+    // La búsqueda refina la vista: ?q= con replaceState, para recargar o compartir la Ayuda ya filtrada (Spec W14 G.5.2)
+    $("#ayuda-q").addEventListener("input", () => { EIA.ruta.escribir({ q: $("#ayuda-q").value.trim().slice(0, 80) }); filtrar(); });
     $("#ayuda-tour").addEventListener("click", () => EIA.tour.iniciar());
   }
 
-  EIA.modulo({ id: "ayuda", async cargar() { return {}; }, pintar() { enlazar(); pintar(); } });
+  EIA.modulo({ id: "ayuda", async cargar() { return {}; }, pintar() {
+    enlazar();
+    const q = (EIA.ruta.get("q") || "").slice(0, 80);
+    if ($("#ayuda-q").value.trim() !== q) $("#ayuda-q").value = q;
+    pintar();
+  } });
 })(typeof window !== "undefined" ? window : globalThis);

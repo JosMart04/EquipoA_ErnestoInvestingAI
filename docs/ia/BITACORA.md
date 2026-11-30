@@ -888,3 +888,18 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
   - `tests/unit/estabilidad.test.mjs` (36 pruebas) protege cada causa.
 - **Archivos / PR:** rama `cc/T-121-estabilidad`; resultados en `docs/rendimiento/README.md` y los dos CSV `PRUEBA_TECNICA_BOT`.
 - **Contrato:** sin cambios
+
+### MSG-20261130-0230 · CC · INFO
+- **Asunto:** Una web que se comporta como web: estado en la URL, historial y 404 (T-122)
+- **Hallazgo del docente que se resuelve:** «cambiar de activo en el Dashboard no cambia la URL ni crea historial».
+- **Regla única** (`EIA.ruta` en `js/common.js`):
+  - cambiar de recurso (activo, nivel, conjunto comparado) → `pushState`; refinar (rango, periodo, familia, filtros, búsqueda) → `replaceState`;
+  - `popstate` vuelve a pintar el módulo desde la URL, lleva el foco al `<h1>` y anuncia el título; un cambio de `#fragmento` no repinta;
+  - URL sin parámetros (desde el menú) → última vista guardada; enlace con parámetros → lo que falta vale lo de por defecto, así un enlace compartido se ve igual en cualquier navegador;
+  - recurso inexistente → aviso «No encontramos lo que pediste» con salida al Dashboard y al buscador; ruta desconocida → `404.html`, con base calculada para GitHub Pages.
+- **Módulos con estado en la URL:** Dashboard, Detalle de activo, Comparador, Clasificación, Regresión, Historial de órdenes, Portafolios, Backtesting, Trading y Ayuda. Cada vista tiene su título («NVDA · Detalle de activo · …»).
+- **«Copiar enlace»** en 8 páginas (Web Share en pantallas táctiles; si no, portapapeles). No agrega el idioma; agrega `modo=real` solo en Modo real.
+- **axe:** la regla `landmark-unique` de Ayuda y Acerca de se corrigió (la tabla desplazable se llama «Tabla: …»).
+- **Pruebas:** `tests/unit/ruta.test.mjs` (17); `tests/e2e/web.spec.mjs` (22 casos del P04 a 1280 y 390 px, todos pasan); resultado en `docs/web/S14_rutas_probadas_PRUEBA_TECNICA_BOT.csv`.
+- **Archivos / PR:** rama `cc/T-122-rutas`; `EIA.version` sube a 1.4.0 para refrescar idiomas y el sprite en caché.
+- **Contrato:** sin cambios

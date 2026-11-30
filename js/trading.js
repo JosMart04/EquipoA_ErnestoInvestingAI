@@ -160,7 +160,7 @@ ${fila(t("trading.col_total"), `<strong>${esc(usd(total))}</strong>`)}${fila(t("
     const main = $("main");
     main.addEventListener("submit", e => { if (e.target.id === "form-orden") { e.preventDefault(); enviar(); } });
     main.addEventListener("input", e => { if (e.target.closest("#form-orden")) actualizarVista(); });
-    main.addEventListener("change", e => { if (e.target.closest("#form-orden")) { actualizarVista(); if (e.target.id === "orden-activo") EIA.setActivo(e.target.value); } });
+    main.addEventListener("change", e => { if (e.target.closest("#form-orden")) { actualizarVista(); if (e.target.id === "orden-activo") { EIA.setActivo(e.target.value, { nuevo: false }); EIA.ruta.titulo(e.target.value); } } });
     main.addEventListener("click", e => {
       if (e.target.id === "reiniciar") reiniciar();
       // Estado vacío de Posiciones: lleva al formulario de la orden
@@ -170,6 +170,8 @@ ${fila(t("trading.col_total"), `<strong>${esc(usd(total))}</strong>`)}${fila(t("
 
   function pintar(datos) {
     D = datos;
+    // ?t= elige el activo del formulario (un enlace o «Llevar a Trading»); uno inexistente avisa con salida (G.5.2)
+    EIA.ruta.titulo($("#orden-activo").value || EIA.ruta.activo(D.c10.map(a => a.ticker)));
     enlazar();
     pintarResumen();
     pintarAplicado();

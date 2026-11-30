@@ -40,15 +40,26 @@
   const { $ } = comun, esc = EIA.esc, t = (k, p) => EIA.t(k, p), usd = x => EIA.fmt.usd(x);
   let enlazado = false;
   const todas = () => EIA.estado.get(EIA.cartera.claveOrdenes()) || [];
-  const leerFiltros = () => Object.assign({ ticker: "", lado: "", desde: "", hasta: "" }, (EIA.estado.get("eia_filtros") || {}).ordenes);
+  // Filtros en la URL (Spec W14 G.5.2): activo, operación y fechas refinan la vista (replaceState). Las órdenes son de
+  // cada navegador: el enlace lleva los filtros, no las órdenes. Un valor mal formado vuelve a «todos».
+  const ruta = EIA.ruta.vista("ordenes", { activo: "", lado: "", desde: "", hasta: "" });
+  const FECHA = /^\d{4}-\d{2}-\d{2}$/, TICKER = /^[A-Za-z0-9.^=-]{1,15}$/;
+  function leerFiltros() {
+    const r = ruta.leer();
+    return {
+      ticker: TICKER.test(r.activo) ? r.activo.toUpperCase() : "", lado: r.lado === "C" || r.lado === "V" ? r.lado : "",
+      desde: FECHA.test(r.desde) ? r.desde : "", hasta: FECHA.test(r.hasta) ? r.hasta : ""
+    };
+  }
   function guardarFiltros(cambio) {
-    const todo = EIA.estado.get("eia_filtros") || {};
-    todo.ordenes = Object.assign(leerFiltros(), cambio);
-    EIA.estado.set("eia_filtros", todo);
+    const c = Object.assign({}, cambio);
+    if ("ticker" in c) { c.activo = c.ticker; delete c.ticker; }
+    ruta.escribir(c);
   }
 
   function pintarFiltros() {
-    const f = leerFiltros(), tickers = EIA.ordenar(Array.from(new Set(todas().map(o => o.ticker))));
+    // Si el enlace pide un activo sin órdenes en este navegador, igual aparece elegido (y la tabla dice que no hay)
+    const f = leerFiltros(), tickers = EIA.ordenar(Array.from(new Set(todas().map(o => o.ticker).concat(f.ticker ? [f.ticker] : []))));
     $("#f-activo").innerHTML = `<option value="">${esc(t("comun.todos"))}</option>` + tickers.map(tk => `<option value="${esc(tk)}"${tk === f.ticker ? " selected" : ""}>${esc(tk)}</option>`).join("");
     EIA.ui.segmentado($("#f-lado"), {
       etiqueta: t("trading.lado"), valor: f.lado,
@@ -116,6 +127,12 @@
   EIA.modulo({
     id: "ordenes",
     async cargar() { return {}; },
-    pintar() { enlazar(); pintarFiltros(); pintarTabla(); }
+    pintar() {
+      // La vista sale de la URL en cada pintado (también con Atrás o Adelante) y queda asentada en ella
+      const f = leerFiltros();
+      guardarFiltros(f);
+      EIA.ruta.titulo(f.ticker || null);
+      enlazar(); pintarFiltros(); pintarTabla();
+    }
   });
 })(typeof window !== "undefined" ? window : globalThis);
