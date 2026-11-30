@@ -15,16 +15,17 @@
 <link rel="alternate" hreflang="de-DE" href="leaderboard.html?lang=de-DE">
 <link rel="alternate" hreflang="qu-PE" href="leaderboard.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="leaderboard.html"></head>
-<body data-page="leaderboard"><main>
+<body data-page="leaderboard">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="leaderboard.titulo">Leaderboard de la liga</h1>
 <p class="sub" data-i18n="leaderboard.sub">Liga ficticia de ejemplo: traders inventados y tú, según tu portafolio de Trading.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <section class="card" id="mi-posicion" aria-live="polite"></section>
 <section class="card" aria-labelledby="h-liga">
   <h2 id="h-liga" data-i18n="leaderboard.ranking">Ranking</h2>
   <div id="liga"></div>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/leaderboard.js"></script>
 </main></body></html>

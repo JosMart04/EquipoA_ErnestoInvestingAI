@@ -16,10 +16,13 @@
 <link rel="alternate" hreflang="qu-PE" href="acerca.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="acerca.html">
 </head>
-<body data-page="acerca"><main data-esqueleto="texto">
+<body data-page="acerca">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="acerca.titulo">Acerca de</h1>
 <p class="sub" data-i18n="acerca.sub">Qué es este sistema, de dónde salen sus datos y con qué se construyó.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <section class="card" aria-labelledby="h-proposito">
   <h2 id="h-proposito" data-i18n="acerca.proposito_titulo">Propósito</h2>
   <p data-i18n="acerca.proposito">Prototipo educativo del curso Interacción Humano-Computador (FISI-UNMSM): un sistema de inversión simulado, con modelos de IA explicados, accesible y en varios idiomas.</p>
@@ -42,7 +45,5 @@
   <ul id="enlaces" class="ayuda-lista"></ul>
   <p class="mut" data-i18n="acerca.aviso">No es asesoría de inversión: las predicciones tienen incertidumbre.</p>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/acerca.js"></script>
 </main></body></html>

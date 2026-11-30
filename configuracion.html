@@ -15,10 +15,13 @@
 <link rel="alternate" hreflang="de-DE" href="configuracion.html?lang=de-DE">
 <link rel="alternate" hreflang="qu-PE" href="configuracion.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="configuracion.html"></head>
-<body data-page="configuracion"><main>
+<body data-page="configuracion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="config.titulo">Configuración</h1>
 <p class="sub" data-i18n="config.sub">Idioma, región, zona horaria y apariencia. Se guardan solo en este navegador y valen para todas las páginas.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 
 <section class="card" aria-labelledby="h-idioma">
   <h2 id="h-idioma" data-i18n="config.idioma_titulo">Idioma y región</h2>
@@ -57,7 +60,5 @@
   <p id="auditoria-estado" role="status" aria-live="polite"></p>
   <div id="auditoria"></div>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/configuracion.js"></script>
 </main></body></html>

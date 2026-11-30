@@ -15,10 +15,13 @@
 <link rel="alternate" hreflang="de-DE" href="watchlist.html?lang=de-DE">
 <link rel="alternate" hreflang="qu-PE" href="watchlist.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="watchlist.html"></head>
-<body data-page="watchlist"><main>
+<body data-page="watchlist">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="watchlist.titulo">Watchlist y alertas</h1>
 <p class="sub" data-i18n="watchlist.sub">Sigue tus activos y recibe un aviso cuando un precio o una variación cruza el límite que elijas.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <p id="resumen-alertas" class="card resumen-alertas"></p>
 
 <section class="card" aria-labelledby="h-lista">
@@ -45,7 +48,5 @@
   </form>
   <div id="alertas"></div>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/watchlist.js"></script>
 </main></body></html>

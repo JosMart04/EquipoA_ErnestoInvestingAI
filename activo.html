@@ -16,10 +16,15 @@
 <link rel="alternate" hreflang="qu-PE" href="activo.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="activo.html">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="activo"><main data-esqueleto="kpis,grafico,tabla">
+<body data-page="activo">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/estadistica.js"></script>
+<script src="js/lib/mercado.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="activo.titulo">Detalle de activo</h1>
 <p class="sub" data-i18n="activo.sub">Precio, volumen, riesgo y lo que dicen los modelos sobre un activo.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <section class="card activo-cab" aria-labelledby="h-activo">
   <h2 id="h-activo" class="sr" data-i18n="activo.resumen_titulo">Resumen del activo</h2>
   <div class="row">
@@ -45,9 +50,5 @@
   <h2 id="h-nota" data-i18n="activo.nota_titulo">Nota del material del curso</h2>
   <p id="nota"></p>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/lib/estadistica.js"></script>
-<script src="js/lib/mercado.js"></script>
-<script src="js/common.js"></script>
 <script src="js/activo.js"></script>
 </main></body></html>

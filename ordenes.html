@@ -16,10 +16,13 @@
 <link rel="alternate" hreflang="qu-PE" href="ordenes.html?lang=qu-PE">
 <link rel="alternate" hreflang="x-default" href="ordenes.html">
 </head>
-<body data-page="ordenes"><main data-esqueleto="tabla">
+<body data-page="ordenes">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="ordenes.titulo">Historial de órdenes</h1>
 <p class="sub" data-i18n="ordenes.sub">Todas las órdenes simuladas que enviaste, con su hora en tu zona horaria.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
 <section class="card" aria-labelledby="h-filtros">
   <h2 id="h-filtros" data-i18n="ordenes.filtros">Filtros</h2>
   <div class="row">
@@ -35,7 +38,5 @@
   <div id="tabla"></div>
   <p class="mut" data-i18n="ordenes.nota">Las órdenes se guardan solo en este navegador y por separado en cada modo de datos.</p>
 </section>
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
 <script src="js/ordenes.js"></script>
 </main></body></html>
