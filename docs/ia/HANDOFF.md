@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-11-29 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-123-vigilancia` (versión final W14: edición y deshacer, «SIMULACIÓN» visible, dónde se guardan tus datos)
+- Rama / último commit: `cc/T-124-recomendaciones` (versión final W14: bloque Recomendaciones)
 
 ## Hecho (con evidencia)
 
@@ -83,7 +83,8 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **T-120** (PR #52): `tools/medir_web.mjs` replica su método. «Antes» da CLS mediano 0,684 / 0,764, con 16 de 16 páginas por encima de 0,25.
   - **T-121** (PR #53): **CLS 0 en las 16 páginas** (1366 y 390 px, perfiles local y lento, 3 repeticiones) y 0 objetivos < 24 px. El shell se monta antes de `<main>` (`montarShellTemprano`), la primera carga oculta con `visibility` (`html.carga-inicial`) y hay huecos reservados. Resultados en `docs/rendimiento/README.md`.
   - **T-122** (PR #54): `EIA.ruta` en `js/common.js` (pushState para el recurso, replaceState para refinar, `popstate` repinta desde la URL, enfoca el `<h1>` y anuncia el título), estado en la URL en 10 módulos, título por vista, ruta inválida con salida (`EIA.ui.rutaInvalida`), «Copiar enlace» en 8 páginas, `404.html` y `tests/e2e/web.spec.mjs` con los 8 casos del P04. Mapa de rutas en `docs/web/README.md`.
-  - **T-123** está en revisión en `cc/T-123-vigilancia`: `EIA.ui.deshacer` (aviso con botón, `EIA.deshacerUltimo` para la tecla z de T-125), alertas editables, borrar notificaciones, franja «SIMULACIÓN» (`franjaSimulacion` en la cabecera de trading, ordenes y leaderboard) y «Dónde se guardan tus datos» (`js/lib/almacen.js` + `EIA.ui.datosLocales`).
+  - **T-123** (PR #55): `EIA.ui.deshacer` (aviso con botón, `EIA.deshacerUltimo` para la tecla z de T-125), alertas editables, borrar notificaciones, franja «SIMULACIÓN» (`franjaSimulacion` en la cabecera de trading, ordenes y leaderboard) y «Dónde se guardan tus datos» (`js/lib/almacen.js` + `EIA.ui.datosLocales`).
+  - **T-124** está lista en `cc/T-124-recomendaciones` (basada en T-123): bloque nuevo entre Modelos y Cartera. La regla vive en `js/recomendaciones.js` (`senales`, `recomendar`, `umbralesPerfil`, `modeloVista`); el horizonte se lee de `06.fechas_pronostico`. Está en revisión.
   - **CI:** la E2E de `qa.yml` tiene ahora un límite de 30 min (aprobado por Josué el 30-nov; antes 15 min, que la suite de W14 ya superaba).
   - Faltan, en orden: **T-123** Vigilancia y Cuenta; **T-124** Recomendaciones; **T-125** aceleradores; **T-126** modelo conceptual y glosario; **T-127** PWA; **T-128** entregables.
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08). El plan está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.

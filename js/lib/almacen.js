@@ -17,7 +17,7 @@
     ["perfil", ["eia_perfil"]],
     ["preferencias", ["eia_theme", "eia_lang", "eia_modo", "eia_corte", "eia_zona", "eia_num", "eia_colores", "eia_a11y",
       "eia_lateral", "eia_cinta", "eia_tour", "eia_ficha", "eia_atajos", "eia_voz", "eia_cam", "eia_barrido"]],
-    ["vistas", ["eia_filtros", "eia_comparador", "eia_modelos_ocultos", "eia_activo", "eia_migas"]]
+    ["vistas", ["eia_filtros", "eia_comparador", "eia_modelos_ocultos", "eia_activo", "eia_migas", "eia_reco_regla"]]
   ];
   const FORMATO = "eia-datos-locales", VERSION = 1;
   /** Límite de una importación: el cupo de localStorage ronda los 5 MB por origen. */

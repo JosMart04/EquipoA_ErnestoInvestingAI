@@ -61,7 +61,9 @@
     "ordenes": "订单历史",
     "perfil": "个人资料",
     "ayuda": "帮助",
-    "acerca": "关于"
+    "acerca": "关于",
+    "recomendaciones": "推荐",
+    "bloque_recomendaciones": "推荐"
   },
   "shell": {
     "datos": "数据：",
@@ -161,7 +163,8 @@
       "optimizador": "NSGA-II 与 NSGA-III 为模拟：未运行任何进化算法",
       "portafolios": "合成数据 · 模拟结果",
       "backtesting": "基于合成历史的回测 · 过往表现不代表未来结果",
-      "leaderboard": "合成数据 · 虚构的示例联赛"
+      "leaderboard": "合成数据 · 虚构的示例联赛",
+      "recomendaciones": "合成数据 · 教学用推荐 · 不构成投资建议"
     },
     "real": {
       "global": "截至 {fecha} 收盘的 Yahoo Finance 真实数据，出于教学目的通过 yfinance（与 Yahoo 无关的项目）下载；可能有延迟或错误。模型由 A 组训练。不构成投资建议。",
@@ -173,7 +176,8 @@
       "vencido": {
         "other": "注意：这些数据已过去 {n} 个工作日。"
       },
-      "corte_historico": "您正在查看截止日期为 {corte} 的模型：它们只使用了该日期之前的数据。"
+      "corte_historico": "您正在查看截止日期为 {corte} 的模型：它们只使用了该日期之前的数据。",
+      "recomendaciones": "截至 {fecha} 收盘的 Yahoo Finance 真实数据 · 用 A 组模型计算的教学用推荐 · 不构成投资建议"
     }
   },
   "ficha": {
@@ -1544,7 +1548,8 @@
     "ir_dashboard": "前往仪表板",
     "buscar": "搜索资产",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "已略去资产范围中不存在的项（“{pedido}”）。正在比较 {lista}。"
+    "activos_invalidos": "已略去资产范围中不存在的项（“{pedido}”）。正在比较 {lista}。",
+    "reco_invalida": "资产范围中没有“{pedido}”。现在显示全部推荐。"
   },
   "pagina404": {
     "titulo_pagina": "页面未找到 · Ernesto Investing AI",
@@ -1560,5 +1565,64 @@
   "sim": {
     "insignia": "模拟",
     "insignia_texto": "不涉及真实资金：订单是虚构的，保存在此浏览器中。"
+  },
+  "recomendaciones": {
+    "titulo_pagina": "推荐 · Ernesto Investing AI",
+    "titulo": "推荐",
+    "sub": "每个资产一条教学用建议，规则一目了然。接受还是忽略，由你决定。",
+    "como_titulo": "如何决定",
+    "lista_titulo": "按资产的推荐",
+    "filtro": "显示",
+    "regla_titulo": "规则及其数据",
+    "regla_clasificadores": "分类器（文件 {archivo}）：模型票数更多的方向；平票时，平均概率至少为 {umbral} 则为上涨。",
+    "regla_regresion": "{h} 个交易日的回归（文件 {archivo}）：集成中位数高于最新价格为上涨，否则为下跌。",
+    "regla_tendencia": "最近一个月的趋势（文件 {archivo}）：一个月变化为正为上涨，否则为下跌。",
+    "regla_decision": "推荐是三个信号中两个支持的方向：始终为上涨 ▲ 或下跌 ▼。若信号缺失且其余信号相互矛盾，则不给出推荐。",
+    "regla_fuerza": "强度：三者一致且回归的 p10–p90 区间不包含当前价格为高；三者一致但区间包含当前价格，或两者一致且不包含为中；两者一致且区间包含当前价格为低。",
+    "regla_perfil": "风险画像从不改变方向：只在资产波动高于你的画像时提醒（稳健：年化波动不超过 {conservador}；平衡：不超过 {moderado}；进取：不设上限；即资产范围的三分位）。",
+    "perfil_umbral": "你的画像是{nivel}：超过 {umbral} 时提醒。",
+    "perfil_agresivo": "你的画像是进取：没有波动提醒。",
+    "perfil_sin": "你还没有风险画像。",
+    "perfil_completar": "回答个人资料中的问卷",
+    "sin_recomendacion": {
+      "other": "{n} 个资产没有推荐：信号缺失，且现有信号相互矛盾。"
+    },
+    "estado_pendientes": "待处理（{n}）",
+    "estado_aceptadas": "已接受（{n}）",
+    "estado_descartadas": "已忽略（{n}）",
+    "anuncio_filtro": "当前显示：{estado}。",
+    "direccion": "方向：",
+    "fuerza_alta": "强度高",
+    "fuerza_media": "强度中",
+    "fuerza_baja": "强度低",
+    "nombre_clasificadores": "分类器",
+    "nombre_regresion": "{h} 个交易日的回归",
+    "nombre_tendencia": "最近一个月",
+    "senal_clasificadores": "{n} 个模型中 {sube} 个看上涨，{baja} 个看下跌（平均概率 {prob}）。",
+    "senal_regresion": "中位数 {mediana}，最新价格 {precio}（{retorno}）。",
+    "senal_tendencia": "一个月变化 {variacion}。",
+    "en_contra": "相反的信号：{lista}。",
+    "sin_conflicto": "三个信号一致。",
+    "sin_conflicto_dos": "两个可用信号一致；缺少第三个。",
+    "banda_cruza": "{h} 个交易日的 p10–p90 区间（{p10} – {p90}）包含当前价格（{precio}）：不确定性更大。",
+    "banda_no_cruza": "{h} 个交易日的 p10–p90 区间（{p10} – {p90}）不包含当前价格（{precio}）。",
+    "fuera_perfil": "超出你的{nivel}画像：年化波动 {vol}，高于 {umbral}。",
+    "aceptar": "接受",
+    "descartar": "忽略",
+    "aceptada_el": "已接受：{fecha}",
+    "descartada_el": "已忽略：{fecha}",
+    "llevar_compra": "带到交易：买入 {ticker}",
+    "llevar_venta": "带到交易：卖出 {ticker}",
+    "volver_pendiente": "改回待处理",
+    "recuperar": "恢复",
+    "aceptada": "已接受 {ticker} 的推荐，并加入你的自选列表。",
+    "descartada": "已忽略 {ticker} 的推荐。",
+    "pendiente": "{ticker} 的推荐又变为待处理。",
+    "vacio_titulo_pendientes": "没有待处理的推荐了",
+    "vacio_pendientes": "你已全部看过。可以查看已接受或已忽略的推荐。",
+    "vacio_titulo_aceptadas": "你还没有接受任何推荐",
+    "vacio_aceptadas": "接受推荐后，资产会进入你的自选列表，并可带到交易。",
+    "vacio_titulo_descartadas": "你还没有忽略任何推荐",
+    "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。"
   }
 }

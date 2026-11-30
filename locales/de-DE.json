@@ -61,7 +61,9 @@
     "ordenes": "Orderhistorie",
     "perfil": "Profil",
     "ayuda": "Hilfe",
-    "acerca": "Über"
+    "acerca": "Über",
+    "recomendaciones": "Empfehlungen",
+    "bloque_recomendaciones": "Empfehlungen"
   },
   "shell": {
     "datos": "Daten:",
@@ -163,7 +165,8 @@
       "optimizador": "NSGA-II und NSGA-III sind simuliert: Es wurde kein evolutionärer Algorithmus ausgeführt",
       "portafolios": "Synthetische Daten · simulierte Ergebnisse",
       "backtesting": "Backtesting auf synthetischer Historie · vergangene Ergebnisse garantieren keine zukünftigen",
-      "leaderboard": "Synthetische Daten · fiktive Beispielliga"
+      "leaderboard": "Synthetische Daten · fiktive Beispielliga",
+      "recomendaciones": "Synthetische Daten · Lernempfehlungen · Keine Anlageberatung"
     },
     "real": {
       "global": "Reale Daten von Yahoo Finance zum Schlusskurs vom {fecha}, zu Lehrzwecken mit yfinance heruntergeladen (einem nicht mit Yahoo verbundenen Projekt); sie können verzögert sein oder Fehler enthalten. Modelle von Team A trainiert. Keine Anlageberatung.",
@@ -176,7 +179,8 @@
         "one": "Hinweis: Diese Daten sind {n} Handelstag alt.",
         "other": "Hinweis: Diese Daten sind {n} Handelstage alt."
       },
-      "corte_historico": "Sie sehen die Modelle mit Stichtag {corte}: Sie nutzten nur Daten bis zu diesem Datum."
+      "corte_historico": "Sie sehen die Modelle mit Stichtag {corte}: Sie nutzten nur Daten bis zu diesem Datum.",
+      "recomendaciones": "Echte Daten von Yahoo Finance zum Schlusskurs vom {fecha} · Lernempfehlungen aus den Modellen von Team A · Keine Anlageberatung"
     }
   },
   "ficha": {
@@ -1575,7 +1579,8 @@
     "ir_dashboard": "Zum Dashboard",
     "buscar": "Wertpapier suchen",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "Was es nicht gibt, wurde ausgelassen („{pedido}“). Verglichen werden {lista}."
+    "activos_invalidos": "Was es nicht gibt, wurde ausgelassen („{pedido}“). Verglichen werden {lista}.",
+    "reco_invalida": "Das Wertpapier „{pedido}“ gibt es nicht. Angezeigt werden alle Empfehlungen."
   },
   "pagina404": {
     "titulo_pagina": "Seite nicht gefunden · Ernesto Investing AI",
@@ -1591,5 +1596,65 @@
   "sim": {
     "insignia": "SIMULATION",
     "insignia_texto": "Kein echtes Geld: Die Orders sind fiktiv und werden in diesem Browser gespeichert."
+  },
+  "recomendaciones": {
+    "titulo_pagina": "Empfehlungen · Ernesto Investing AI",
+    "titulo": "Empfehlungen",
+    "sub": "Ein Lernvorschlag pro Wertpapier, mit offen sichtbarer Regel. Sie entscheiden, ob Sie ihn annehmen oder verwerfen.",
+    "como_titulo": "Wie entschieden wird",
+    "lista_titulo": "Empfehlungen pro Wertpapier",
+    "filtro": "Anzeigen",
+    "regla_titulo": "Die Regel mit ihren Zahlen",
+    "regla_clasificadores": "Klassifikatoren (Datei {archivo}): die Richtung mit den meisten Modellstimmen; bei Gleichstand STEIGT, wenn die mittlere Wahrscheinlichkeit mindestens {umbral} beträgt.",
+    "regla_regresion": "Regression über {h} Handelstage (Datei {archivo}): STEIGT, wenn der Median des Ensembles über dem letzten Kurs endet; sonst FÄLLT.",
+    "regla_tendencia": "Trend des letzten Monats (Datei {archivo}): STEIGT, wenn die Monatsveränderung positiv ist; sonst FÄLLT.",
+    "regla_decision": "Die Empfehlung ist die Richtung, die zwei der drei Signale stützen: immer STEIGT ▲ oder FÄLLT ▼. Fehlen Signale und widersprechen sich die übrigen, gibt es keine Empfehlung.",
+    "regla_fuerza": "Stärke: hoch, wenn alle drei übereinstimmen und das p10–p90-Band der Regression den aktuellen Kurs nicht enthält; mittel, wenn alle drei übereinstimmen, das Band ihn aber enthält, oder zwei ohne ihn übereinstimmen; niedrig, wenn zwei übereinstimmen und das Band ihn enthält.",
+    "regla_perfil": "Ihr Risikoprofil ändert nie die Richtung: Es warnt nur, wenn das Wertpapier volatiler ist, als Ihr Profil nahelegt (Vorsichtig bis {conservador} Jahresvolatilität; Moderat bis {moderado}; Dynamisch ohne Grenze; das sind die Drittel des Universums).",
+    "perfil_umbral": "Ihr Profil ist {nivel}: Warnung über {umbral}.",
+    "perfil_agresivo": "Ihr Profil ist Dynamisch: keine Volatilitätswarnung.",
+    "perfil_sin": "Sie haben noch kein Risikoprofil.",
+    "perfil_completar": "Den Fragebogen im Profil beantworten",
+    "sin_recomendacion": {
+      "one": "{n} Wertpapier hat keine Empfehlung: Es fehlen Signale, und die vorhandenen widersprechen sich.",
+      "other": "{n} Wertpapiere haben keine Empfehlung: Es fehlen Signale, und die vorhandenen widersprechen sich."
+    },
+    "estado_pendientes": "Offen ({n})",
+    "estado_aceptadas": "Angenommen ({n})",
+    "estado_descartadas": "Verworfen ({n})",
+    "anuncio_filtro": "Anzeige: {estado}.",
+    "direccion": "Richtung:",
+    "fuerza_alta": "Hohe Stärke",
+    "fuerza_media": "Mittlere Stärke",
+    "fuerza_baja": "Niedrige Stärke",
+    "nombre_clasificadores": "Klassifikatoren",
+    "nombre_regresion": "Regression über {h} Handelstage",
+    "nombre_tendencia": "Letzter Monat",
+    "senal_clasificadores": "{sube} von {n} Modellen sagen STEIGT und {baja} FÄLLT (mittlere Wahrscheinlichkeit {prob}).",
+    "senal_regresion": "Median {mediana} gegenüber dem letzten Kurs {precio} ({retorno}).",
+    "senal_tendencia": "Monatsveränderung {variacion}.",
+    "en_contra": "Gegenläufige Signale: {lista}.",
+    "sin_conflicto": "Alle drei Signale stimmen überein.",
+    "sin_conflicto_dos": "Die beiden vorhandenen Signale stimmen überein; das dritte fehlt.",
+    "banda_cruza": "Das p10–p90-Band über {h} Handelstage ({p10} – {p90}) enthält den aktuellen Kurs ({precio}): mehr Unsicherheit.",
+    "banda_no_cruza": "Das p10–p90-Band über {h} Handelstage ({p10} – {p90}) enthält den aktuellen Kurs ({precio}) nicht.",
+    "fuera_perfil": "Außerhalb Ihres Profils {nivel}: Jahresvolatilität {vol}, über {umbral}.",
+    "aceptar": "Annehmen",
+    "descartar": "Verwerfen",
+    "aceptada_el": "Angenommen: {fecha}",
+    "descartada_el": "Verworfen: {fecha}",
+    "llevar_compra": "Zum Trading: {ticker} kaufen",
+    "llevar_venta": "Zum Trading: {ticker} verkaufen",
+    "volver_pendiente": "Wieder auf offen setzen",
+    "recuperar": "Wiederherstellen",
+    "aceptada": "Empfehlung zu {ticker} angenommen und zur Watchlist hinzugefügt.",
+    "descartada": "Empfehlung zu {ticker} verworfen.",
+    "pendiente": "Empfehlung zu {ticker} ist wieder offen.",
+    "vacio_titulo_pendientes": "Keine offenen Empfehlungen mehr",
+    "vacio_pendientes": "Sie haben alle geprüft. Sie können die angenommenen oder verworfenen ansehen.",
+    "vacio_titulo_aceptadas": "Noch keine angenommen",
+    "vacio_aceptadas": "Wenn Sie eine Empfehlung annehmen, kommt das Wertpapier auf Ihre Watchlist und Sie können es ins Trading übernehmen.",
+    "vacio_titulo_descartadas": "Keine verworfen",
+    "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen."
   }
 }

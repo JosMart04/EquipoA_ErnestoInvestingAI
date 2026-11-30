@@ -61,7 +61,9 @@
     "ordenes": "注文履歴",
     "perfil": "プロフィール",
     "ayuda": "ヘルプ",
-    "acerca": "このシステムについて"
+    "acerca": "このシステムについて",
+    "recomendaciones": "推奨",
+    "bloque_recomendaciones": "推奨"
   },
   "shell": {
     "datos": "データ：",
@@ -161,7 +163,8 @@
       "optimizador": "NSGA-II と NSGA-III はシミュレーション：進化的アルゴリズムは実行していません",
       "portafolios": "合成データ · シミュレーション結果",
       "backtesting": "合成された履歴でのバックテスト · 過去の実績は将来の結果を保証しません",
-      "leaderboard": "合成データ · 例示用の架空リーグ"
+      "leaderboard": "合成データ · 例示用の架空リーグ",
+      "recomendaciones": "合成データ · 学習用の推奨 · 投資助言ではありません"
     },
     "real": {
       "global": "Yahoo Finance の {fecha} 終値時点の実データ。yfinance（Yahoo とは無関係のプロジェクト）で教育目的に取得したもので、遅延や誤りがある場合があります。モデルはチーム A が学習させました。投資助言ではありません。",
@@ -173,7 +176,8 @@
       "vencido": {
         "other": "注意：このデータは {n} 営業日前のものです。"
       },
-      "corte_historico": "{corte} 締めのモデルを表示しています。その日までのデータだけを使用しています。"
+      "corte_historico": "{corte} 締めのモデルを表示しています。その日までのデータだけを使用しています。",
+      "recomendaciones": "{fecha} 終値時点の Yahoo Finance 実データ · チーム A のモデルで計算した学習用の推奨 · 投資助言ではありません"
     }
   },
   "ficha": {
@@ -1544,7 +1548,8 @@
     "ir_dashboard": "ダッシュボードへ",
     "buscar": "銘柄を検索",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "ユニバースにないものは除外しました（「{pedido}」）。{lista} を比較しています。"
+    "activos_invalidos": "ユニバースにないものは除外しました（「{pedido}」）。{lista} を比較しています。",
+    "reco_invalida": "銘柄「{pedido}」はユニバースにありません。すべての推奨を表示しています。"
   },
   "pagina404": {
     "titulo_pagina": "ページが見つかりません · Ernesto Investing AI",
@@ -1560,5 +1565,64 @@
   "sim": {
     "insignia": "シミュレーション",
     "insignia_texto": "実際のお金は使いません。注文は架空で、このブラウザに保存されます。"
+  },
+  "recomendaciones": {
+    "titulo_pagina": "推奨 · Ernesto Investing AI",
+    "titulo": "推奨",
+    "sub": "銘柄ごとに学習用の提案をひとつ、ルールを見える形で示します。受け入れるか見送るかはあなたが決めます。",
+    "como_titulo": "決め方",
+    "lista_titulo": "銘柄ごとの推奨",
+    "filtro": "表示",
+    "regla_titulo": "ルールとその数値",
+    "regla_clasificadores": "分類器（ファイル {archivo}）：モデルの票が多い方向。同数なら平均確率が {umbral} 以上で上昇。",
+    "regla_regresion": "{h} 営業日の回帰（ファイル {archivo}）：アンサンブルの中央値が直近価格を上回れば上昇、そうでなければ下落。",
+    "regla_tendencia": "直近ひと月の傾向（ファイル {archivo}）：ひと月の変化がプラスなら上昇、そうでなければ下落。",
+    "regla_decision": "推奨は 三つのシグナルのうち 二つが支持する方向で、必ず上昇 ▲ か下落 ▼ です。シグナルが欠け、残りが食い違う場合は推奨しません。",
+    "regla_fuerza": "強さ：三つが一致し回帰の p10–p90 帯が現在価格を含まなければ高、三つが一致しても帯が含む場合か、二つが一致し帯が含まない場合は中、二つが一致し帯が含む場合は低。",
+    "regla_perfil": "リスクプロフィールは方向を変えません。銘柄の変動性がプロフィールに合わないときに注意を出すだけです（保守型は年率変動性 {conservador} まで、中庸型は {moderado} まで、積極型は上限なし。ユニバースの三分位です）。",
+    "perfil_umbral": "あなたのプロフィールは {nivel}：{umbral} を超えると注意を表示します。",
+    "perfil_agresivo": "あなたのプロフィールは積極型：変動性の注意はありません。",
+    "perfil_sin": "まだリスクプロフィールがありません。",
+    "perfil_completar": "プロフィールの質問に答える",
+    "sin_recomendacion": {
+      "other": "{n} 銘柄は推奨がありません。シグナルが欠け、残りが食い違っています。"
+    },
+    "estado_pendientes": "未対応（{n}）",
+    "estado_aceptadas": "受け入れ済み（{n}）",
+    "estado_descartadas": "見送り（{n}）",
+    "anuncio_filtro": "表示中：{estado}。",
+    "direccion": "方向：",
+    "fuerza_alta": "強さ：高",
+    "fuerza_media": "強さ：中",
+    "fuerza_baja": "強さ：低",
+    "nombre_clasificadores": "分類器",
+    "nombre_regresion": "{h} 営業日の回帰",
+    "nombre_tendencia": "直近ひと月",
+    "senal_clasificadores": "上昇 {sube}／{n} モデル、下落 {baja}（平均確率 {prob}）。",
+    "senal_regresion": "中央値 {mediana}、直近価格 {precio}（{retorno}）。",
+    "senal_tendencia": "ひと月の変化 {variacion}。",
+    "en_contra": "反対のシグナル：{lista}。",
+    "sin_conflicto": "三つのシグナルが一致しています。",
+    "sin_conflicto_dos": "利用できる 二つのシグナルが一致しています（三つ目はありません）。",
+    "banda_cruza": "{h} 営業日の p10–p90 帯（{p10} – {p90}）は現在価格（{precio}）を含みます：不確実性が大きめです。",
+    "banda_no_cruza": "{h} 営業日の p10–p90 帯（{p10} – {p90}）は現在価格（{precio}）を含みません。",
+    "fuera_perfil": "{nivel} のプロフィール外：年率変動性 {vol} が {umbral} を超えています。",
+    "aceptar": "受け入れる",
+    "descartar": "見送る",
+    "aceptada_el": "受け入れ：{fecha}",
+    "descartada_el": "見送り：{fecha}",
+    "llevar_compra": "トレーディングへ：{ticker} を買う",
+    "llevar_venta": "トレーディングへ：{ticker} を売る",
+    "volver_pendiente": "未対応に戻す",
+    "recuperar": "元に戻す",
+    "aceptada": "{ticker} の推奨を受け入れ、ウォッチリストに追加しました。",
+    "descartada": "{ticker} の推奨を見送りました。",
+    "pendiente": "{ticker} の推奨を未対応に戻しました。",
+    "vacio_titulo_pendientes": "未対応の推奨はありません",
+    "vacio_pendientes": "すべて確認しました。受け入れ済みや見送りを表示できます。",
+    "vacio_titulo_aceptadas": "まだ受け入れた推奨はありません",
+    "vacio_aceptadas": "推奨を受け入れると、銘柄がウォッチリストに入り、トレーディングへ移せます。",
+    "vacio_titulo_descartadas": "見送った推奨はありません",
+    "vacio_descartadas": "見送ったものはここに残り、元に戻せます。"
   }
 }

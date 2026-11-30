@@ -61,7 +61,9 @@
     "ordenes": "Historique des ordres",
     "perfil": "Profil",
     "ayuda": "Aide",
-    "acerca": "À propos"
+    "acerca": "À propos",
+    "recomendaciones": "Recommandations",
+    "bloque_recomendaciones": "Recommandations"
   },
   "shell": {
     "datos": "Données :",
@@ -163,7 +165,8 @@
       "optimizador": "NSGA-II et NSGA-III simulés : aucun algorithme évolutionnaire n’a été exécuté",
       "portafolios": "Données synthétiques · résultats simulés",
       "backtesting": "Backtesting sur un historique synthétique · les performances passées ne garantissent pas les résultats futurs",
-      "leaderboard": "Données synthétiques · ligue fictive d’exemple"
+      "leaderboard": "Données synthétiques · ligue fictive d’exemple",
+      "recomendaciones": "Données synthétiques · recommandations pédagogiques · Ce n’est pas un conseil en investissement"
     },
     "real": {
       "global": "Données réelles de Yahoo Finance à la clôture du {fecha}, téléchargées avec yfinance (projet non affilié à Yahoo) à des fins pédagogiques ; elles peuvent comporter des retards ou des erreurs. Modèles entraînés par l’équipe A. Ce n’est pas un conseil en investissement.",
@@ -176,7 +179,8 @@
         "one": "Attention : ces données datent de {n} jour ouvré.",
         "other": "Attention : ces données datent de {n} jours ouvrés."
       },
-      "corte_historico": "Vous voyez les modèles arrêtés au {corte} : ils n’ont utilisé que des données jusqu’à cette date."
+      "corte_historico": "Vous voyez les modèles arrêtés au {corte} : ils n’ont utilisé que des données jusqu’à cette date.",
+      "recomendaciones": "Données réelles de Yahoo Finance à la clôture du {fecha} · recommandations pédagogiques calculées avec les modèles de l’équipe A · Ce n’est pas un conseil en investissement"
     }
   },
   "ficha": {
@@ -1575,7 +1579,8 @@
     "ir_dashboard": "Aller au tableau de bord",
     "buscar": "Rechercher un actif",
     "titulo_vista": "{recurso} · {pagina}",
-    "activos_invalidos": "Ce qui n’existe pas dans l’univers a été omis (« {pedido} »). Comparaison de {lista}."
+    "activos_invalidos": "Ce qui n’existe pas dans l’univers a été omis (« {pedido} »). Comparaison de {lista}.",
+    "reco_invalida": "L’actif « {pedido} » n’existe pas dans l’univers. Affichage de toutes les recommandations."
   },
   "pagina404": {
     "titulo_pagina": "Page introuvable · Ernesto Investing AI",
@@ -1591,5 +1596,65 @@
   "sim": {
     "insignia": "SIMULATION",
     "insignia_texto": "Pas d’argent réel : les ordres sont fictifs et enregistrés dans ce navigateur."
+  },
+  "recomendaciones": {
+    "titulo_pagina": "Recommandations · Ernesto Investing AI",
+    "titulo": "Recommandations",
+    "sub": "Une suggestion pédagogique par actif, avec la règle bien visible. C’est vous qui décidez de l’accepter ou de l’écarter.",
+    "como_titulo": "Comment on décide",
+    "lista_titulo": "Recommandations par actif",
+    "filtro": "Afficher",
+    "regla_titulo": "La règle, avec ses chiffres",
+    "regla_clasificadores": "Classifieurs (fichier {archivo}) : la direction qui a le plus de votes des modèles ; en cas d’égalité, HAUSSE si la probabilité moyenne est d’au moins {umbral}.",
+    "regla_regresion": "Régression à {h} séances (fichier {archivo}) : HAUSSE si la médiane de l’ensemble finit au-dessus du dernier cours ; sinon BAISSE.",
+    "regla_tendencia": "Tendance du dernier mois (fichier {archivo}) : HAUSSE si la variation sur un mois est positive ; sinon BAISSE.",
+    "regla_decision": "La recommandation est la direction soutenue par deux des trois signaux : toujours HAUSSE ▲ ou BAISSE ▼. S’il manque des signaux et que les autres se contredisent, il n’y a pas de recommandation.",
+    "regla_fuerza": "Force : élevée si les trois concordent et que la bande p10–p90 de la régression n’inclut pas le cours actuel ; moyenne si les trois concordent mais que la bande l’inclut, ou si deux concordent sans l’inclure ; faible si deux concordent et que la bande l’inclut.",
+    "regla_perfil": "Votre profil de risque ne change jamais la direction : il signale seulement un actif plus volatil que ce que suggère votre profil (Prudent jusqu’à {conservador} de volatilité annuelle ; Modéré jusqu’à {moderado} ; Dynamique sans limite ; ce sont les tiers de l’univers).",
+    "perfil_umbral": "Votre profil est {nivel} : alerte au-delà de {umbral}.",
+    "perfil_agresivo": "Votre profil est Dynamique : pas d’alerte de volatilité.",
+    "perfil_sin": "Vous n’avez pas encore de profil de risque.",
+    "perfil_completar": "Répondre au questionnaire du Profil",
+    "sin_recomendacion": {
+      "one": "{n} actif n’a pas de recommandation : il lui manque des signaux et ceux qu’il a se contredisent.",
+      "other": "{n} actifs n’ont pas de recommandation : il leur manque des signaux et ceux qu’ils ont se contredisent."
+    },
+    "estado_pendientes": "En attente ({n})",
+    "estado_aceptadas": "Acceptées ({n})",
+    "estado_descartadas": "Écartées ({n})",
+    "anuncio_filtro": "Affichage : {estado}.",
+    "direccion": "Direction :",
+    "fuerza_alta": "Force élevée",
+    "fuerza_media": "Force moyenne",
+    "fuerza_baja": "Force faible",
+    "nombre_clasificadores": "Classifieurs",
+    "nombre_regresion": "Régression à {h} séances",
+    "nombre_tendencia": "Dernier mois",
+    "senal_clasificadores": "{sube} modèles sur {n} disent HAUSSE et {baja}, BAISSE (probabilité moyenne {prob}).",
+    "senal_regresion": "médiane {mediana} face au dernier cours {precio} ({retorno}).",
+    "senal_tendencia": "variation sur un mois {variacion}.",
+    "en_contra": "Signaux contraires : {lista}.",
+    "sin_conflicto": "Les trois signaux concordent.",
+    "sin_conflicto_dos": "Les deux signaux disponibles concordent ; le troisième manque.",
+    "banda_cruza": "La bande p10–p90 à {h} séances ({p10} – {p90}) inclut le cours actuel ({precio}) : plus d’incertitude.",
+    "banda_no_cruza": "La bande p10–p90 à {h} séances ({p10} – {p90}) n’inclut pas le cours actuel ({precio}).",
+    "fuera_perfil": "Hors de votre profil {nivel} : volatilité annuelle {vol}, au-delà de {umbral}.",
+    "aceptar": "Accepter",
+    "descartar": "Écarter",
+    "aceptada_el": "Acceptée : {fecha}",
+    "descartada_el": "Écartée : {fecha}",
+    "llevar_compra": "Passer au Trading : acheter {ticker}",
+    "llevar_venta": "Passer au Trading : vendre {ticker}",
+    "volver_pendiente": "Remettre en attente",
+    "recuperar": "Récupérer",
+    "aceptada": "Recommandation sur {ticker} acceptée et ajoutée à votre watchlist.",
+    "descartada": "Recommandation sur {ticker} écartée.",
+    "pendiente": "Recommandation sur {ticker} de nouveau en attente.",
+    "vacio_titulo_pendientes": "Plus aucune recommandation en attente",
+    "vacio_pendientes": "Vous les avez toutes examinées. Vous pouvez voir les acceptées ou les écartées.",
+    "vacio_titulo_aceptadas": "Vous n’en avez encore accepté aucune",
+    "vacio_aceptadas": "Quand vous acceptez une recommandation, l’actif rejoint votre watchlist et vous pouvez le passer au Trading.",
+    "vacio_titulo_descartadas": "Vous n’en avez écarté aucune",
+    "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré."
   }
 }
