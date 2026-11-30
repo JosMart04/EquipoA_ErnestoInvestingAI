@@ -695,3 +695,11 @@ Entregables → Todos los entregables, menos lo del video,Documento final,Diagra
 ```
 
 Josué aprobó el plan («Versión final W14: Investing AI completo, coherente y web de verdad»).
+
+### 2026-11-30 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Respuesta a «¿Subo a 30 min el límite de la E2E en qa.yml?» (la E2E de T-122 superó los 15 min de la CI sin fallos de prueba):
+
+```text
+Sí, súbelo a 30 min
+```
