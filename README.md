@@ -52,6 +52,12 @@ El sitio funciona con dos fuentes de datos intercambiables:
 | **Profesor** (por defecto) | Los 13 JSON sintéticos del curso (`data/`), intocables | Cumplir la guía del curso al pie de la letra |
 | **Real** | Precios de Yahoo Finance y modelos entrenados por el equipo (`data_real/`), con 12 cortes mensuales | Ver el mismo sistema con datos y modelos reales |
 
+### Versión final (Semana 14)
+
+- **Commit de partida:** [`5619db6`](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/commit/5619db6), con la etiqueta git `w14-antes`. La Spec W14 (G.3) evalúa al Equipo A desde ese commit, así que todo lo posterior es el aporte de esta semana y se ve en el historial.
+- **Línea base de otros equipos:** el docente recomienda este repositorio como línea base del curso. Si lo reutilizas, conserva la licencia [CC BY 4.0](LICENSE) y acredita al Equipo A y al material base del docente.
+- **Medición antes y después:** `node tools/medir_web.mjs` replica la auditoría de laboratorio del docente (LCP, CLS, desborde, objetivos menores de 24 px, manifiesto, service worker y axe), con 3 repeticiones y la mediana. Los resultados están en [`docs/rendimiento/`](docs/rendimiento/).
+
 ## Módulos
 
 | Módulo | Qué hace |

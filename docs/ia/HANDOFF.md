@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-11-23 (Lima)
+- Fecha y hora: 2026-11-29 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-115-barra-superior` (barra superior que se ajusta a su ancho real)
+- Rama / último commit: `cc/T-120-linea-base` (versión final W14: línea base y medición de laboratorio)
 
 ## Hecho (con evidencia)
 
@@ -77,12 +77,17 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - En `main`: **T-110** (PR #45: barra lateral, barra superior, cajón móvil, tokens, iconos y estados), **T-111** (PR #47: detalle de activo, comparador y volumen) y **T-112** (PR #48: confirmación de orden, historial, notificaciones, estado del mercado y cinta).
   - **T-113** (PR #49): Perfil con perfil de riesgo, Ayuda, Acerca de, buscador Ctrl+K y recorrido guiado.
   - **T-114** (PR #50): capturas antes/después en `docs/capturas/ui/` (`tools/capturas_ui.mjs`), medición i18n de las 16 páginas en `docs/i18n/`, README, guía de uso (`docs/guia-usuario/uso.md`) y D-26. Con él se cerró la iteración 2.
-  - **T-115** está en revisión en `cc/T-115-barra-superior`. Corrige la barra superior, que se distorsionaba con la barra lateral abierta (reporte de Josué con texto al 120 %): «Mercado cerrado» se partía sobre «Datos:» y el avatar quedaba solo en otra fila. Ahora `ajustarBarra` mide y oculta textos por niveles; se agregaron 4 pruebas en `tests/e2e/barra.spec.mjs`.
-  - El plan completo está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.
+  - **T-115** (PR #51). Corrige la barra superior, que se distorsionaba con la barra lateral abierta (reporte de Josué con texto al 120 %): «Mercado cerrado» se partía sobre «Datos:» y el avatar quedaba solo en otra fila. Ahora `ajustarBarra` mide y oculta textos por niveles; se agregaron 4 pruebas en `tests/e2e/barra.spec.mjs`.
+- **Versión final W14 (plan aprobado el 29-nov; Spec W14 «completo, coherente y web de verdad», D-27):**
+  - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso. En la guía del Lab 14 midió nuestro CLS: 0,74 / 0,95.
+  - **T-120** está en revisión en `cc/T-120-linea-base`: `tools/medir_web.mjs` replica su método. «Antes» da CLS mediano 0,684 / 0,764, con 16 de 16 páginas por encima de 0,25.
+  - Faltan, en orden: **T-121** CLS y 24 px; **T-122** URL e historial; **T-123** Vigilancia y Cuenta; **T-124** Recomendaciones; **T-125** aceleradores; **T-126** modelo conceptual y glosario; **T-127** PWA; **T-128** entregables.
+  - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08). El plan está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.
 
 ## Siguiente paso exacto
-0. **Iteración 2:**
-   - fusionar T-115 con la CI en verde;
+0. **Versión final W14:**
+   - fusionar T-120 con la CI en verde y seguir con T-121. Causas del CLS: el shell se monta tarde, `main.cargando` oculta el contenido, y el esqueleto, la cinta, el aviso y la franja entran en el flujo (ver `docs/rendimiento/README.md`);
+   - medir con `node tools/medir_web.mjs --version despues --anexar` (y `--perfil lento`); diagnosticar con `--fuentes`;
    - si cambia algo visible: `node tools/capturas_ui.mjs <nombre>` (la etiqueta `ui-antes` es la interfaz anterior) y, si afecta al informe, `node tools/capturas.mjs <nombre>`;
    - `tools/i18n/medir_i18n.mjs` (versión B) ya mide por defecto todas las páginas de `PAGINAS_NAV`;
    - cada cambio de textos trae sus claves en los 13 idiomas (`node tools/i18n/fusionar.mjs <lote.json>`).

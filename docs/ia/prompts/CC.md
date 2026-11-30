@@ -397,3 +397,55 @@ Tras un apagado de la laptop a mitad del trabajo:
 ```text
 Continua, mi laptop se apagó
 ```
+
+Respuesta al botón «¿Fusiono el #51 cuando su CI esté en verde?»:
+
+```text
+Sí, fusiónalo
+```
+
+Respuesta al botón «¿Ya terminó la CI del #51?»:
+
+```text
+Ya terminó, fusiona
+```
+
+## 2026-11-27 · Claude Code · Claude Opus 5.5
+
+```text
+Necesito que generes un guion/guia de las mejoras de este avance que se realizó para esta semana. Genera un .pdf y enviamelo por aqui, que sirva de guia al momento de presentar la pagina, el profesor consulta sobre los cambios con respecto a la anterior version
+```
+
+El PDF del guion se entregó por el chat y no se subió al repositorio (las guías de exposición son privadas).
+
+```text
+En el modulo de clasificación cuando se usan los modelos de DL, ML, como se consigue esa data, se actualiza con el bot de github action, como funciona?? Rapido
+```
+
+```text
+Otra pregunta rápida, cómo se guardan los datos?? Osea en mi sesión, le doy a F5 y se guarda, cómo funciona esto?? Son las cookies?? Y como está en el codigo para que haga esto
+```
+
+```text
+Y donde se guardan esos datos?
+```
+
+## 2026-11-29 · Claude Code · Claude Opus 5.5 (modo Plan)
+
+Con la Spec W14 adjunta (`26.11.27.W14.T14.v2P_Spec_Trabajo_Grupal_W14_Investing_AI_Modelo_Conceptual_y_Web.pdf`):
+
+```text
+Ahora ya es el último avance de este proyecto, te adjunto las indicaciones del profesor, me parece que es hacer de la aplicación un PWA, escritorio, web, movil. El profesor menciona cosas que no se deben hacer, evalualos, pero no haría caso, tienes que hacer el mejor proyecto que se te ocurra, me parece que ya está completo, mejorarías quizás la interfaz, usabilidad, etc, pero me parece que todo ya está correcto, recuerda que es el último avance, será la versión final del proyecto.Analiza los requerimientos del profesor a profundidad, estarás en modo plan, si tienes preguntas hazmelo saber antes de que empieces a generar el plan.
+```
+
+Respuestas de Josué a las preguntas del plan:
+
+```text
+Materiales → Este es el repositorio del profesor donde estaba la guía: https://github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14.git
+Quizás aquí encuentres lo que necesites
+Personas → No, declarar sin evidencia
+Atajos → Cumplir la Spec (Recommended)
+Entregables → Todos los entregables, menos lo del video,Documento final,Diagramas UML,Notebook ejecutado
+```
+
+Josué aprobó el plan («Versión final W14: Investing AI completo, coherente y web de verdad»).
