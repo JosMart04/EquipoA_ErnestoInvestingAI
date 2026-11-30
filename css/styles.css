@@ -323,6 +323,9 @@ main[aria-busy="true"] .reserva:empty { border-radius: var(--r-2); background: l
    ni el foco) y, en los diálogos de orden, insignia en su sitio. Palabra + símbolo, nunca solo color */
 .franja-sim { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: 0; padding: .3rem 1rem; min-height: calc(1.9rem + 1px); font-size: .88rem; background: var(--aviso); color: var(--fg); border-block-start: 2px solid var(--warn); overflow-wrap: anywhere; }
 .franja-sim strong, .insignia-sim strong { color: var(--warn); letter-spacing: .04em; }
+/* Sin conexión (PWA, Spec W14 G.5.5): la app abre desde lo guardado y lo dice, con la fecha de corte de los datos */
+.franja-sin-conexion { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: 0; padding: .3rem 1rem; font-size: .88rem; background: var(--aviso); color: var(--fg); border-block-start: 2px solid var(--dn); overflow-wrap: anywhere; }
+.franja-sin-conexion strong { color: var(--dn); }
 .insignia-sim-ico { color: var(--warn); }
 .insignia-sim { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; width: fit-content; max-width: 100%; margin: 0 0 .75rem; padding: .35rem .8rem; border: 2px solid var(--warn); border-radius: 999px; background: var(--aviso); color: var(--fg); font-size: .9rem; overflow-wrap: anywhere; }
 /* Aviso con «Deshacer»: el texto y el botón en una fila que se parte si no cabe */

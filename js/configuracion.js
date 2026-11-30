@@ -158,6 +158,7 @@
     pintarIdiomas(); pintarNumeros(); pintarVista(); pintarZona(); pintarApariencia(); pintarHerramientas();
     EIA.ui.datosLocales($("#datos-locales")); // «Dónde se guardan tus datos» (núcleo, la comparte Perfil)
     $("#atajos").checked = EIA.atajosActivos(); // atajos de una tecla (WCAG 2.1.4: se pueden apagar)
+    EIA.ui.instalarApp($("#instalar-app")); // PWA: web, escritorio y móvil
     enlazar();
   }
   function enlazar() {

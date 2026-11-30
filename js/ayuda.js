@@ -35,10 +35,12 @@
       seccion("modulos", t("ayuda.modulos_titulo"), comun.NAVEGACION.map(([b, l]) => `<h3>${esc(t("nav.bloque_" + b))}</h3><dl class="ayuda-dl">${l.map(p =>
         `<div class="ayuda-item"><dt><a href="${p[0]}">${esc(t(p[1]))}</a></dt><dd>${esc(t(SUBTITULO[p[2]] || p[2] + ".sub"))}</dd></div>`).join("")}</dl>`).join("")),
       seccion("atajos", t("ayuda.atajos_titulo"), `<p class="mut ayuda-item">${esc(t(EIA.atajosActivos() ? "shell.atajos_activos" : "shell.atajos_apagados"))} <a href="configuracion.html#h-teclado">${esc(t("shell.atajos_cambiar"))}</a></p>${EIA.ui.tablaAtajos("ayuda-item")}`),
+      seccion("instalar", t("pwa.titulo"), `<div id="ayuda-instalar" class="ayuda-item"></div>`),
       seccion("voz", t("ayuda.voz_titulo"), `<p class="mut">${esc(t("voz.ayuda_intro"))}</p><ul class="ayuda-lista">${VOZ.map(k => `<li class="ayuda-item">${esc(t("voz." + k))}</li>`).join("")}</ul>`),
       seccion("glosario", t("ayuda.glosario_titulo"), `<dl class="ayuda-dl">${GLOSARIO.map(([term, d]) => `<div class="ayuda-item"><dt>${esc(termino(term))}</dt><dd>${esc(t("ayuda." + d))}</dd></div>`).join("")}</dl>`),
       seccion("faq", t("ayuda.faq_titulo"), FAQ.map(f => `<details class="ayuda-item faq"><summary>${esc(t("ayuda." + f + "_p"))}</summary><p>${esc(t("ayuda." + f + "_r"))}</p></details>`).join(""))
     ].join("");
+    EIA.ui.instalarApp($("#ayuda-instalar")); // el mismo componente que Configuración (PWA)
     filtrar();
   }
 

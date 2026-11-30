@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="config.titulo_pagina">Configuración · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
 <link rel="alternate" hreflang="es-PE" href="configuracion.html?lang=es-PE">
 <link rel="alternate" hreflang="en-US" href="configuracion.html?lang=en-US">
 <link rel="alternate" hreflang="ar-EG" href="configuracion.html?lang=ar-EG">
@@ -57,6 +58,11 @@
   <p class="mut" data-i18n="config.teclado_ayuda">Atajos de una tecla para ir más rápido. No usan Ctrl ni Alt, así que no chocan con los del navegador, y no actúan mientras escribes en un campo.</p>
   <p><label class="opcion"><input type="checkbox" id="atajos"> <span data-i18n="config.atajos">Usar atajos de una tecla</span></label></p>
   <p><button type="button" id="ver-atajos" data-i18n="config.ver_atajos">Ver todos los atajos</button></p>
+</section>
+
+<section class="card" aria-labelledby="h-instalar">
+  <h2 id="h-instalar" data-i18n="pwa.titulo">Instalar la app</h2>
+  <div id="instalar-app" class="reserva"></div><!-- lo pinta EIA.ui.instalarApp (PWA, Spec W14 G.5.5) -->
 </section>
 
 <section class="card" aria-labelledby="h-herramientas">

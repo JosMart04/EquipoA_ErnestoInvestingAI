@@ -1051,7 +1051,7 @@
           <li><button type="button" id="menu-tour" class="menu-accion">${I("ayuda")}<span>${esc(t("shell.accion_tour"))}</span></button></li></ul>
       </div>
   </div>
-</div>${franjaSimulacion()}${franjaIdioma()}`;
+</div>${franjaSinConexion()}${franjaSimulacion()}${franjaIdioma()}`;
   }
   /** Opciones del selector de idioma: el endónimo de cada idioma, en su propia escritura y con su lang (Spec G.5.6);
       los borradores lo dicen en su idioma. Un pseudoidioma activo también aparece, para poder volver. */
@@ -1070,6 +1070,13 @@
       contenido ni un control enfocado (WCAG 2.4.11). En el celular, donde la cabecera no es fija, va fija abajo.
       Palabra + símbolo, nunca solo color. */
   const PAGINAS_SIMULACION = ["trading", "ordenes", "leaderboard"];
+  /** Sin conexión (Spec W14 G.5.5): la app abre desde el cascarón guardado, pero los datos pueden estar desactualizados;
+      se dice y se muestra la fecha de corte del modo activo. Se repinta con los eventos online/offline. */
+  function franjaSinConexion() {
+    if (!hayDOM || global.navigator.onLine !== false) return "";
+    const mt = metaLista[EIA.modo()] || {}, fecha = mt.fecha_corte ? EIA.fmt.fecha(mt.fecha_corte, "larga") : "";
+    return `<p class="franja-sin-conexion" role="status"><span aria-hidden="true">⚠</span> <strong>${esc(EIA.t("pwa.sin_conexion"))}</strong> <span>${esc(fecha ? EIA.t("pwa.sin_conexion_fecha", { fecha }) : EIA.t("pwa.sin_conexion_sin_fecha"))}</span></p>`;
+  }
   function franjaSimulacion() {
     if (!hayDOM || !PAGINAS_SIMULACION.includes(document.body.dataset.page)) return "";
     return `<p class="franja-sim" role="note"><span class="insignia-sim-ico" aria-hidden="true">◆</span> <strong>${esc(EIA.t("sim.insignia"))}</strong> <span>${esc(EIA.t("sim.insignia_texto"))}</span></p>`;
@@ -2542,6 +2549,76 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     };
   };
 
+  /* ───────────── PWA: web, escritorio y móvil (Spec W14 G.5.5, T-127) ─────────────
+     sw.js guarda el cascarón; aquí se registra, se ofrece la versión nueva sin recargar a la fuerza y se maneja
+     «Instalar la app» (beforeinstallprompt en Chrome y Edge; instrucciones en iPhone y iPad, que no tienen ese evento). */
+  let _instalar = null, _pidioActualizar = false;
+  EIA.pwa = {
+    instalada: () => !!(hayDOM && ((global.matchMedia && global.matchMedia("(display-mode: standalone)").matches) || global.navigator.standalone)),
+    puedeInstalar: () => !!_instalar,
+    async instalar() {
+      if (!_instalar) return false;
+      const e = _instalar; _instalar = null;
+      e.prompt();
+      const r = await e.userChoice.catch(() => null);
+      return !!(r && r.outcome === "accepted");
+    }
+  };
+  function registrarServiceWorker() {
+    if (!hayDOM || !("serviceWorker" in global.navigator) || !/^https?:$/.test(global.location.protocol)) return;
+    // Al cambiar la conexión se repinta la cabecera (franja «Sin conexión») y se anuncia
+    global.addEventListener("offline", () => { pintarShell(); EIA.ui.anunciar(EIA.t("pwa.sin_conexion")); });
+    global.addEventListener("online", () => { pintarShell(); EIA.ui.anunciar(EIA.t("pwa.con_conexion")); });
+    // Solo se recarga si la persona pidió la versión nueva (el primer registro no recarga nada)
+    global.navigator.serviceWorker.addEventListener("controllerchange", () => { if (_pidioActualizar) { _pidioActualizar = false; global.location.reload(); } });
+    const registrar = () => global.navigator.serviceWorker.register("sw.js").then(reg => {
+      const avisar = w => { if (w && global.navigator.serviceWorker.controller) ofrecerVersionNueva(w); };
+      if (reg.waiting) avisar(reg.waiting);
+      reg.addEventListener("updatefound", () => {
+        const w = reg.installing;
+        if (w) w.addEventListener("statechange", () => { if (w.state === "installed") avisar(w); });
+      });
+    }).catch(() => { /* sin service worker la web sigue funcionando con red */ });
+    if (document.readyState === "complete") registrar(); else global.addEventListener("load", registrar);
+  }
+  /** El navegador puede ofrecer instalar la app antes de que termine el arranque: se escucha desde que carga el script. */
+  function escucharInstalacion() {
+    if (!hayDOM) return;
+    global.addEventListener("beforeinstallprompt", e => { e.preventDefault(); _instalar = e; EIA.emit("eia:pwa", { instalable: true }); });
+    global.addEventListener("appinstalled", () => { _instalar = null; EIA.emit("eia:pwa", { instalada: true }); EIA.ui.notificar(EIA.t("pwa.instalada_ok"), "ok"); });
+  }
+  /** Aviso con botón «Actualizar» (no se recarga sola: la persona decide cuándo, para no perder lo que está haciendo). */
+  function ofrecerVersionNueva(w) {
+    const caja = $("#eia-notas"); if (!caja || $(".nota-version", caja)) return;
+    const n = document.createElement("div"), b = document.createElement("button"), txt = document.createElement("span");
+    n.className = "nota nota-deshacer nota-version"; n.setAttribute("role", "status");
+    txt.textContent = EIA.t("pwa.nueva_version");
+    b.type = "button"; b.className = "nota-accion"; b.textContent = EIA.t("pwa.actualizar");
+    b.addEventListener("click", () => { _pidioActualizar = true; w.postMessage({ tipo: "saltar" }); b.disabled = true; });
+    n.append(txt, b); caja.appendChild(n);
+  }
+  /** «Instalar la app» (Configuración y Ayuda): botón si el navegador lo ofrece; si no, cómo hacerlo; si ya está, lo dice. */
+  EIA.ui.instalarApp = function (destino) {
+    if (!destino) return;
+    const t = EIA.t, I = EIA.ui.icono;
+    const pintar = () => {
+      destino.innerHTML = EIA.pwa.instalada() ? `<p>${I("ok")} ${esc(t("pwa.ya_instalada"))}</p>`
+        : `<p>${esc(t("pwa.instalar_texto"))}</p>${EIA.pwa.puedeInstalar() ? `<p><button type="button" class="primary" data-instalar-app>${I("descargar")}<span>${esc(t("pwa.instalar"))}</span></button></p>` : ""}
+<ul class="ayuda-lista"><li>${esc(t("pwa.como_escritorio"))}</li><li>${esc(t("pwa.como_android"))}</li><li>${esc(t("pwa.como_ios"))}</li></ul>
+<p class="mut">${esc(t("pwa.sin_conexion_explica"))}</p>`;
+    };
+    pintar();
+    if (destino.dataset.enlazado) return;
+    destino.dataset.enlazado = "1";
+    EIA.on("eia:pwa", pintar);
+    destino.addEventListener("click", async e => {
+      if (!e.target.closest("[data-instalar-app]")) return;
+      const ok = await EIA.pwa.instalar();
+      if (!ok) EIA.ui.anunciar(t("pwa.instalar_cancelado"));
+      pintar();
+    });
+  };
+
   /* ───────────── Ciclo de vida de un módulo ───────────── */
   let _modulo = null, _datos = null, _vuelta = 0, _listo = false;
   async function correr(recargar) {
@@ -2623,6 +2700,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       finCargaInicial();
     }
     reanudarAccesibilidad();
+    registrarServiceWorker();
   }
 
   /* ───────────── Fachada del investing_i18n_kit del curso ─────────────
@@ -2656,6 +2734,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   if (hayDOM) {
     Object.assign(global, api);
     if (!global.I18N) global.I18N = EIA.i18n;
+    escucharInstalacion();
     montarShellTemprano(); // ya hay <body> (common.js va al inicio del body): el shell sale en la primera pintura
     document.addEventListener("DOMContentLoaded", arrancar);
   }

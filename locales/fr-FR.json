@@ -1691,5 +1691,23 @@
     "watch_quitar": "Retirer {ticker} de la watchlist",
     "watch_agregado": "{ticker} ajouté à votre watchlist.",
     "watch_quitado": "{ticker} retiré de votre watchlist."
+  },
+  "pwa": {
+    "titulo": "Installer l’application",
+    "sin_conexion": "Hors ligne.",
+    "sin_conexion_fecha": "Les données peuvent être dépassées : elles datent de la clôture du {fecha}.",
+    "sin_conexion_sin_fecha": "Les données peuvent être dépassées.",
+    "con_conexion": "Connexion rétablie.",
+    "nueva_version": "Une nouvelle version du site est disponible.",
+    "actualizar": "Mettre à jour",
+    "instalada_ok": "Application installée. Ouvrez-la depuis votre bureau ou votre écran d’accueil.",
+    "ya_instalada": "Vous utilisez déjà l’application installée.",
+    "instalar_texto": "Ernesto Investing AI s’installe comme une application : elle s’ouvre dans sa propre fenêtre, a des raccourcis et fonctionne hors ligne avec les dernières données enregistrées.",
+    "instalar": "Installer Ernesto Investing AI",
+    "como_escritorio": "Dans Chrome ou Edge sur ordinateur : l’icône d’installation de la barre d’adresse, ou le menu → Installer.",
+    "como_android": "Sur Android (Chrome) : menu ⋮ → Installer l’application ou Ajouter à l’écran d’accueil.",
+    "como_ios": "Sur iPhone ou iPad (Safari) : Partager → Sur l’écran d’accueil.",
+    "sin_conexion_explica": "Hors ligne, elle ouvre les dernières pages enregistrées et un bandeau indique la date des données. Les modèles de la caméra ne sont pas enregistrés.",
+    "instalar_cancelado": "L’application n’a pas été installée."
   }
 }

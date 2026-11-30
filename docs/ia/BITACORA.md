@@ -961,3 +961,23 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/glosario.test.mjs` (6); E2E de migas actualizada.
 - **Archivos / PR:** rama `cc/T-126-modelo-conceptual`.
 - **Contrato:** sin cambios
+
+### MSG-20261130-1200 · CC · INFO
+- **Asunto:** PWA instalable en escritorio y móvil, con cascarón sin conexión (T-127, bonificación G.5.5)
+- **Manifiesto** (`manifest.webmanifest`):
+  - `id`, `start_url` y `scope` relativos: funciona igual en GitHub Pages (`/<repositorio>/`) y en local;
+  - `display: standalone`, colores del tema y 4 accesos directos (Dashboard, Recomendaciones, Trading y Watchlist);
+  - íconos 192 y 512 normales y *maskable*, ícono de iOS y capturas ancha y angosta para la ventana de instalación, generados en local desde el logo propio (`tools/pwa/generar_iconos.mjs`).
+- **Service worker** (`sw.js`):
+  - precarga el cascarón: 18 páginas, CSS, JS, `locales/index.json`, es-PE, en-US, íconos y los 13 JSON del Modo profesor;
+  - red primero para páginas, JS, CSS, idiomas y datos (con conexión nunca queda desactualizado);
+  - caché primero para íconos y ECharts 5.5.1; MediaPipe y otros orígenes, solo red;
+  - sin red, una página nunca abierta muestra `404.html` con sus salidas.
+- **Interfaz:**
+  - franja «Sin conexión: los datos pueden estar desactualizados; son del cierre del {fecha}» en la cabecera;
+  - «Hay una versión nueva · Actualizar» sin recarga forzada;
+  - «Instalar la app» en Configuración y Ayuda (botón si el navegador lo ofrece, instrucciones para escritorio, Android e iOS).
+- **Pruebas:** `tests/unit/pwa.test.mjs` (5) y `tests/e2e/pwa.spec.mjs` (3; corta la red con `context.setOffline`). El resto de la suite E2E bloquea el service worker para que siga sirviendo la CDN desde `node_modules`.
+- **Escritorio:** se cubre con la PWA instalable; no se usa Electron (D-27: sin compilación ni frameworks).
+- **Archivos / PR:** rama `cc/T-127-pwa`.
+- **Contrato:** sin cambios

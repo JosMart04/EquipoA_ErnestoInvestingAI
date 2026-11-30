@@ -1659,5 +1659,23 @@
     "watch_quitar": "{ticker} をウォッチリストから外す",
     "watch_agregado": "{ticker} をウォッチリストに追加しました。",
     "watch_quitado": "{ticker} をウォッチリストから外しました。"
+  },
+  "pwa": {
+    "titulo": "アプリをインストール",
+    "sin_conexion": "オフラインです。",
+    "sin_conexion_fecha": "データが古い可能性があります：{fecha} の終値時点です。",
+    "sin_conexion_sin_fecha": "データが古い可能性があります。",
+    "con_conexion": "接続が戻りました。",
+    "nueva_version": "サイトの新しいバージョンがあります。",
+    "actualizar": "更新",
+    "instalada_ok": "アプリをインストールしました。デスクトップやホーム画面から開けます。",
+    "ya_instalada": "すでにインストール済みのアプリを使っています。",
+    "instalar_texto": "Ernesto Investing AI はアプリとしてインストールできます。専用のウィンドウで開き、ショートカットがあり、最後に保存したデータでオフラインでも動きます。",
+    "instalar": "Ernesto Investing AI をインストール",
+    "como_escritorio": "パソコンの Chrome や Edge：アドレスバーのインストールアイコン、またはメニュー → インストール。",
+    "como_android": "Android（Chrome）：メニュー ⋮ → アプリをインストール、またはホーム画面に追加。",
+    "como_ios": "iPhone や iPad（Safari）：共有 → ホーム画面に追加。",
+    "sin_conexion_explica": "オフラインでは最後に保存した内容を開き、帯でデータの日付を知らせます。カメラのモデルは保存しません。",
+    "instalar_cancelado": "アプリはインストールされませんでした。"
   }
 }

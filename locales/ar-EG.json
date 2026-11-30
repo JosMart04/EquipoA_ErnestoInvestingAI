@@ -1819,5 +1819,23 @@
     "watch_quitar": "إزالة {ticker} من قائمة المتابعة",
     "watch_agregado": "أُضيف {ticker} إلى قائمة المتابعة.",
     "watch_quitado": "أُزيل {ticker} من قائمة المتابعة."
+  },
+  "pwa": {
+    "titulo": "تثبيت التطبيق",
+    "sin_conexion": "لا يوجد اتصال.",
+    "sin_conexion_fecha": "قد تكون البيانات قديمة: إنها من إغلاق {fecha}.",
+    "sin_conexion_sin_fecha": "قد تكون البيانات قديمة.",
+    "con_conexion": "عاد الاتصال.",
+    "nueva_version": "يتوفر إصدار جديد من الموقع.",
+    "actualizar": "تحديث",
+    "instalada_ok": "تم تثبيت التطبيق. افتحه من سطح المكتب أو الشاشة الرئيسية.",
+    "ya_instalada": "أنت تستخدم التطبيق المثبّت بالفعل.",
+    "instalar_texto": "يمكن تثبيت Ernesto Investing AI كتطبيق: يفتح في نافذته الخاصة وله اختصارات ويعمل دون اتصال بآخر البيانات المحفوظة.",
+    "instalar": "تثبيت Ernesto Investing AI",
+    "como_escritorio": "في Chrome أو Edge على الكمبيوتر: أيقونة التثبيت في شريط العنوان، أو القائمة ← تثبيت.",
+    "como_android": "على Android (Chrome): القائمة ⋮ ← تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية.",
+    "como_ios": "على iPhone أو iPad (Safari): مشاركة ← إضافة إلى الشاشة الرئيسية.",
+    "sin_conexion_explica": "دون اتصال يفتح آخر ما حُفظ، ويوضح شريط تاريخ البيانات. لا تُحفظ نماذج الكاميرا.",
+    "instalar_cancelado": "لم يُثبَّت التطبيق."
   }
 }
