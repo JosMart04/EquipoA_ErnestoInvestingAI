@@ -18,6 +18,7 @@
 </head>
 <body data-page="perfil">
 <script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/almacen.js"></script>
 <script src="js/common.js"></script>
 <main>
 <h1 data-i18n="perfil.titulo">Perfil</h1>
@@ -55,11 +56,10 @@
     <p data-i18n="perfil.pref_texto">Idioma, zona horaria, tema y accesibilidad.</p>
     <p class="acciones"><a class="btn" href="configuracion.html" data-i18n="shell.configuracion">Configuración</a><button type="button" id="abrir-a11y" data-i18n="shell.accesibilidad">Accesibilidad</button></p>
   </section>
-  <section class="card" aria-labelledby="h-privacidad">
-    <h2 id="h-privacidad" data-i18n="perfil.privacidad_titulo">Privacidad</h2>
-    <p data-i18n="perfil.privacidad_texto">Este sitio no tiene cuentas ni servidores: tus datos viven en este navegador.</p>
-    <p><button type="button" id="borrar" class="peligro" data-i18n="perfil.borrar">Borrar mis datos locales</button></p>
-  </section>
 </div>
+<section class="card" aria-labelledby="h-datos-locales" id="donde-datos">
+  <h2 id="h-datos-locales" data-i18n="datos.titulo">Dónde se guardan tus datos</h2>
+  <div id="datos-locales" class="reserva datos-locales"></div><!-- lo pinta EIA.ui.datosLocales (Spec W14 G.4, Cuenta) -->
+</section>
 <script src="js/perfil.js"></script>
 </main></body></html>

@@ -33,7 +33,9 @@
     "no": "いいえ",
     "cargando": "データを読み込み中…",
     "reintentar": "再試行",
-    "tabla_region": "表：{titulo}"
+    "tabla_region": "表：{titulo}",
+    "deshacer": "元に戻す",
+    "deshecho": "元に戻しました：{accion}"
   },
   "nav": {
     "etiqueta": "システムのモジュール",
@@ -145,7 +147,10 @@
     "copiar_enlace": "リンクをコピー",
     "copiar_enlace_titulo": "銘柄・フィルター・期間を含むこの表示のリンクをコピー",
     "enlace_copiado": "リンクをコピーしました。開いた人には同じ表示が見えます。",
-    "enlace_no_copiado": "コピーできませんでした。リンクはアドレスバーにあります。"
+    "enlace_no_copiado": "コピーできませんでした。リンクはアドレスバーにあります。",
+    "notif_borrar": "通知を削除：{texto}",
+    "notif_borrar_corto": "削除",
+    "notif_borrada": "通知を削除しました。"
   },
   "aviso": {
     "profesor": {
@@ -464,7 +469,12 @@
     "alerta_borrada": "アラートを削除しました：{condicion}。",
     "segun_cierre": "{fecha} の終値時点：{hora_local}（{zona}）。",
     "vacia_titulo": "ウォッチ中の銘柄はありません",
-    "vacia_accion": "銘柄を探す"
+    "vacia_accion": "銘柄を探す",
+    "col_creada": "作成日時",
+    "creada_ejemplo": "サンプル（講座のファイル）",
+    "disparada_cierre": "{fecha} の終値による",
+    "tipo_aria": "アラート {condicion} の種類",
+    "alerta_editada": "アラートを変更しました：{antes} → {ahora}。"
   },
   "trading": {
     "titulo_pagina": "模擬取引 · Ernesto Investing AI",
@@ -1174,6 +1184,56 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "データの保存場所",
+    "intro": "アカウントもサーバーもありません。サイトが覚えていることはすべて、「eia_」で始まるキーでこのブラウザ（localStorage）に保存されます。ほかの人には見えず、インターネットにも送られません。「エクスポート」と「インポート」で別のブラウザに移したり、削除したりできます。",
+    "tabla": "このブラウザに保存されたデータ",
+    "col_que": "内容",
+    "col_donde": "場所",
+    "col_claves": "キー",
+    "col_tamano": "サイズ",
+    "col_acciones": "操作",
+    "donde": "このブラウザ（localStorage）",
+    "sin_guardar": "まだ何も保存されていません",
+    "sin_guardar_corto": "—",
+    "borrar": "削除",
+    "borrar_aria": "{que}を削除",
+    "total": "合計",
+    "sesion": "カメラと音声の許可は、タブを開いている間だけ記憶されます（sessionStorage）。",
+    "exportar": "データをエクスポート（JSON）",
+    "importar": "ファイルからインポート",
+    "borrar_todo": "すべてのデータを削除",
+    "exportado": {
+      "other": "保存データ {n} 件のファイルをダウンロードしました。"
+    },
+    "error_json": "ファイルが有効な JSON ではありません。",
+    "error_formato": "ファイルは Ernesto Investing AI のエクスポートではありません。",
+    "error_version": "このサイトが認識できないバージョンのファイルです。",
+    "error_vacio": "ファイルにデータがありません。",
+    "error_clave": "サイトのものではないキーが含まれています：「{clave}」。何もインポートしませんでした。",
+    "error_tamano": "ファイルが {max} を超えています。何もインポートしませんでした。",
+    "importar_titulo": "このデータをインポートしますか？",
+    "importar_texto": {
+      "other": "{n} 件をこのブラウザに保存し、同じキーのデータを置き換えます。その後ページを再読み込みします。"
+    },
+    "importar_confirmar": "インポート",
+    "importado": {
+      "other": "{n} 件をインポートしました。"
+    },
+    "borrado": "削除しました：{que}。",
+    "borrar_todo_titulo": "すべてのデータを削除しますか？",
+    "borrar_todo_texto": "このブラウザのウォッチリスト、アラート、シミュレーションのポートフォリオと注文、通知、プロフィール、設定が削除されます。元に戻せません。残したい場合は先にエクスポートしてください。",
+    "borrar_todo_confirmar": "すべて削除",
+    "borrado_todo": "データを削除しました。ページを再読み込みします。",
+    "g_watchlist": "ウォッチリスト",
+    "g_alertas": "アラート",
+    "g_cartera": "シミュレーションのポートフォリオ",
+    "g_ordenes": "シミュレーションの注文",
+    "g_notificaciones": "通知",
+    "g_recomendaciones": "受け入れた／見送った推奨",
+    "g_perfil": "プロフィール",
+    "g_preferencias": "設定（言語、テーマ、モード、アクセシビリティ）",
+    "g_vistas": "最近の表示とフィルター",
+    "g_otros": "その他",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#}（シミュレーション）",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "低いボラティリティと、下落時の小さな予想損失を優先します。",
@@ -1496,5 +1556,9 @@
     "inicio": "ダッシュボードへ",
     "buscar": "システム内を検索",
     "ayuda": "ヘルプを開く"
+  },
+  "sim": {
+    "insignia": "シミュレーション",
+    "insignia_texto": "実際のお金は使いません。注文は架空で、このブラウザに保存されます。"
   }
 }

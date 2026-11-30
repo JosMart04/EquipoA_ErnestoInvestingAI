@@ -93,12 +93,19 @@
   function pintarAlertas() {
     const al = alertas();
     if (!al.length) { $("#alertas").innerHTML = `<p>${esc(t("watchlist.sin_alertas_config"))}</p>`; return; }
-    $("#alertas").innerHTML = `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("watchlist.alertas_caption"))}"><table id="tabla-alertas"><caption>${esc(t("watchlist.alertas_caption"))}</caption>
-<thead><tr><th scope="col" class="l">${esc(t("watchlist.col_ticker"))}</th><th scope="col" class="l">${esc(t("watchlist.col_tipo"))}</th><th scope="col" class="l">${esc(t("watchlist.col_umbral"))}</th><th scope="col" class="l">${esc(t("watchlist.col_estado"))}</th><th scope="col" class="l">${esc(t("watchlist.col_activa"))}</th><th scope="col" class="l">${esc(t("watchlist.col_acciones"))}</th></tr></thead>
+    // Edición en línea (Spec W14 G.4): tipo y umbral se cambian en la fila, con validación y «Deshacer». La creación y el
+    // disparo se muestran en la hora local de la zona elegida; las alertas del archivo 11 dicen que son de ejemplo
+    const mt = D.meta || {}, cierre = mt.fecha_corte ? EIA.instanteCierre(mt.fecha_corte) : null;
+    const creada = a => a.creada ? `<time datetime="${esc(a.creada)}">${esc(EIA.fmt.fechaHora(a.creada))}</time>` : `<span class="mut">${esc(t("watchlist.creada_ejemplo"))}</span>`;
+    const disparo = () => cierre ? `<br><span class="mut">${esc(t("watchlist.disparada_cierre", { fecha: EIA.fmt.fechaHora(cierre) }))}</span>` : "";
+    $("#alertas").innerHTML = `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("watchlist.alertas_caption") }))}"><table id="tabla-alertas"><caption>${esc(t("watchlist.alertas_caption"))}</caption>
+<thead><tr><th scope="col" class="l">${esc(t("watchlist.col_ticker"))}</th><th scope="col" class="l">${esc(t("watchlist.col_tipo"))}</th><th scope="col" class="l">${esc(t("watchlist.col_umbral"))}</th><th scope="col" class="l">${esc(t("watchlist.col_estado"))}</th><th scope="col" class="l">${esc(t("watchlist.col_creada"))}</th><th scope="col" class="l">${esc(t("watchlist.col_activa"))}</th><th scope="col" class="l">${esc(t("watchlist.col_acciones"))}</th></tr></thead>
 <tbody>${al.map(a => { const disp = alertaDisparada(a, activo(a.ticker)); return `<tr data-alerta="${esc(a.id)}"${disp ? ' class="fila-disparada"' : ""}>
-<th scope="row" class="l">${esc(a.ticker)}</th><td class="l">${esc(EIA.nombre("alerta_tipo", a.tipo))}</td>
-<td class="l"><label class="sr" for="umbral-${esc(a.id)}">${esc(t("watchlist.umbral_aria", { condicion: condicion(a) }))}</label><input type="number" step="any" class="umbral" id="umbral-${esc(a.id)}" data-umbral="${esc(a.id)}" value="${esc(a.umbral)}"></td>
-<td class="l">${disp ? insignia() : `<span class="mut">${esc(t(a.activa ? "watchlist.no_disparada" : "watchlist.inactiva"))}</span>`}</td>
+<th scope="row" class="l">${esc(a.ticker)}</th>
+<td class="l"><label class="sr" for="tipo-${esc(a.id)}">${esc(t("watchlist.tipo_aria", { condicion: condicion(a) }))}</label><select class="tipo-alerta" id="tipo-${esc(a.id)}" data-tipo="${esc(a.id)}">${TIPOS.map(k => `<option value="${k}"${k === a.tipo ? " selected" : ""}>${esc(EIA.nombre("alerta_tipo", k))}</option>`).join("")}</select></td>
+<td class="l"><label class="sr" for="umbral-${esc(a.id)}">${esc(t("watchlist.umbral_aria", { condicion: condicion(a) }))}</label><input type="number" step="any" class="umbral" id="umbral-${esc(a.id)}" data-umbral="${esc(a.id)}" value="${esc(a.umbral)}" aria-describedby="umbral-${esc(a.id)}-error"><span class="err" id="umbral-${esc(a.id)}-error"></span></td>
+<td class="l">${disp ? insignia() + disparo() : `<span class="mut">${esc(t(a.activa ? "watchlist.no_disparada" : "watchlist.inactiva"))}</span>`}</td>
+<td class="l">${creada(a)}</td>
 <td class="l"><label class="casilla"><input type="checkbox" data-activa="${esc(a.id)}"${a.activa ? " checked" : ""}> <span class="sr">${esc(t("watchlist.activa_aria", { condicion: condicion(a) }))}</span></label></td>
 <td class="l"><button type="button" data-borrar="${esc(a.id)}" aria-label="${esc(t("watchlist.borrar_aria", { condicion: condicion(a) }))}">${esc(t("watchlist.borrar"))}</button></td></tr>`; }).join("")}</tbody></table></div>`;
   }
@@ -136,7 +143,7 @@
     if (Object.keys(e).length) { $("#nuevo-umbral").focus(); return; }
     const al = alertas();
     const id = "u" + Date.now().toString(36);
-    al.push({ id, ticker: nueva.ticker, tipo: nueva.tipo, umbral: Number(nueva.umbral), activa: true });
+    al.push({ id, ticker: nueva.ticker, tipo: nueva.tipo, umbral: Number(nueva.umbral), activa: true, creada: new Date().toISOString() });
     guardarAlertas(al);
     $("#nuevo-umbral").value = "";
     pintarLista(); pintarAlertas(); anunciarDisparadas();
@@ -154,33 +161,58 @@
     main.addEventListener("click", e => {
       const q = e.target.closest("button[data-quitar]"), b = e.target.closest("button[data-borrar]");
       if (q) {
-        const tk = q.dataset.quitar; EIA.watch.alternar(tk);
+        const tk = q.dataset.quitar, antes = EIA.watch.lista();
+        EIA.watch.guardar(antes.filter(x => x !== tk));
         pintarLista(); anunciarDisparadas();
-        EIA.ui.anunciar(t("watchlist.quitado", { ticker: tk }));
         const sig = $("button[data-quitar]") || $("#agregar"); sig.focus();
+        EIA.ui.deshacer(t("watchlist.quitado", { ticker: tk }), () => {
+          EIA.watch.guardar(antes); pintarLista(); anunciarDisparadas();
+          const vuelta = $(`button[data-quitar="${tk}"]`); if (vuelta) vuelta.focus();
+        });
       } else if (b) {
-        const al = alertas(), a = al.find(x => x.id === b.dataset.borrar);
-        guardarAlertas(al.filter(x => x.id !== b.dataset.borrar));
+        const antes = alertas(), a = antes.find(x => x.id === b.dataset.borrar);
+        if (!a) return;
+        guardarAlertas(antes.filter(x => x.id !== a.id));
         pintarLista(); pintarAlertas(); anunciarDisparadas();
-        if (a) EIA.ui.anunciar(t("watchlist.alerta_borrada", { condicion: condicion(a) }));
         const sig = $("button[data-borrar]") || $("#nuevo-ticker"); sig.focus();
+        EIA.ui.deshacer(t("watchlist.alerta_borrada", { condicion: condicion(a) }), () => {
+          guardarAlertas(antes); pintarLista(); pintarAlertas(); anunciarDisparadas();
+          const vuelta = $(`button[data-borrar="${a.id}"]`); if (vuelta) vuelta.focus();
+        });
       }
     });
     main.addEventListener("change", e => {
       const el = e.target;
-      if (el.dataset.activa || el.dataset.umbral) {
-        const al = alertas(), a = al.find(x => x.id === (el.dataset.activa || el.dataset.umbral));
+      const idAlerta = el.dataset.activa || el.dataset.umbral || el.dataset.tipo;
+      if (idAlerta) {
+        const al = alertas(), a = al.find(x => x.id === idAlerta);
         if (!a) return;
+        const previa = Object.assign({}, a), id = el.id;
         if (el.dataset.activa) a.activa = el.checked;
         else {
-          const err = validarAlerta(Object.assign({}, a, { umbral: el.value }), D.c10.map(x => x.ticker)).umbral;
-          if (err) { el.setAttribute("aria-invalid", "true"); EIA.ui.anunciar(t("watchlist.error_" + err), { urgente: true }); return; }
-          el.removeAttribute("aria-invalid"); a.umbral = Number(el.value);
+          // El umbral se valida con el tipo que queda (un precio debe ser positivo; una variación puede ser negativa)
+          const cambio = el.dataset.tipo ? { tipo: el.value } : { umbral: el.value };
+          const err = validarAlerta(Object.assign({}, a, cambio), D.c10.map(x => x.ticker)).umbral, msg = $("#umbral-" + a.id + "-error"), campo = $("#umbral-" + a.id);
+          if (err) {
+            campo.setAttribute("aria-invalid", "true"); if (msg) msg.textContent = t("watchlist.error_" + err);
+            EIA.ui.anunciar(t("watchlist.error_" + err), { urgente: true });
+            if (el.dataset.tipo) el.value = a.tipo;
+            return;
+          }
+          campo.removeAttribute("aria-invalid"); if (msg) msg.textContent = "";
+          if (el.dataset.tipo) a.tipo = el.value; else a.umbral = Number(el.value);
         }
         guardarAlertas(al);
-        const id = el.id;
         pintarLista(); pintarAlertas(); anunciarDisparadas();
-        const vuelta = document.getElementById(id) || $(`[data-activa="${a.id}"]`); if (vuelta) vuelta.focus();
+        const enfocar = () => { const vuelta = document.getElementById(id) || $(`[data-activa="${a.id}"]`); if (vuelta) vuelta.focus(); };
+        enfocar();
+        if (!el.dataset.activa) {
+          EIA.ui.deshacer(t("watchlist.alerta_editada", { antes: condicion(previa), ahora: condicion(a) }), () => {
+            const l = alertas(), x = l.find(y => y.id === a.id);
+            if (x) { Object.assign(x, { tipo: previa.tipo, umbral: previa.umbral }); guardarAlertas(l); }
+            pintarLista(); pintarAlertas(); anunciarDisparadas(); enfocar();
+          });
+        }
       }
     });
   }

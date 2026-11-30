@@ -33,7 +33,9 @@
     "no": "לא",
     "cargando": "טוען נתונים…",
     "reintentar": "לנסות שוב",
-    "tabla_region": "טבלה: {titulo}"
+    "tabla_region": "טבלה: {titulo}",
+    "deshacer": "ביטול",
+    "deshecho": "בוטל: {accion}"
   },
   "nav": {
     "etiqueta": "מודולי המערכת",
@@ -149,7 +151,10 @@
     "copiar_enlace": "העתקת קישור",
     "copiar_enlace_titulo": "העתקת הקישור לתצוגה הזו, עם הנכס, המסננים והתקופה",
     "enlace_copiado": "הקישור הועתק. מי שיפתח אותו יראה את אותה תצוגה.",
-    "enlace_no_copiado": "לא ניתן היה להעתיק; הקישור נמצא בשורת הכתובת."
+    "enlace_no_copiado": "לא ניתן היה להעתיק; הקישור נמצא בשורת הכתובת.",
+    "notif_borrar": "מחיקת ההתראה: {texto}",
+    "notif_borrar_corto": "מחיקה",
+    "notif_borrada": "ההתראה נמחקה."
   },
   "aviso": {
     "profesor": {
@@ -482,7 +487,12 @@
     "alerta_borrada": "ההתראה נמחקה: {condicion}.",
     "segun_cierre": "לפי הסגירה של {fecha}: {hora_local} ({zona}).",
     "vacia_titulo": "אין נכסים במעקב",
-    "vacia_accion": "עיון בנכסים"
+    "vacia_accion": "עיון בנכסים",
+    "col_creada": "נוצרה",
+    "creada_ejemplo": "דוגמה (קובץ הקורס)",
+    "disparada_cierre": "לפי הנעילה של {fecha}",
+    "tipo_aria": "סוג ההתראה {condicion}",
+    "alerta_editada": "ההתראה שונתה: {antes} ← {ahora}."
   },
   "trading": {
     "titulo_pagina": "מסחר מדומה · Ernesto Investing AI",
@@ -1222,6 +1232,62 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "איפה נשמרים הנתונים שלך",
+    "intro": "אין חשבונות ואין שרתים: כל מה שהאתר זוכר נשמר בדפדפן הזה (localStorage), במפתחות שמתחילים ב־«eia_». אף אחד אחר לא רואה אותם והם לא עוברים באינטרנט. אפשר להעביר אותם לדפדפן אחר עם «ייצוא» ו«ייבוא», או למחוק אותם.",
+    "tabla": "נתונים שנשמרו בדפדפן הזה",
+    "col_que": "מה",
+    "col_donde": "איפה",
+    "col_claves": "מפתח",
+    "col_tamano": "גודל",
+    "col_acciones": "פעולות",
+    "donde": "הדפדפן הזה (localStorage)",
+    "sin_guardar": "עדיין לא נשמר דבר",
+    "sin_guardar_corto": "—",
+    "borrar": "מחיקה",
+    "borrar_aria": "מחיקת {que}",
+    "total": "סך הכול",
+    "sesion": "הרשאות המצלמה והקול נזכרות רק כל עוד הכרטיסייה פתוחה (sessionStorage).",
+    "exportar": "ייצוא הנתונים שלי (JSON)",
+    "importar": "ייבוא מקובץ",
+    "borrar_todo": "מחיקת כל הנתונים שלי",
+    "exportado": {
+      "one": "הורד קובץ עם פריט שמור אחד ({n}).",
+      "two": "הורד קובץ עם שני פריטים שמורים ({n}).",
+      "other": "הורד קובץ עם {n} פריטים שמורים."
+    },
+    "error_json": "הקובץ אינו JSON תקין.",
+    "error_formato": "הקובץ אינו ייצוא של Ernesto Investing AI.",
+    "error_version": "הקובץ שייך לגרסה שהאתר לא מזהה.",
+    "error_vacio": "אין נתונים בקובץ.",
+    "error_clave": "בקובץ יש מפתח שאינו של האתר: «{clave}». לא יובא דבר.",
+    "error_tamano": "הקובץ גדול מ־{max}. לא יובא דבר.",
+    "importar_titulo": "לייבא את הנתונים האלה?",
+    "importar_texto": {
+      "one": "פריט אחד ({n}) יישמר בדפדפן הזה ויחליף את הפריט עם אותו מפתח. אחר כך הדף ייטען מחדש.",
+      "two": "שני פריטים ({n}) יישמרו בדפדפן הזה ויחליפו את הפריטים עם אותם מפתחות. אחר כך הדף ייטען מחדש.",
+      "other": "{n} פריטים יישמרו בדפדפן הזה ויחליפו את הפריטים עם אותם מפתחות. אחר כך הדף ייטען מחדש."
+    },
+    "importar_confirmar": "ייבוא",
+    "importado": {
+      "one": "יובא פריט אחד ({n}).",
+      "two": "יובאו שני פריטים ({n}).",
+      "other": "יובאו {n} פריטים."
+    },
+    "borrado": "נמחק: {que}.",
+    "borrar_todo_titulo": "למחוק את כל הנתונים שלך?",
+    "borrar_todo_texto": "יימחקו רשימת המעקב, ההתראות, התיק והפקודות המדומים, ההודעות, הפרופיל וההעדפות בדפדפן הזה. אי אפשר לבטל; אם רוצים לשמור אותם, כדאי לייצא קודם.",
+    "borrar_todo_confirmar": "מחיקת הכול",
+    "borrado_todo": "הנתונים שלך נמחקו. הדף נטען מחדש.",
+    "g_watchlist": "רשימת מעקב",
+    "g_alertas": "התראות",
+    "g_cartera": "תיק מדומה",
+    "g_ordenes": "פקודות מדומות",
+    "g_notificaciones": "הודעות",
+    "g_recomendaciones": "המלצות שהתקבלו או נדחו",
+    "g_perfil": "פרופיל",
+    "g_preferencias": "העדפות (שפה, ערכת נושא, מצב, נגישות)",
+    "g_vistas": "תצוגות ומסננים אחרונים",
+    "g_otros": "אחר",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#} (מדומה)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "נותן עדיפות לתנודתיות נמוכה ולהפסד צפוי קטן יותר בירידות.",
@@ -1552,5 +1618,9 @@
     "inicio": "מעבר ללוח הבקרה",
     "buscar": "חיפוש במערכת",
     "ayuda": "פתיחת העזרה"
+  },
+  "sim": {
+    "insignia": "סימולציה",
+    "insignia_texto": "בלי כסף אמיתי: הפקודות בדיוניות ונשמרות בדפדפן הזה."
   }
 }

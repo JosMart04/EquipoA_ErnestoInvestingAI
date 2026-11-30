@@ -33,7 +33,9 @@
     "no": "否",
     "cargando": "正在加载数据…",
     "reintentar": "重试",
-    "tabla_region": "表格：{titulo}"
+    "tabla_region": "表格：{titulo}",
+    "deshacer": "撤销",
+    "deshecho": "已撤销：{accion}"
   },
   "nav": {
     "etiqueta": "系统模块",
@@ -145,7 +147,10 @@
     "copiar_enlace": "复制链接",
     "copiar_enlace_titulo": "复制此视图的链接，包括资产、筛选条件和期间",
     "enlace_copiado": "链接已复制。打开它的人会看到同样的视图。",
-    "enlace_no_copiado": "无法复制；链接就在地址栏中。"
+    "enlace_no_copiado": "无法复制；链接就在地址栏中。",
+    "notif_borrar": "删除通知：{texto}",
+    "notif_borrar_corto": "删除",
+    "notif_borrada": "通知已删除。"
   },
   "aviso": {
     "profesor": {
@@ -464,7 +469,12 @@
     "alerta_borrada": "已删除提醒：{condicion}。",
     "segun_cierre": "截至 {fecha} 收盘：{hora_local}（{zona}）。",
     "vacia_titulo": "暂无关注的资产",
-    "vacia_accion": "浏览资产"
+    "vacia_accion": "浏览资产",
+    "col_creada": "创建时间",
+    "creada_ejemplo": "示例（课程文件）",
+    "disparada_cierre": "依据 {fecha} 的收盘",
+    "tipo_aria": "提醒 {condicion} 的类型",
+    "alerta_editada": "提醒已更改：{antes} → {ahora}。"
   },
   "trading": {
     "titulo_pagina": "模拟交易 · Ernesto Investing AI",
@@ -1174,6 +1184,56 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "你的数据保存在哪里",
+    "intro": "没有账户，也没有服务器：网站记住的一切都以“eia_”开头的键保存在此浏览器（localStorage）中。别人看不到，也不会通过互联网传输。你可以用“导出”和“导入”把它带到另一个浏览器，或将其删除。",
+    "tabla": "此浏览器中保存的数据",
+    "col_que": "内容",
+    "col_donde": "位置",
+    "col_claves": "键",
+    "col_tamano": "大小",
+    "col_acciones": "操作",
+    "donde": "此浏览器（localStorage）",
+    "sin_guardar": "尚未保存任何内容",
+    "sin_guardar_corto": "—",
+    "borrar": "删除",
+    "borrar_aria": "删除{que}",
+    "total": "合计",
+    "sesion": "摄像头和语音的权限只在标签页打开期间被记住（sessionStorage）。",
+    "exportar": "导出我的数据（JSON）",
+    "importar": "从文件导入",
+    "borrar_todo": "删除我的全部数据",
+    "exportado": {
+      "other": "已下载包含 {n} 项已保存数据的文件。"
+    },
+    "error_json": "该文件不是有效的 JSON。",
+    "error_formato": "该文件不是 Ernesto Investing AI 的导出文件。",
+    "error_version": "该文件来自本网站无法识别的版本。",
+    "error_vacio": "该文件没有数据。",
+    "error_clave": "该文件包含不属于本网站的键：“{clave}”。未导入任何内容。",
+    "error_tamano": "该文件大于 {max}。未导入任何内容。",
+    "importar_titulo": "导入这些数据吗？",
+    "importar_texto": {
+      "other": "将在此浏览器中保存 {n} 项数据，并替换相同键的数据。随后页面会重新加载。"
+    },
+    "importar_confirmar": "导入",
+    "importado": {
+      "other": "已导入 {n} 项数据。"
+    },
+    "borrado": "已删除：{que}。",
+    "borrar_todo_titulo": "删除你的全部数据吗？",
+    "borrar_todo_texto": "将删除此浏览器中的自选列表、提醒、模拟投资组合和订单、通知、个人资料和偏好设置。此操作无法撤销；如需保留，请先导出。",
+    "borrar_todo_confirmar": "全部删除",
+    "borrado_todo": "你的数据已删除。页面正在重新加载。",
+    "g_watchlist": "自选列表",
+    "g_alertas": "提醒",
+    "g_cartera": "模拟投资组合",
+    "g_ordenes": "模拟订单",
+    "g_notificaciones": "通知",
+    "g_recomendaciones": "已接受或已忽略的推荐",
+    "g_perfil": "个人资料",
+    "g_preferencias": "偏好设置（语言、主题、模式、无障碍）",
+    "g_vistas": "最近的视图和筛选",
+    "g_otros": "其他",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#}（模拟）",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "优先考虑低波动率和下跌时较小的预期损失。",
@@ -1496,5 +1556,9 @@
     "inicio": "前往仪表板",
     "buscar": "在系统中搜索",
     "ayuda": "打开帮助"
+  },
+  "sim": {
+    "insignia": "模拟",
+    "insignia_texto": "不涉及真实资金：订单是虚构的，保存在此浏览器中。"
   }
 }

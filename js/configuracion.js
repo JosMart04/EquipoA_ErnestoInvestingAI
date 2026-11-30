@@ -156,6 +156,7 @@
   function pintar(datos) {
     D = datos;
     pintarIdiomas(); pintarNumeros(); pintarVista(); pintarZona(); pintarApariencia(); pintarHerramientas();
+    EIA.ui.datosLocales($("#datos-locales")); // «Dónde se guardan tus datos» (núcleo, la comparte Perfil)
     enlazar();
   }
   function enlazar() {

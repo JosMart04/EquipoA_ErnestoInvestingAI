@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="x-default" href="configuracion.html"></head>
 <body data-page="configuracion">
 <script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/almacen.js"></script>
 <script src="js/common.js"></script>
 <main>
 <h1 data-i18n="config.titulo">Configuración</h1>
@@ -59,6 +60,10 @@
     <button type="button" id="exportar" data-i18n="config.exportar" disabled>Exportar CSV</button></p>
   <p id="auditoria-estado" role="status" aria-live="polite"></p>
   <div id="auditoria"></div>
+</section>
+<section class="card" aria-labelledby="h-datos-locales" id="donde-datos">
+  <h2 id="h-datos-locales" data-i18n="datos.titulo">Dónde se guardan tus datos</h2>
+  <div id="datos-locales" class="reserva datos-locales"></div><!-- lo pinta EIA.ui.datosLocales (Spec W14 G.4, Cuenta) -->
 </section>
 <script src="js/configuracion.js"></script>
 </main></body></html>

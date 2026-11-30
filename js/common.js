@@ -380,7 +380,9 @@
       if (i >= 0) l.splice(i, 1); else l.push(t);
       EIA.estado.set("eia_watch", l);
       return i < 0;
-    }
+    },
+    /** Guarda la lista completa (deshacer devuelve un activo a su misma posición). */
+    guardar(lista) { EIA.estado.set("eia_watch", lista.slice()); }
   };
   /* ───────────── Alertas y notificaciones (Spec W13 G.4, Vigilancia: «alertas con plural y hora local») ─────────────
      Las alertas se guardan en eia_alertas (eia_alertas_real en el Modo real); las reglas son las del contrato (§2, archivo 11).
@@ -424,6 +426,20 @@
     },
     marcarLeidas() {
       EIA.estado.set(EIA.notificaciones.clave(), EIA.notificaciones.lista().map(n => Object.assign(n, { leida: true })));
+      if (hayDOM) pintarCampana();
+    },
+    /** Borra la notificación de la posición i y la devuelve (para deshacer). */
+    borrar(i) {
+      const l = EIA.notificaciones.lista(), [n] = l.splice(i, 1);
+      EIA.estado.set(EIA.notificaciones.clave(), l);
+      if (hayDOM) pintarCampana();
+      return n;
+    },
+    /** Devuelve una notificación borrada a su posición. */
+    restaurar(n, i) {
+      const l = EIA.notificaciones.lista();
+      l.splice(Math.min(i, l.length), 0, n);
+      EIA.estado.set(EIA.notificaciones.clave(), l.slice(0, MAX_NOTIF));
       if (hayDOM) pintarCampana();
     }
   };
@@ -718,6 +734,8 @@
     /** Dólares; d decimales (2 por defecto). La divisa no se convierte al cambiar de idioma: solo cambia el formato. */
     usd: (x, d) => nf(d == null ? { style: "currency", currency: "USD" } : { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d }).format(Number(x)),
     compacto: x => nf({ notation: "compact", maximumFractionDigits: 1 }).format(Number(x)),
+    /** Tamaño en kilobytes con la unidad del idioma («1,2 kB»). */
+    kb: bytes => nf({ style: "unit", unit: "kilobyte", unitDisplay: "short", maximumFractionDigits: 1 }).format(Number(bytes) / 1024),
     /** Fecha ISO (día de sesión) en UTC para que no se corra un día en Lima. Lo que no es fecha (p. ej. "inicio") se traduce. */
     fecha(iso, estilo) {
       const s = String(iso);
@@ -1031,7 +1049,7 @@
           <li><button type="button" id="menu-tour" class="menu-accion">${I("ayuda")}<span>${esc(t("shell.accion_tour"))}</span></button></li></ul>
       </div>
   </div>
-</div>${franjaIdioma()}`;
+</div>${franjaSimulacion()}${franjaIdioma()}`;
   }
   /** Opciones del selector de idioma: el endónimo de cada idioma, en su propia escritura y con su lang (Spec G.5.6);
       los borradores lo dicen en su idioma. Un pseudoidioma activo también aparece, para poder volver. */
@@ -1046,6 +1064,14 @@
     }).join("");
   }
   /** Franja bajo la cabecera si el idioma es un borrador (traducción con IA sin revisar) o un pseudoidioma (Spec G.5.7). */
+  /** «SIMULACIÓN» siempre visible en Operación (Spec W14 G.4): franja dentro de la cabecera fija, así nunca tapa el
+      contenido ni un control enfocado (WCAG 2.4.11). En el celular, donde la cabecera no es fija, va fija abajo.
+      Palabra + símbolo, nunca solo color. */
+  const PAGINAS_SIMULACION = ["trading", "ordenes", "leaderboard"];
+  function franjaSimulacion() {
+    if (!hayDOM || !PAGINAS_SIMULACION.includes(document.body.dataset.page)) return "";
+    return `<p class="franja-sim" role="note"><span class="insignia-sim-ico" aria-hidden="true">◆</span> <strong>${esc(EIA.t("sim.insignia"))}</strong> <span>${esc(EIA.t("sim.insignia_texto"))}</span></p>`;
+  }
   function franjaIdioma() {
     const t = EIA.t;
     if (EIA.esPseudo()) return `<p class="franja-idioma" role="note"><span aria-hidden="true">⚠</span> ${esc(t("shell.pseudo_activa"))} <a href="configuracion.html">${esc(t("shell.idioma_enlace"))}</a></p>`;
@@ -1131,11 +1157,19 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       const [ico, texto, href] = n.tipo === "alerta" ? ["alerta", t("shell.notif_alerta", { condicion: EIA.alertas.texto(d) }), "watchlist.html"]
         : n.tipo === "lote" ? ["cartera", t("llevar.hecho", { n: d.n, total: EIA.fmt.usd(d.total) }), "ordenes.html"]
           : ["trading", t(d.lado === "C" ? "trading.ejecutada_compra" : "trading.ejecutada_venta", { n: d.n, ticker: d.ticker, precio: EIA.fmt.usd(d.precio) }), "ordenes.html"];
-      return `<li${n.leida ? "" : ' class="no-leida"'}><a href="${href}">${I(ico, "notif-ico")}<span class="notif-cuerpo"><span class="notif-txt">${n.leida ? "" : `<span class="sr">${esc(t("shell.notif_nueva"))} </span>`}${esc(texto)}</span><time datetime="${esc(n.fecha)}" title="${esc(EIA.fmt.fechaHora(n.fecha))}">${esc(EIA.fmt.hace(n.fecha))}</time></span></a></li>`;
+      // Cada notificación se puede borrar (con deshacer, Spec W14 G.4); el botón dice cuál borra
+      return `<li${n.leida ? "" : ' class="no-leida"'}><a href="${href}">${I(ico, "notif-ico")}<span class="notif-cuerpo"><span class="notif-txt">${n.leida ? "" : `<span class="sr">${esc(t("shell.notif_nueva"))} </span>`}${esc(texto)}</span><time datetime="${esc(n.fecha)}" title="${esc(EIA.fmt.fechaHora(n.fecha))}">${esc(EIA.fmt.hace(n.fecha))}</time></span></a><button type="button" class="ctl-ico notif-borrar" data-borrar-notif="${l.indexOf(n)}" aria-label="${esc(t("shell.notif_borrar", { texto }))}" title="${esc(t("shell.notif_borrar_corto"))}">${I("cerrar")}</button></li>`;
     };
     p.innerHTML = `<div class="panel-cab"><p class="panel-titulo">${esc(t("shell.notificaciones"))}</p>${
       l.some(n => !n.leida) ? `<button type="button" class="enlace" id="notif-leidas">${esc(t("shell.notif_marcar"))}</button>` : ""}</div>${
       l.length ? `<ul class="lista-notif">${l.map(item).join("")}</ul>` : `<p class="mut notif-vacio">${esc(t("shell.notif_vacio"))}</p>`}`;
+  }
+  /** Borra una notificación del panel con «Deshacer»; el foco pasa a la siguiente (o a la campana si no quedan). */
+  function borrarNotif(i) {
+    const n = EIA.notificaciones.borrar(i); if (!n) return;
+    const enfocar = k => { const bs = $$("[data-borrar-notif]"), b = bs[Math.min(k, bs.length - 1)] || $("#btn-notif"); if (b) b.focus(); };
+    enfocar(i);
+    EIA.ui.deshacer(EIA.t("shell.notif_borrada"), () => { EIA.notificaciones.restaurar(n, i); if (notifAbierta) enfocar(i); });
   }
   function alternarNotif(abrir, devolverFoco) {
     notifAbierta = abrir === undefined ? !notifAbierta : abrir;
@@ -1504,6 +1538,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       else if (b.id === "btn-buscar") EIA.abrirBuscador();
       else if (b.id === "menu-tour") { alternarCuenta(false); EIA.tour.iniciar(); }
       else if (b.id === "notif-leidas") { EIA.notificaciones.marcarLeidas(); const x = $("#btn-notif"); if (x) x.focus(); }
+      else if (b.dataset.borrarNotif != null) borrarNotif(Number(b.dataset.borrarNotif));
     });
     $("#cinta").addEventListener("click", e => {
       if (!e.target.closest("#cinta-pausa")) return;
@@ -1520,8 +1555,11 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     $(".lat-fondo").addEventListener("click", () => alternarMenu(false, true));
     // El menú de la cuenta se cierra al hacer clic fuera o al salir con el foco
     document.addEventListener("click", e => {
-      if (cuentaAbierta && !e.target.closest(".cuenta")) alternarCuenta(false);
-      if (notifAbierta && !e.target.closest(".notif")) alternarNotif(false);
+      // Un botón que se repintó al hacer clic (borrar una notificación) ya no está en el documento: no cuenta como «fuera».
+      // «Deshacer» tampoco cierra el panel: devuelve lo borrado a la vista
+      const fuera = sel => e.target.isConnected && !e.target.closest(sel) && !e.target.closest("#eia-notas");
+      if (cuentaAbierta && fuera(".cuenta")) alternarCuenta(false);
+      if (notifAbierta && fuera(".notif")) alternarNotif(false);
       // Botones de cualquier página: «Copiar enlace» de la vista y «Buscar» de los avisos de ruta inválida y del 404
       if (e.target.closest("[data-copiar-enlace]")) EIA.copiarEnlace();
       else if (e.target.closest("[data-abrir-buscador]")) EIA.abrirBuscador();
@@ -1600,6 +1638,130 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     caja.appendChild(n);
     setTimeout(() => n.remove(), enlace ? 12000 : 6000);
   };
+
+  /** Aviso con «Deshacer» (Spec W14 G.4: «edición y deshacer»): la acción ya se hizo y el botón la revierte. El aviso
+      dura 10 s, pero no se va mientras tiene el puntero o el foco (WCAG 2.2.1). EIA.deshacerUltimo() revierte el último
+      (lo usa la tecla z, T-125). Devuelve la función que deshace; deshacer dos veces no hace nada. */
+  let _ultimoDeshacer = null;
+  EIA.ui.deshacer = function (texto, alDeshacer) {
+    const caja = $("#eia-notas");
+    let hecho = false, reloj = null;
+    const n = document.createElement("div"), b = document.createElement("button"), txt = document.createElement("span");
+    const retirar = () => { clearTimeout(reloj); if (n.parentNode) n.parentNode.removeChild(n); if (_ultimoDeshacer === deshacer) _ultimoDeshacer = null; };
+    const programar = () => { clearTimeout(reloj); reloj = setTimeout(retirar, 10000); };
+    function deshacer() {
+      if (hecho) return false;
+      hecho = true; retirar();
+      alDeshacer();
+      EIA.ui.anunciar(EIA.t("comun.deshecho", { accion: texto }));
+      return true;
+    }
+    n.className = "nota nota-deshacer"; n.setAttribute("role", "status");
+    txt.textContent = texto;
+    b.type = "button"; b.className = "nota-accion"; b.textContent = EIA.t("comun.deshacer");
+    b.addEventListener("click", deshacer);
+    n.append(txt, b);
+    n.addEventListener("mouseenter", () => clearTimeout(reloj)); n.addEventListener("mouseleave", programar);
+    n.addEventListener("focusin", () => clearTimeout(reloj)); n.addEventListener("focusout", programar);
+    if (caja) { caja.appendChild(n); programar(); }
+    _ultimoDeshacer = deshacer;
+    return deshacer;
+  };
+  EIA.deshacerUltimo = () => (_ultimoDeshacer ? _ultimoDeshacer() : false);
+
+  /** «Dónde se guardan tus datos» (Spec W14 G.4, Cuenta; guía L.5.5). Qué guarda el sitio, dónde (este navegador), con
+      qué clave y cuánto ocupa; exportar e importar en JSON (se genera y se lee en el navegador: no hay servidor) y borrar
+      por concepto (con «Deshacer») o todo. Lo usan Perfil y Configuración; los cálculos están en js/lib/almacen.js. */
+  EIA.ui.datosLocales = function (destino) {
+    const A = global.EIALib && global.EIALib.almacen;
+    if (!destino || !A) return;
+    const t = EIA.t, I = EIA.ui.icono;
+    const entradas = () => {
+      try { return Object.keys(global.localStorage).map(k => [k, global.localStorage.getItem(k)]); }
+      catch (e) { return Object.keys(memoria).map(k => [k, JSON.stringify(memoria[k])]); } // sin almacenamiento: lo de esta pestaña
+    };
+    const estado = (texto, error) => { const p = $("#datos-estado", destino); if (p) { p.textContent = texto; p.classList.toggle("err", !!error); } };
+    function pintar() {
+      const filas = A.resumen(entradas()), total = filas.reduce((s, f) => s + f.bytes, 0), nombre = id => t("datos.g_" + id);
+      destino.innerHTML = `<p>${esc(t("datos.intro"))}</p>
+<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("datos.tabla") }))}"><table id="tabla-datos"><caption>${esc(t("datos.tabla"))}</caption>
+<thead><tr><th scope="col" class="l">${esc(t("datos.col_que"))}</th><th scope="col" class="l">${esc(t("datos.col_donde"))}</th><th scope="col" class="l">${esc(t("datos.col_claves"))}</th><th scope="col">${esc(t("datos.col_tamano"))}</th><th scope="col" class="l">${esc(t("datos.col_acciones"))}</th></tr></thead>
+<tbody>${filas.map(f => `<tr><th scope="row" class="l">${esc(nombre(f.id))}</th><td class="l">${esc(t("datos.donde"))}</td>
+<td class="l">${f.claves.length ? f.claves.map(k => `<code>${esc(k)}</code>`).join(" ") : `<span class="mut">${esc(t("datos.sin_guardar"))}</span>`}</td>
+<td>${f.bytes ? esc(EIA.fmt.kb(f.bytes)) : `<span class="mut">${esc(t("datos.sin_guardar_corto"))}</span>`}</td>
+<td class="l">${f.claves.length ? `<button type="button" data-borrar-grupo="${esc(f.id)}" aria-label="${esc(t("datos.borrar_aria", { que: nombre(f.id) }))}">${esc(t("datos.borrar"))}</button>` : ""}</td></tr>`).join("")}</tbody>
+<tfoot><tr><th scope="row" class="l">${esc(t("datos.total"))}</th><td colspan="2"></td><td>${esc(EIA.fmt.kb(total))}</td><td></td></tr></tfoot></table></div>
+<p class="mut">${esc(t("datos.sesion"))}</p>
+<p class="acciones"><button type="button" data-datos="exportar">${I("descargar")}<span>${esc(t("datos.exportar"))}</span></button>
+<button type="button" data-datos="importar">${esc(t("datos.importar"))}</button><input type="file" id="datos-archivo" accept="application/json,.json" hidden>
+<button type="button" class="peligro" data-datos="borrar-todo">${esc(t("datos.borrar_todo"))}</button></p>
+<p id="datos-estado" class="mut" role="status"></p>`;
+    }
+    function exportar() {
+      const archivo = A.exportar(entradas(), new Date().toISOString()), n = Object.keys(archivo.datos).length;
+      const url = URL.createObjectURL(new Blob([JSON.stringify(archivo, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = "ernesto-investing-ai-datos-" + archivo.exportado.slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      estado(t("datos.exportado", { n }));
+    }
+    function importar(archivo) {
+      if (!archivo) return;
+      const lector = new FileReader();
+      lector.onerror = () => estado(t("datos.error_json"), true);
+      lector.onload = () => {
+        const r = A.validar(String(lector.result || ""));
+        if (!r.ok) { estado(t("datos.error_" + r.error, { clave: r.clave || "", max: EIA.fmt.kb(A.MAX_BYTES) }), true); return; }
+        EIA.ui.confirmar({ titulo: t("datos.importar_titulo"), contenido: `<p>${esc(t("datos.importar_texto", { n: r.claves.length }))}</p>`, aceptar: t("datos.importar_confirmar") }).then(si => {
+          if (!si) { estado(""); return; }
+          for (const k of r.claves) EIA.estado.set(k, r.datos[k]);
+          EIA.ui.notificar(t("datos.importado", { n: r.claves.length }), "ok");
+          // Tema, idioma, modo y accesibilidad se aplican al cargar: se recarga para verlos
+          setTimeout(() => global.location.reload(), 900);
+        });
+      };
+      lector.readAsText(archivo);
+    }
+    function borrarGrupo(id) {
+      const ents = entradas(), claves = A.clavesDe(id, ents), copia = ents.filter(([k]) => claves.includes(k));
+      claves.forEach(k => EIA.estado.del(k));
+      pintar();
+      const b = $("[data-borrar-grupo]", destino) || $("[data-datos='exportar']", destino); if (b) b.focus();
+      EIA.ui.deshacer(t("datos.borrado", { que: t("datos.g_" + id) }), () => {
+        for (const [k, v] of copia) { let valor = v; try { valor = JSON.parse(v); } catch (e) { /* texto */ } EIA.estado.set(k, valor); }
+        pintar();
+        const vuelta = $(`[data-borrar-grupo="${id}"]`, destino); if (vuelta) vuelta.focus();
+      });
+    }
+    function borrarTodo() {
+      EIA.ui.confirmar({ titulo: t("datos.borrar_todo_titulo"), contenido: `<p>${esc(t("datos.borrar_todo_texto"))}</p>`, aceptar: t("datos.borrar_todo_confirmar") }).then(si => {
+        if (!si) return;
+        // Todo lo del sitio empieza por «eia_», también lo de la sesión (permisos de cámara y voz)
+        for (const almacen of [global.localStorage, global.sessionStorage]) {
+          try { Object.keys(almacen).filter(k => k.indexOf("eia_") === 0).forEach(k => almacen.removeItem(k)); } catch (e) { /* sin almacenamiento */ }
+        }
+        Object.keys(memoria).forEach(k => { delete memoria[k]; });
+        EIA.ui.notificar(t("datos.borrado_todo"), "ok");
+        setTimeout(() => global.location.reload(), 900);
+      });
+    }
+    pintar();
+    if (destino.dataset.enlazado) return;
+    destino.dataset.enlazado = "1";
+    destino.addEventListener("click", e => {
+      const g = e.target.closest("[data-borrar-grupo]"), b = e.target.closest("[data-datos]");
+      if (g) borrarGrupo(g.dataset.borrarGrupo);
+      else if (b && b.dataset.datos === "exportar") exportar();
+      else if (b && b.dataset.datos === "importar") $("#datos-archivo", destino).click();
+      else if (b && b.dataset.datos === "borrar-todo") borrarTodo();
+    });
+    destino.addEventListener("change", e => { if (e.target.id === "datos-archivo") { importar(e.target.files[0]); e.target.value = ""; } });
+  };
+
+  /** Insignia «SIMULACIÓN» (Spec W14 G.4, Operación: «simulado siempre visible»). Las páginas de Operación la traen en
+      el HTML (fija bajo la barra superior); los diálogos de orden la piden aquí con la clase "en-dialogo". */
+  EIA.ui.insigniaSimulacion = clase => `<p class="insignia-sim${clase ? " " + clase : ""}" role="note"><span class="insignia-sim-ico" aria-hidden="true">◆</span> <strong>${esc(EIA.t("sim.insignia"))}</strong> <span>${esc(EIA.t("sim.insignia_texto"))}</span></p>`;
 
   /** Ruta inválida con salida (Spec W14 G.5.2, P04): dice qué se pidió y qué se muestra en su lugar, y ofrece el
       Dashboard y el buscador. Va tras el aviso del módulo; correr() lo quita antes de cada pintado. */
@@ -2188,7 +2350,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
 
     const caja = document.createElement("div");
     caja.className = "llevar";
-    caja.innerHTML = `<p>${esc(t("llevar.intro", { origen: cfg.origen }))}</p>
+    caja.innerHTML = `${EIA.ui.insigniaSimulacion("en-dialogo")}<p>${esc(t("llevar.intro", { origen: cfg.origen }))}</p>
 <label for="llevar-monto">${esc(t("llevar.monto"))}</label>
 <input id="llevar-monto" type="number" min="0" step="0.01" inputmode="decimal" value="${efectivo}" aria-describedby="llevar-monto-ayuda llevar-monto-error">
 <p id="llevar-monto-ayuda" class="mut">${esc(t("llevar.monto_ayuda", { efectivo: usd(efectivo) }))}</p>

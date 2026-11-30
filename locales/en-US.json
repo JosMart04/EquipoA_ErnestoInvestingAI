@@ -25,7 +25,9 @@
     "no": "No",
     "cargando": "Loading data…",
     "reintentar": "Try again",
-    "tabla_region": "Table: {titulo}"
+    "tabla_region": "Table: {titulo}",
+    "deshacer": "Undo",
+    "deshecho": "Undone: {accion}"
   },
   "nav": {
     "etiqueta": "System modules",
@@ -139,7 +141,10 @@
     "copiar_enlace": "Copy link",
     "copiar_enlace_titulo": "Copy the link to this view, with its asset, filters and period",
     "enlace_copiado": "Link copied. Whoever opens it will see this same view.",
-    "enlace_no_copiado": "Could not copy; the link is in the address bar."
+    "enlace_no_copiado": "Could not copy; the link is in the address bar.",
+    "notif_borrar": "Delete notification: {texto}",
+    "notif_borrar_corto": "Delete",
+    "notif_borrada": "Notification deleted."
   },
   "aviso": {
     "profesor": {
@@ -465,7 +470,12 @@
     "alerta_borrada": "Alert deleted: {condicion}.",
     "segun_cierre": "As of the close on {fecha}: {hora_local} ({zona}).",
     "vacia_titulo": "Nothing tracked yet",
-    "vacia_accion": "Explore the assets"
+    "vacia_accion": "Explore the assets",
+    "col_creada": "Created",
+    "creada_ejemplo": "Sample (course file)",
+    "disparada_cierre": "as of the close of {fecha}",
+    "tipo_aria": "Type of the alert {condicion}",
+    "alerta_editada": "Alert changed: {antes} → {ahora}."
   },
   "trading": {
     "titulo_pagina": "Paper trading · Ernesto Investing AI",
@@ -1190,6 +1200,59 @@
       "Elastic Net": "EN",
       "SVR (RBF)": "SVR"
     },
+    "titulo": "Where your data is stored",
+    "intro": "There are no accounts or servers: everything the site remembers is stored in this browser (localStorage), under keys that start with “eia_”. Nobody else sees it and it never travels over the internet. You can move it to another browser with “Export” and “Import”, or delete it.",
+    "tabla": "Data stored in this browser",
+    "col_que": "What",
+    "col_donde": "Where",
+    "col_claves": "Key",
+    "col_tamano": "Size",
+    "col_acciones": "Actions",
+    "donde": "This browser (localStorage)",
+    "sin_guardar": "Nothing stored yet",
+    "sin_guardar_corto": "—",
+    "borrar": "Delete",
+    "borrar_aria": "Delete {que}",
+    "total": "Total",
+    "sesion": "Camera and voice permissions are remembered only while the tab is open (sessionStorage).",
+    "exportar": "Export my data (JSON)",
+    "importar": "Import from a file",
+    "borrar_todo": "Delete all my data",
+    "exportado": {
+      "one": "A file with {n} stored item was downloaded.",
+      "other": "A file with {n} stored items was downloaded."
+    },
+    "error_json": "The file is not valid JSON.",
+    "error_formato": "The file is not an Ernesto Investing AI export.",
+    "error_version": "The file comes from a version this site does not recognize.",
+    "error_vacio": "The file has no data.",
+    "error_clave": "The file has a key that does not belong to the site: “{clave}”. Nothing was imported.",
+    "error_tamano": "The file is larger than {max}. Nothing was imported.",
+    "importar_titulo": "Import this data?",
+    "importar_texto": {
+      "one": "{n} item will be stored in this browser, replacing the one with the same key. The page then reloads.",
+      "other": "{n} items will be stored in this browser, replacing those with the same key. The page then reloads."
+    },
+    "importar_confirmar": "Import",
+    "importado": {
+      "one": "{n} item imported.",
+      "other": "{n} items imported."
+    },
+    "borrado": "Deleted: {que}.",
+    "borrar_todo_titulo": "Delete all your data?",
+    "borrar_todo_texto": "This deletes the watchlist, alerts, simulated portfolio and orders, notifications, profile and preferences in this browser. It cannot be undone; export them first if you want to keep them.",
+    "borrar_todo_confirmar": "Delete everything",
+    "borrado_todo": "Your data was deleted. The page is reloading.",
+    "g_watchlist": "Watchlist",
+    "g_alertas": "Alerts",
+    "g_cartera": "Simulated portfolio",
+    "g_ordenes": "Simulated orders",
+    "g_notificaciones": "Notifications",
+    "g_recomendaciones": "Accepted or dismissed recommendations",
+    "g_perfil": "Profile",
+    "g_preferencias": "Preferences (language, theme, mode, accessibility)",
+    "g_vistas": "Recent views and filters",
+    "g_otros": "Other",
     "textos": {
       "NSGA-II N2-{#} (simulado)": "NSGA-II N2-{#} (simulated)",
       "Prioriza baja volatilidad y menor perdida esperada en caidas.": "Prioritizes low volatility and smaller expected losses in downturns.",
@@ -1516,5 +1579,9 @@
     "inicio": "Go to the Dashboard",
     "buscar": "Search the system",
     "ayuda": "Open Help"
+  },
+  "sim": {
+    "insignia": "SIMULATION",
+    "insignia_texto": "No real money: orders are fictitious and stored in this browser."
   }
 }
