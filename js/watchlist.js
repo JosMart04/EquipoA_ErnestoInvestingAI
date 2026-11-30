@@ -78,16 +78,35 @@
       id: "tabla-watch", titulo: t("watchlist.tabla_caption"),
       columnas: [
         { clave: "ticker", titulo: t("watchlist.col_ticker"), tipo: "texto", ordenable: true, fmt: v => `<a href="activo.html?t=${encodeURIComponent(v)}">${esc(v)}</a>` },
+        { clave: "puesto", titulo: t("watchlist.col_orden"), tipo: "num", ordenable: true, fmt: v => esc(EIA.fmt.ent(v)) },
         { clave: "ultimo", titulo: t("watchlist.col_ultimo"), tipo: "num", ordenable: true, valor: f => activo(f.ticker).ultimo, fmt: v => esc(EIA.fmt.usd(v)) },
         { clave: "var", titulo: t("watchlist.col_1d"), tipo: "num", ordenable: true, valor: f => activo(f.ticker).var_1d_pct, fmt: v => EIA.ui.variacion(v) },
         { clave: "mini", titulo: t("watchlist.col_mini", { n: SESIONES_MINIGRAFICO }), tipo: "texto", fmt: (v, f) => svgMini(f.ticker) },
         { clave: "alertas", titulo: t("watchlist.col_alertas"), tipo: "texto", valor: f => disparadas(f.ticker).length,
           fmt: (v, f) => { const a = al.filter(x => x.ticker === f.ticker && x.activa); return a.length ? a.map(x => `<span class="alerta-celda">${esc(condicion(x))}${alertaDisparada(x, activo(f.ticker)) ? " " + insignia() : ""}</span>`).join("<br>") : `<span class="mut">${esc(t("watchlist.sin_alertas"))}</span>`; } },
-        { clave: "acciones", titulo: t("watchlist.col_acciones"), tipo: "texto", fmt: (v, f) => `<a href="regresion.html?t=${encodeURIComponent(f.ticker)}">${esc(t("watchlist.ver_regresion"))}</a> · <a href="clasificacion.html?t=${encodeURIComponent(f.ticker)}">${esc(t("watchlist.ver_clasificacion"))}</a> · <button type="button" class="quitar" data-quitar="${esc(f.ticker)}" aria-label="${esc(t("watchlist.quitar_aria", { ticker: f.ticker }))}">${esc(t("watchlist.quitar"))}</button>` }
+        { clave: "acciones", titulo: t("watchlist.col_acciones"), tipo: "texto", fmt: (v, f) => `${reordenar(f, lista.length)}<a href="regresion.html?t=${encodeURIComponent(f.ticker)}">${esc(t("watchlist.ver_regresion"))}</a> · <a href="clasificacion.html?t=${encodeURIComponent(f.ticker)}">${esc(t("watchlist.ver_clasificacion"))}</a> · <button type="button" class="quitar" data-quitar="${esc(f.ticker)}" aria-label="${esc(t("watchlist.quitar_aria", { ticker: f.ticker }))}">${esc(t("watchlist.quitar"))}</button>` }
       ],
-      filas: lista.map(ticker => ({ ticker })), claveFila: f => f.ticker,
+      filas: lista.map((ticker, i) => ({ ticker, puesto: i + 1 })), claveFila: f => f.ticker, menuActivo: f => f.ticker,
       claseFila: f => (disparadas(f.ticker).length ? "fila-disparada" : "")
     });
+  }
+
+  /** Ordenar la lista (Spec W14 G.5.4): arrastrar el asa ⠿ con el puntero o, con un solo clic o con el teclado, Subir y
+      Bajar (WCAG 2.5.7). El asa es solo para el puntero; los botones dicen qué activo mueven. */
+  function reordenar(f, total) {
+    const b = (dir, ico, des) => `<button type="button" class="ctl-ico mover" data-mover="${dir}" data-ticker-mover="${esc(f.ticker)}" aria-label="${esc(t("watchlist." + dir + "_aria", { ticker: f.ticker }))}" title="${esc(t("watchlist." + dir + "_aria", { ticker: f.ticker }))}"${des ? " disabled" : ""}><span aria-hidden="true">${ico}</span></button>`;
+    return `<span class="reordenar"><span class="asa" draggable="true" data-arrastrar="${esc(f.ticker)}" title="${esc(t("watchlist.arrastrar"))}" aria-hidden="true">⠿</span>${b("subir", "↑", f.puesto === 1)}${b("bajar", "↓", f.puesto === total)}</span> `;
+  }
+  /** Mueve un activo a otra posición de la lista, con anuncio y «Deshacer». */
+  function mover(tk, destino) {
+    const antes = EIA.watch.lista(), i = antes.indexOf(tk);
+    if (i < 0 || destino < 0 || destino >= antes.length || destino === i) return;
+    const l = antes.slice(); l.splice(i, 1); l.splice(destino, 0, tk);
+    EIA.watch.guardar(l);
+    pintarLista();
+    const texto = t("watchlist.movido", { ticker: tk, puesto: EIA.fmt.ent(destino + 1), total: EIA.fmt.ent(l.length) });
+    EIA.ui.anunciar(texto);
+    EIA.ui.deshacer(texto, () => { EIA.watch.guardar(antes); pintarLista(); });
   }
 
   function pintarAlertas() {
@@ -159,7 +178,15 @@
       if (e.target.id === "form-agregar") agregar(); else if (e.target.id === "form-alerta") crearAlerta();
     });
     main.addEventListener("click", e => {
-      const q = e.target.closest("button[data-quitar]"), b = e.target.closest("button[data-borrar]");
+      const q = e.target.closest("button[data-quitar]"), b = e.target.closest("button[data-borrar]"), mv = e.target.closest("button[data-mover]");
+      if (mv) {
+        const tk = mv.dataset.tickerMover, dir = mv.dataset.mover, i = EIA.watch.lista().indexOf(tk);
+        mover(tk, dir === "subir" ? i - 1 : i + 1);
+        // El foco sigue al activo que se movió (o al otro botón si este quedó deshabilitado en un extremo)
+        const sel = `button[data-ticker-mover="${tk}"]`, mismo = $(sel + `[data-mover="${dir}"]`);
+        const foco = mismo && !mismo.disabled ? mismo : $(sel + `:not([disabled])`); if (foco) foco.focus();
+        return;
+      }
       if (q) {
         const tk = q.dataset.quitar, antes = EIA.watch.lista();
         EIA.watch.guardar(antes.filter(x => x !== tk));
@@ -181,6 +208,23 @@
         });
       }
     });
+    // Arrastrar y soltar con el puntero: el asa de una fila se suelta sobre otra fila de la lista
+    let arrastrado = null;
+    main.addEventListener("dragstart", e => {
+      const a = e.target.closest && e.target.closest("[data-arrastrar]"); if (!a) return;
+      arrastrado = a.dataset.arrastrar; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", arrastrado);
+    });
+    main.addEventListener("dragover", e => {
+      const fila = arrastrado && e.target.closest && e.target.closest("#tabla-watch tbody tr"); if (!fila) return;
+      e.preventDefault(); $$("#tabla-watch tr.soltar").forEach(x => x.classList.remove("soltar")); fila.classList.add("soltar");
+    });
+    main.addEventListener("drop", e => {
+      const fila = arrastrado && e.target.closest && e.target.closest("#tabla-watch tbody tr"); if (!fila) return;
+      e.preventDefault();
+      const tk = arrastrado; arrastrado = null;
+      mover(tk, EIA.watch.lista().indexOf(fila.dataset.clave));
+    });
+    main.addEventListener("dragend", () => { arrastrado = null; $$("#tabla-watch tr.soltar").forEach(x => x.classList.remove("soltar")); });
     main.addEventListener("change", e => {
       const el = e.target;
       const idAlerta = el.dataset.activa || el.dataset.umbral || el.dataset.tipo;

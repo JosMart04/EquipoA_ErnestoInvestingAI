@@ -62,7 +62,7 @@ test("«clic en …» guarda el texto que se busca en la página", () => {
 test("la gramática es la misma en los dos idiomas y la voz solo se carga bajo demanda", () => {
   assert.deepEqual(Object.keys(ES).filter(k => /^[gm]_/.test(k)).sort(), Object.keys(EN).filter(k => /^[gm]_/.test(k)).sort());
   for (const html of ["index.html", "clasificacion.html", "regresion.html"]) assert.ok(!leer(html).includes("voz.js"), html + " no carga voz.js por su cuenta");
-  assert.match(leer("js", "common.js"), /js\/a11y\/voz\.js/, "el núcleo la carga con Alt+Shift+V o al reanudar");
+  assert.match(leer("js", "common.js"), /js\/a11y\/voz\.js/, "el núcleo la carga con la tecla V o al reanudar");
 });
 
 test("T-90b: números dichos con palabras pasan a cifras (ES y EN)", () => {

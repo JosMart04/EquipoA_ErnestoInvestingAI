@@ -68,7 +68,7 @@
     "tema": "Theme",
     "tema_titulo": "Switch between light and dark theme",
     "accesibilidad": "Accessibility",
-    "accesibilidad_titulo": "Accessibility center (Alt+Shift+A)",
+    "accesibilidad_titulo": "Accessibility center (A key)",
     "anuncio_modo_profesor": "You are now viewing the course's synthetic data as of the {fecha} close.",
     "anuncio_modo_real": "You are now viewing real data as of the {fecha} close.",
     "anuncio_modo_real_sin": "Real data mode is on, but no real data has been published yet.",
@@ -131,7 +131,7 @@
     "tour_1_t": "Navigation by blocks",
     "tour_1": "Modules are grouped into Market, Monitoring, Models, Portfolio, Trading and Account. On a phone, open them with the menu button.",
     "tour_2_t": "Search",
-    "tour_2": "Find an asset, a page or an action. Open it with Ctrl + K or the “/” key.",
+    "tour_2": "Search for an asset, a page or an action. Open it with this button or the B key.",
     "tour_3_t": "Data mode",
     "tour_3": "Professor mode uses the synthetic data from the course guide; Real mode uses market data with its cutoff date.",
     "tour_4_t": "Every module explains its AI",
@@ -146,7 +146,12 @@
     "enlace_no_copiado": "Could not copy; the link is in the address bar.",
     "notif_borrar": "Delete notification: {texto}",
     "notif_borrar_corto": "Delete",
-    "notif_borrada": "Notification deleted."
+    "notif_borrada": "Notification deleted.",
+    "atajo_ir": "Now press the module’s letter; for example, D for the Dashboard.",
+    "nada_deshacer": "There is nothing to undo.",
+    "atajos_activos": "Single-key shortcuts are on.",
+    "atajos_apagados": "Single-key shortcuts are off.",
+    "atajos_cambiar": "Change in Settings"
   },
   "aviso": {
     "profesor": {
@@ -312,7 +317,7 @@
     "clic_parpadeo": "Long blink",
     "clic_boca": "Open your mouth",
     "ms": "Dwell time in seconds",
-    "atajo_panel": "Alt+Shift+A opens this center from any page.",
+    "atajo_panel": "The A key opens this center from any page (when single-key shortcuts are on).",
     "atajo_esc": "Esc stops the camera and closes dialogs.",
     "ayuda_teclado": "The whole site works with Tab, Shift+Tab, Enter, Space and the arrow keys; “Skip to content” is the first link on every page.",
     "pausado": "Control paused.",
@@ -479,7 +484,12 @@
     "creada_ejemplo": "Sample (course file)",
     "disparada_cierre": "as of the close of {fecha}",
     "tipo_aria": "Type of the alert {condicion}",
-    "alerta_editada": "Alert changed: {antes} → {ahora}."
+    "alerta_editada": "Alert changed: {antes} → {ahora}.",
+    "col_orden": "Order",
+    "subir_aria": "Move {ticker} up one place",
+    "bajar_aria": "Move {ticker} down one place",
+    "arrastrar": "Drag to change the order",
+    "movido": "{ticker} moved to place {puesto} of {total}."
   },
   "trading": {
     "titulo_pagina": "Paper trading · Ernesto Investing AI",
@@ -1002,7 +1012,7 @@
     "panel_activar": "Turn on voice commands",
     "panel_detener": "Stop voice commands",
     "panel_ayuda": "Control the site by speaking: “go to backtesting”, “asset NVDA”, “click Trading”, “read summary”.",
-    "atajo": "Alt+Shift+V turns voice commands on or off.",
+    "atajo": "The V key turns voice commands on or off (when single-key shortcuts are on).",
     "ok_ir": "Opening {modulo}",
     "ok_siguiente": "Next",
     "ok_anterior": "Previous",
@@ -1342,7 +1352,13 @@
     "col_caracteres": "Characters",
     "anuncio_zona": "Time zone: {zona}",
     "anuncio_colores": "Up and down colors updated",
-    "anuncio_numeros": "Digits updated"
+    "anuncio_numeros": "Digits updated",
+    "teclado_titulo": "Keyboard",
+    "teclado_ayuda": "Single-key shortcuts to move faster. They don’t use Ctrl or Alt, so they never clash with the browser’s, and they do nothing while you type in a field.",
+    "atajos": "Use single-key shortcuts",
+    "ver_atajos": "See all shortcuts",
+    "anuncio_atajos_on": "Single-key shortcuts turned on.",
+    "anuncio_atajos_off": "Single-key shortcuts turned off."
   },
   "activo": {
     "titulo_pagina": "Asset detail · Ernesto Investing AI",
@@ -1489,7 +1505,7 @@
     "sin_resultados": "No results in help.",
     "inicio_titulo": "Getting started",
     "inicio_1": "Pick the data mode in the top bar: Professor mode (the default) uses the guide's data; Real mode uses market data.",
-    "inicio_2": "Browse the modules from the sidebar or search for them with Ctrl + K.",
+    "inicio_2": "Browse the modules from the sidebar or search for them with the B key.",
     "inicio_3": "Every prediction says UP or DOWN with its probability and uncertainty; none of them is a recommendation.",
     "inicio_4": "Practice in Trading: it is a simulation and moves no real money.",
     "modulos_titulo": "What each page offers",
@@ -1527,7 +1543,12 @@
     "f5_p": "How do I change the language or time zone?",
     "f5_r": "With the language selector in the top bar or from Settings.",
     "f6_p": "Is this investment advice?",
-    "f6_r": "No. It is an educational prototype: predictions are uncertain and are not recommendations."
+    "f6_r": "No. It is an educational prototype: predictions are uncertain and are not recommendations.",
+    "at_lista": "See the list of shortcuts",
+    "at_deshacer": "Undo the last action (remove, delete, edit or move)",
+    "at_ir": "Go to a module: G and then its letter (for example, G then D for the Dashboard)",
+    "at_menu": "Open the actions menu for the asset in the row (also with right-click, the Menu key or the ⋯ button)",
+    "ir_titulo": "Go to a module with G and a letter"
   },
   "acerca": {
     "titulo_pagina": "About · Ernesto Investing AI",
@@ -1648,5 +1669,19 @@
     "vacio_aceptadas": "When you accept a recommendation, the asset goes to your watchlist and you can take it to Trading.",
     "vacio_titulo_descartadas": "You haven’t dismissed any",
     "vacio_descartadas": "Whatever you dismiss stays here and can be restored."
+  },
+  "menu": {
+    "titulo": "Actions for {ticker}",
+    "abrir": "More actions for {ticker}",
+    "detalle": "See {ticker} details",
+    "comparar": "Compare {ticker}",
+    "clasificacion": "See {ticker} classification",
+    "regresion": "See {ticker} regression",
+    "recomendacion": "See {ticker} recommendation",
+    "operar": "Trade {ticker} in Trading",
+    "watch_agregar": "Add {ticker} to the watchlist",
+    "watch_quitar": "Remove {ticker} from the watchlist",
+    "watch_agregado": "{ticker} added to your watchlist.",
+    "watch_quitado": "{ticker} removed from your watchlist."
   }
 }

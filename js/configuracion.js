@@ -157,6 +157,7 @@
     D = datos;
     pintarIdiomas(); pintarNumeros(); pintarVista(); pintarZona(); pintarApariencia(); pintarHerramientas();
     EIA.ui.datosLocales($("#datos-locales")); // «Dónde se guardan tus datos» (núcleo, la comparte Perfil)
+    $("#atajos").checked = EIA.atajosActivos(); // atajos de una tecla (WCAG 2.1.4: se pueden apagar)
     enlazar();
   }
   function enlazar() {
@@ -169,12 +170,14 @@
       else if (el.name === "numeros") { EIA.setNumeros(el.value === "latn" ? "latn" : null); EIA.ui.anunciar(t("config.anuncio_numeros")); }
       else if (el.name === "tema") EIA.setTema(el.value);
       else if (el.name === "colores") { EIA.setColores(el.value); pintarApariencia(); EIA.ui.anunciar(t("config.anuncio_colores")); }
+      else if (el.id === "atajos") { EIA.estado.set("eia_atajos", el.checked ? null : "off"); EIA.ui.anunciar(t(el.checked ? "config.anuncio_atajos_on" : "config.anuncio_atajos_off")); }
       else if (el.id === "zona") { EIA.setZona(el.value || null); EIA.ui.anunciar(t("config.anuncio_zona", { zona: EIA.fmt.zonaNombre(EIA.zona()) })); }
     });
     main.addEventListener("click", e => {
       const b = e.target.closest("button[data-idioma]");
       if (b) EIA.setIdioma(b.dataset.idioma);
       else if (e.target.id === "auditar") auditar();
+      else if (e.target.id === "ver-atajos") EIA.mostrarAtajos();
       else if (e.target.id === "exportar") exportar();
     });
     EIA.on("eia:tema", () => { if (D) pintarApariencia(); });

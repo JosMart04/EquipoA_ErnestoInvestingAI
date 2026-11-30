@@ -76,7 +76,7 @@
     "tema": "テーマ",
     "tema_titulo": "ライトとダークのテーマを切り替える",
     "accesibilidad": "アクセシビリティ",
-    "accesibilidad_titulo": "アクセシビリティセンター（Alt+Shift+A）",
+    "accesibilidad_titulo": "アクセシビリティセンター（A キー）",
     "anuncio_modo_profesor": "{fecha} の終値時点の教員の合成データを表示しています。",
     "anuncio_modo_real": "{fecha} の終値時点の実データを表示しています。",
     "anuncio_modo_real_sin": "実データモードを有効にしましたが、公開されたデータはまだありません。",
@@ -137,7 +137,7 @@
     "tour_1_t": "ブロック別のナビゲーション",
     "tour_1": "モジュールはマーケット、モニタリング、モデル、ポートフォリオ、取引、アカウントにまとめられています。スマートフォンではメニューボタンで開きます。",
     "tour_2_t": "検索",
-    "tour_2": "銘柄、ページ、操作を探せます。Ctrl + K または「/」キーで開きます。",
+    "tour_2": "銘柄、ページ、操作を検索します。このボタンか B キーで開きます。",
     "tour_3_t": "データモード",
     "tour_3": "教員モードは授業ガイドの合成データを、実データモードは基準日付きの市場データを使います。",
     "tour_4_t": "各モジュールが AI を説明",
@@ -152,7 +152,12 @@
     "enlace_no_copiado": "コピーできませんでした。リンクはアドレスバーにあります。",
     "notif_borrar": "通知を削除：{texto}",
     "notif_borrar_corto": "削除",
-    "notif_borrada": "通知を削除しました。"
+    "notif_borrada": "通知を削除しました。",
+    "atajo_ir": "モジュールの文字を押してください。たとえばダッシュボードは D です。",
+    "nada_deshacer": "元に戻す操作はありません。",
+    "atajos_activos": "ワンキーのショートカットは有効です。",
+    "atajos_apagados": "ワンキーのショートカットは無効です。",
+    "atajos_cambiar": "設定で変更"
   },
   "aviso": {
     "profesor": {
@@ -313,7 +318,7 @@
     "clic_parpadeo": "長いまばたき",
     "clic_boca": "口を開ける",
     "ms": "滞留時間（秒）",
-    "atajo_panel": "Alt+Shift+A でどのページからでもこのセンターを開けます。",
+    "atajo_panel": "A キーでどのページからもこのセンターを開けます（ワンキーのショートカットが有効な場合）。",
     "atajo_esc": "Esc でカメラを止め、ダイアログを閉じます。",
     "ayuda_teclado": "サイト全体を Tab、Shift+Tab、Enter、スペース、矢印キーで操作できます。各ページの最初のリンクは「本文へスキップ」です。",
     "pausado": "操作を一時停止しました。",
@@ -478,7 +483,12 @@
     "creada_ejemplo": "サンプル（講座のファイル）",
     "disparada_cierre": "{fecha} の終値による",
     "tipo_aria": "アラート {condicion} の種類",
-    "alerta_editada": "アラートを変更しました：{antes} → {ahora}。"
+    "alerta_editada": "アラートを変更しました：{antes} → {ahora}。",
+    "col_orden": "順番",
+    "subir_aria": "{ticker} を一つ上へ",
+    "bajar_aria": "{ticker} を一つ下へ",
+    "arrastrar": "ドラッグして順番を変更",
+    "movido": "{ticker} を {total} 件中 {puesto} 番目に移動しました。"
   },
   "trading": {
     "titulo_pagina": "模擬取引 · Ernesto Investing AI",
@@ -988,7 +998,7 @@
     "panel_activar": "音声コマンドを有効にする",
     "panel_detener": "音声コマンドを停止する",
     "panel_ayuda": "話してサイトを操作できます：「バックテストを開く」「銘柄 NVDA」「模擬取引をクリック」「要約を読む」。",
-    "atajo": "Alt+Shift+V で音声コマンドを有効・無効にします。",
+    "atajo": "V キーで音声コマンドのオン・オフを切り替えます（ワンキーのショートカットが有効な場合）。",
     "ok_ir": "{modulo} を開いています",
     "ok_siguiente": "次へ",
     "ok_anterior": "前へ",
@@ -1322,7 +1332,13 @@
     "col_caracteres": "文字数",
     "anuncio_zona": "タイムゾーン：{zona}",
     "anuncio_colores": "上昇・下落の色を更新しました",
-    "anuncio_numeros": "数字を更新しました"
+    "anuncio_numeros": "数字を更新しました",
+    "teclado_titulo": "キーボード",
+    "teclado_ayuda": "すばやく操作するためのワンキーのショートカットです。Ctrl や Alt を使わないのでブラウザーのショートカットとぶつからず、入力欄に入力している間は働きません。",
+    "atajos": "ワンキーのショートカットを使う",
+    "ver_atajos": "すべてのショートカットを見る",
+    "anuncio_atajos_on": "ワンキーのショートカットを有効にしました。",
+    "anuncio_atajos_off": "ワンキーのショートカットを無効にしました。"
   },
   "activo": {
     "titulo_pagina": "銘柄の詳細 · Ernesto Investing AI",
@@ -1466,7 +1482,7 @@
     "sin_resultados": "ヘルプ内に結果はありません。",
     "inicio_titulo": "はじめに",
     "inicio_1": "上部のバーでデータモードを選びます。教員モード（既定）はガイドのデータを、実データモードは市場データを使います。",
-    "inicio_2": "サイドバーからモジュールを開くか、Ctrl + K で検索します。",
+    "inicio_2": "サイドバーからモジュールを見るか、B キーで検索します。",
     "inicio_3": "どの予測も上昇または下落を確率と不確実性とともに示します。推奨ではありません。",
     "inicio_4": "模擬取引で練習しましょう。シミュレーションなので実際のお金は動きません。",
     "modulos_titulo": "各ページの内容",
@@ -1504,7 +1520,12 @@
     "f5_p": "言語やタイムゾーンはどう変えますか？",
     "f5_r": "上部のバーの言語セレクター、または設定から変更します。",
     "f6_p": "これは投資助言ですか？",
-    "f6_r": "いいえ。教育用のプロトタイプです。予測には不確実性があり、推奨ではありません。"
+    "f6_r": "いいえ。教育用のプロトタイプです。予測には不確実性があり、推奨ではありません。",
+    "at_lista": "ショートカットの一覧を見る",
+    "at_deshacer": "直前の操作を元に戻す（外す、削除、編集、移動）",
+    "at_ir": "モジュールへ移動：G に続けてその文字（例：ダッシュボードは G のあと D）",
+    "at_menu": "行の銘柄の操作メニューを開く（右クリック、メニューキー、⋯ ボタンでも可）",
+    "ir_titulo": "G と文字でモジュールへ移動"
   },
   "acerca": {
     "titulo_pagina": "このシステムについて · Ernesto Investing AI",
@@ -1624,5 +1645,19 @@
     "vacio_aceptadas": "推奨を受け入れると、銘柄がウォッチリストに入り、トレーディングへ移せます。",
     "vacio_titulo_descartadas": "見送った推奨はありません",
     "vacio_descartadas": "見送ったものはここに残り、元に戻せます。"
+  },
+  "menu": {
+    "titulo": "{ticker} の操作",
+    "abrir": "{ticker} のその他の操作",
+    "detalle": "{ticker} の詳細を見る",
+    "comparar": "{ticker} を比較",
+    "clasificacion": "{ticker} の分類を見る",
+    "regresion": "{ticker} の回帰を見る",
+    "recomendacion": "{ticker} の推奨を見る",
+    "operar": "トレーディングで {ticker} を売買",
+    "watch_agregar": "{ticker} をウォッチリストに追加",
+    "watch_quitar": "{ticker} をウォッチリストから外す",
+    "watch_agregado": "{ticker} をウォッチリストに追加しました。",
+    "watch_quitado": "{ticker} をウォッチリストから外しました。"
   }
 }

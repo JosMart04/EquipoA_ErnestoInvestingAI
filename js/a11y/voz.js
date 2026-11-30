@@ -4,7 +4,7 @@
    de navegación y foco se emiten en el bus (bus-entrada.js), como las demás modalidades.
    · Consentimiento previo: en Chrome y Edge el audio lo procesa el servicio de reconocimiento del navegador (servidores
      de Google o Microsoft). El sitio no graba ni envía audio por su cuenta. En Firefox no existe: el Centro lo explica.
-   · Indicador fijo «Escuchando» con Pausa, Comandos y Detener; Esc o «detener voz» lo apagan; Alt+Shift+V lo alterna.
+   · Indicador fijo «Escuchando» con Pausa, Comandos y Detener; Esc o «detener voz» lo apagan; la tecla V lo alterna (atajo de una tecla, T-125).
    · Confirmación visual (indicador y notificación) y hablada (síntesis de voz). Mientras el sitio habla, no se escucha,
      para que no se oiga a sí mismo.
    · Se reanuda al cambiar de página (sessionStorage.eia_voz).

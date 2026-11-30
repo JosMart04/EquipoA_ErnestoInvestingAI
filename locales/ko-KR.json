@@ -76,7 +76,7 @@
     "tema": "테마",
     "tema_titulo": "밝은 테마와 어두운 테마 전환",
     "accesibilidad": "접근성",
-    "accesibilidad_titulo": "접근성 센터(Alt+Shift+A)",
+    "accesibilidad_titulo": "접근성 센터(A 키)",
     "anuncio_modo_profesor": "이제 {fecha} 종가 기준 강의용 합성 데이터를 보고 있습니다.",
     "anuncio_modo_real": "이제 {fecha} 종가 기준 실제 데이터를 보고 있습니다.",
     "anuncio_modo_real_sin": "실제 데이터 모드가 켜져 있지만 아직 게시된 실제 데이터가 없습니다.",
@@ -137,7 +137,7 @@
     "tour_1_t": "블록별 탐색",
     "tour_1": "모듈은 시장, 모니터링, 모델, 포트폴리오, 거래, 계정으로 묶여 있습니다. 휴대폰에서는 메뉴 버튼으로 엽니다.",
     "tour_2_t": "검색",
-    "tour_2": "자산, 페이지 또는 동작을 찾습니다. Ctrl + K 또는 “/” 키로 엽니다.",
+    "tour_2": "자산, 페이지, 작업을 검색하세요. 이 버튼이나 B 키로 엽니다.",
     "tour_3_t": "데이터 모드",
     "tour_3": "강의 모드는 강의 안내서의 합성 데이터를, 실제 모드는 기준일이 있는 시장 데이터를 사용합니다.",
     "tour_4_t": "모든 모듈이 AI를 설명합니다",
@@ -152,7 +152,12 @@
     "enlace_no_copiado": "복사하지 못했습니다. 링크는 주소 표시줄에 있습니다.",
     "notif_borrar": "알림 삭제: {texto}",
     "notif_borrar_corto": "삭제",
-    "notif_borrada": "알림을 삭제했습니다."
+    "notif_borrada": "알림을 삭제했습니다.",
+    "atajo_ir": "이제 모듈의 글자를 누르세요. 예: 대시보드는 D.",
+    "nada_deshacer": "실행 취소할 작업이 없습니다.",
+    "atajos_activos": "단일 키 단축키가 켜져 있습니다.",
+    "atajos_apagados": "단일 키 단축키가 꺼져 있습니다.",
+    "atajos_cambiar": "설정에서 변경"
   },
   "aviso": {
     "profesor": {
@@ -313,7 +318,7 @@
     "clic_parpadeo": "길게 눈 깜박이기",
     "clic_boca": "입 벌리기",
     "ms": "머무는 시간(초)",
-    "atajo_panel": "Alt+Shift+A로 어느 페이지에서나 이 센터를 엽니다.",
+    "atajo_panel": "A 키로 어느 페이지에서나 이 센터를 엽니다(단일 키 단축키가 켜져 있을 때).",
     "atajo_esc": "Esc로 카메라를 끄고 대화 상자를 닫습니다.",
     "ayuda_teclado": "사이트 전체를 Tab, Shift+Tab, Enter, Space, 화살표 키로 사용할 수 있습니다. 각 페이지의 첫 링크는 “본문으로 건너뛰기”입니다.",
     "pausado": "조작을 일시 정지했습니다.",
@@ -478,7 +483,12 @@
     "creada_ejemplo": "예시(강의 파일)",
     "disparada_cierre": "{fecha} 종가 기준",
     "tipo_aria": "알림 {condicion}의 유형",
-    "alerta_editada": "알림 변경: {antes} → {ahora}."
+    "alerta_editada": "알림 변경: {antes} → {ahora}.",
+    "col_orden": "순서",
+    "subir_aria": "{ticker} 한 칸 위로",
+    "bajar_aria": "{ticker} 한 칸 아래로",
+    "arrastrar": "끌어서 순서 바꾸기",
+    "movido": "{ticker}을(를) {total}개 중 {puesto}번째로 옮겼습니다."
   },
   "trading": {
     "titulo_pagina": "모의 거래 · Ernesto Investing AI",
@@ -988,7 +998,7 @@
     "panel_activar": "음성 명령 켜기",
     "panel_detener": "음성 명령 중지",
     "panel_ayuda": "음성으로 사이트를 조작하세요: “백테스트로 이동”, “자산 NVDA”, “거래 클릭”, “요약 읽기”.",
-    "atajo": "Alt+Shift+V로 음성 명령을 켜거나 끕니다.",
+    "atajo": "V 키로 음성 명령을 켜거나 끕니다(단일 키 단축키가 켜져 있을 때).",
     "ok_ir": "{modulo} 여는 중",
     "ok_siguiente": "다음",
     "ok_anterior": "이전",
@@ -1322,7 +1332,13 @@
     "col_caracteres": "글자 수",
     "anuncio_zona": "시간대: {zona}",
     "anuncio_colores": "상승·하락 색을 바꿨습니다",
-    "anuncio_numeros": "숫자를 바꿨습니다"
+    "anuncio_numeros": "숫자를 바꿨습니다",
+    "teclado_titulo": "키보드",
+    "teclado_ayuda": "더 빠르게 쓰는 단일 키 단축키입니다. Ctrl이나 Alt를 쓰지 않아 브라우저 단축키와 겹치지 않고, 입력란에 입력하는 동안에는 작동하지 않습니다.",
+    "atajos": "단일 키 단축키 사용",
+    "ver_atajos": "모든 단축키 보기",
+    "anuncio_atajos_on": "단일 키 단축키를 켰습니다.",
+    "anuncio_atajos_off": "단일 키 단축키를 껐습니다."
   },
   "activo": {
     "titulo_pagina": "자산 상세 · Ernesto Investing AI",
@@ -1466,7 +1482,7 @@
     "sin_resultados": "도움말에 결과가 없습니다.",
     "inicio_titulo": "시작하기",
     "inicio_1": "위쪽 막대에서 데이터 모드를 고릅니다. 강의 모드(기본값)는 안내서 데이터를, 실제 모드는 시장 데이터를 사용합니다.",
-    "inicio_2": "사이드바에서 모듈을 둘러보거나 Ctrl + K로 검색합니다.",
+    "inicio_2": "사이드바에서 모듈을 살펴보거나 B 키로 검색하세요.",
     "inicio_3": "모든 예측은 상승 또는 하락을 확률 및 불확실성과 함께 보여 줍니다. 어느 것도 권유가 아닙니다.",
     "inicio_4": "모의 거래에서 연습하세요. 시뮬레이션이라 실제 돈은 움직이지 않습니다.",
     "modulos_titulo": "각 페이지에 있는 것",
@@ -1504,7 +1520,12 @@
     "f5_p": "언어나 시간대는 어떻게 바꾸나요?",
     "f5_r": "위쪽 막대의 언어 선택기나 설정에서 바꿉니다.",
     "f6_p": "이것은 투자 조언인가요?",
-    "f6_r": "아니요. 교육용 프로토타입입니다. 예측에는 불확실성이 있으며 권유가 아닙니다."
+    "f6_r": "아니요. 교육용 프로토타입입니다. 예측에는 불확실성이 있으며 권유가 아닙니다.",
+    "at_lista": "단축키 목록 보기",
+    "at_deshacer": "마지막 작업 실행 취소(빼기, 삭제, 편집, 이동)",
+    "at_ir": "모듈로 이동: G 다음에 그 글자(예: 대시보드는 G 다음 D)",
+    "at_menu": "행의 자산 작업 메뉴 열기(오른쪽 클릭, 메뉴 키, ⋯ 버튼으로도 가능)",
+    "ir_titulo": "G와 글자로 모듈 이동"
   },
   "acerca": {
     "titulo_pagina": "정보 · Ernesto Investing AI",
@@ -1624,5 +1645,19 @@
     "vacio_aceptadas": "추천을 수락하면 자산이 관심 목록에 들어가고 트레이딩으로 옮길 수 있습니다.",
     "vacio_titulo_descartadas": "넘긴 추천이 없습니다",
     "vacio_descartadas": "넘긴 추천은 여기 남고 되살릴 수 있습니다."
+  },
+  "menu": {
+    "titulo": "{ticker} 작업",
+    "abrir": "{ticker} 작업 더 보기",
+    "detalle": "{ticker} 상세 보기",
+    "comparar": "{ticker} 비교",
+    "clasificacion": "{ticker} 분류 보기",
+    "regresion": "{ticker} 회귀 보기",
+    "recomendacion": "{ticker} 추천 보기",
+    "operar": "트레이딩에서 {ticker} 거래",
+    "watch_agregar": "{ticker}을(를) 관심 목록에 추가",
+    "watch_quitar": "{ticker}을(를) 관심 목록에서 빼기",
+    "watch_agregado": "{ticker}을(를) 관심 목록에 추가했습니다.",
+    "watch_quitado": "{ticker}을(를) 관심 목록에서 뺐습니다."
   }
 }

@@ -76,7 +76,7 @@
     "tema": "主题",
     "tema_titulo": "在浅色和深色主题之间切换",
     "accesibilidad": "无障碍",
-    "accesibilidad_titulo": "无障碍中心（Alt+Shift+A）",
+    "accesibilidad_titulo": "无障碍中心（A 键）",
     "anuncio_modo_profesor": "现在显示的是截至 {fecha} 收盘的课程合成数据。",
     "anuncio_modo_real": "现在显示的是截至 {fecha} 收盘的真实数据。",
     "anuncio_modo_real_sin": "真实数据模式已开启，但尚未发布真实数据。",
@@ -137,7 +137,7 @@
     "tour_1_t": "按板块导航",
     "tour_1": "模块分为市场、监控、模型、投资组合、交易和账户。在手机上，用菜单按钮打开。",
     "tour_2_t": "搜索",
-    "tour_2": "查找资产、页面或操作。用 Ctrl + K 或“/”键打开。",
+    "tour_2": "搜索资产、页面或操作。用这个按钮或 B 键打开。",
     "tour_3_t": "数据模式",
     "tour_3": "课程模式使用课程指南中的合成数据；真实模式使用带截止日期的市场数据。",
     "tour_4_t": "每个模块都说明其 AI",
@@ -152,7 +152,12 @@
     "enlace_no_copiado": "无法复制；链接就在地址栏中。",
     "notif_borrar": "删除通知：{texto}",
     "notif_borrar_corto": "删除",
-    "notif_borrada": "通知已删除。"
+    "notif_borrada": "通知已删除。",
+    "atajo_ir": "现在按模块的字母；例如 D 是仪表板。",
+    "nada_deshacer": "没有可以撤销的操作。",
+    "atajos_activos": "单键快捷键已开启。",
+    "atajos_apagados": "单键快捷键已关闭。",
+    "atajos_cambiar": "在设置中更改"
   },
   "aviso": {
     "profesor": {
@@ -313,7 +318,7 @@
     "clic_parpadeo": "长时间眨眼",
     "clic_boca": "张嘴",
     "ms": "停留时间（秒）",
-    "atajo_panel": "Alt+Shift+A 可在任意页面打开此中心。",
+    "atajo_panel": "A 键可在任意页面打开此中心（单键快捷键开启时）。",
     "atajo_esc": "Esc 停止摄像头并关闭对话框。",
     "ayuda_teclado": "整个网站都可以用 Tab、Shift+Tab、Enter、空格键和方向键操作；“跳到主要内容”是每个页面的第一个链接。",
     "pausado": "控制已暂停。",
@@ -478,7 +483,12 @@
     "creada_ejemplo": "示例（课程文件）",
     "disparada_cierre": "依据 {fecha} 的收盘",
     "tipo_aria": "提醒 {condicion} 的类型",
-    "alerta_editada": "提醒已更改：{antes} → {ahora}。"
+    "alerta_editada": "提醒已更改：{antes} → {ahora}。",
+    "col_orden": "顺序",
+    "subir_aria": "将 {ticker} 上移一位",
+    "bajar_aria": "将 {ticker} 下移一位",
+    "arrastrar": "拖动以更改顺序",
+    "movido": "{ticker} 已移到第 {puesto} 位（共 {total} 个）。"
   },
   "trading": {
     "titulo_pagina": "模拟交易 · Ernesto Investing AI",
@@ -988,7 +998,7 @@
     "panel_activar": "开启语音命令",
     "panel_detener": "停止语音命令",
     "panel_ayuda": "用语音操作网站：“打开回测”、“资产 NVDA”、“点击交易”、“朗读摘要”。",
-    "atajo": "Alt+Shift+V 开启或停止语音命令。",
+    "atajo": "V 键开启或停止语音命令（单键快捷键开启时）。",
     "ok_ir": "正在打开{modulo}",
     "ok_siguiente": "下一个",
     "ok_anterior": "上一个",
@@ -1322,7 +1332,13 @@
     "col_caracteres": "字符数",
     "anuncio_zona": "时区：{zona}",
     "anuncio_colores": "涨跌颜色已更新",
-    "anuncio_numeros": "数字已更新"
+    "anuncio_numeros": "数字已更新",
+    "teclado_titulo": "键盘",
+    "teclado_ayuda": "单键快捷键，操作更快。它们不使用 Ctrl 或 Alt，不会与浏览器快捷键冲突；在输入框中打字时也不会触发。",
+    "atajos": "使用单键快捷键",
+    "ver_atajos": "查看全部快捷键",
+    "anuncio_atajos_on": "已开启单键快捷键。",
+    "anuncio_atajos_off": "已关闭单键快捷键。"
   },
   "activo": {
     "titulo_pagina": "资产详情 · Ernesto Investing AI",
@@ -1466,7 +1482,7 @@
     "sin_resultados": "帮助中没有结果。",
     "inicio_titulo": "入门",
     "inicio_1": "在顶部栏选择数据模式：课程模式（默认）使用指南数据；真实模式使用市场数据。",
-    "inicio_2": "从侧边栏浏览模块，或用 Ctrl + K 搜索。",
+    "inicio_2": "从侧边栏浏览各模块，或用 B 键搜索。",
     "inicio_3": "每个预测都给出上涨或下跌，以及概率和不确定性；它们都不是建议。",
     "inicio_4": "在模拟交易中练习：这是模拟，不涉及真实资金。",
     "modulos_titulo": "各页面的内容",
@@ -1504,7 +1520,12 @@
     "f5_p": "如何更改语言或时区？",
     "f5_r": "使用顶部栏的语言选择器，或在设置中更改。",
     "f6_p": "这是投资建议吗？",
-    "f6_r": "不是。这是一个教学原型：预测具有不确定性，并非建议。"
+    "f6_r": "不是。这是一个教学原型：预测具有不确定性，并非建议。",
+    "at_lista": "查看快捷键列表",
+    "at_deshacer": "撤销上一步操作（移除、删除、编辑或移动）",
+    "at_ir": "前往模块：先按 G 再按其字母（例如 G 再按 D 前往仪表板）",
+    "at_menu": "打开该行资产的操作菜单（也可右键、菜单键或 ⋯ 按钮）",
+    "ir_titulo": "用 G 加字母前往模块"
   },
   "acerca": {
     "titulo_pagina": "关于 · Ernesto Investing AI",
@@ -1624,5 +1645,19 @@
     "vacio_aceptadas": "接受推荐后，资产会进入你的自选列表，并可带到交易。",
     "vacio_titulo_descartadas": "你还没有忽略任何推荐",
     "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。"
+  },
+  "menu": {
+    "titulo": "{ticker} 的操作",
+    "abrir": "{ticker} 的更多操作",
+    "detalle": "查看 {ticker} 详情",
+    "comparar": "比较 {ticker}",
+    "clasificacion": "查看 {ticker} 的分类",
+    "regresion": "查看 {ticker} 的回归",
+    "recomendacion": "查看 {ticker} 的推荐",
+    "operar": "在交易中买卖 {ticker}",
+    "watch_agregar": "将 {ticker} 加入自选列表",
+    "watch_quitar": "将 {ticker} 移出自选列表",
+    "watch_agregado": "已将 {ticker} 加入自选列表。",
+    "watch_quitado": "已将 {ticker} 移出自选列表。"
   }
 }
