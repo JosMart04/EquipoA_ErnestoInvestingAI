@@ -706,6 +706,14 @@ Sí, súbelo a 30 min
 
 ### 2026-12-01 (hora no registrada) · Claude Code · Claude Opus 5.5
 
+Al retomar tras el límite de uso:
+
+```text
+Continua, sigue el plan
+```
+
+### 2026-12-01 (hora no registrada) · Claude Code · Claude Opus 5.5
+
 ```text
 Continúa, fusiona los PR que faltan
 ```
