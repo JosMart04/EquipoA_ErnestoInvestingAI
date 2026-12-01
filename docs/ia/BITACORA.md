@@ -947,3 +947,17 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/aceleradores.test.mjs` (4) y `tests/e2e/aceleradores.spec.mjs` (4 casos a 1280 y 390 px).
 - **Archivos / PR:** rama `cc/T-125-aceleradores`.
 - **Contrato:** sin cambios
+
+### MSG-20261130-1000 · CC · INFO
+- **Asunto:** Modelo conceptual explícito y glosario aplicado (T-126)
+- **Spec W14 G.5.1:**
+  - **diagrama de clases** `docs/modelo-conceptual/S14_UML_clases.puml` (PlantUML con cuerpos blancos): 27 conceptos en 8 paquetes (Datos, Mercado, Modelos, Recomendaciones, Vigilancia, Cartera, Operación, Cuenta) con atributos, operaciones y relaciones;
+  - **tabla de objetos** (`objetos.md` y `S14_objetos.csv`): atributos, operaciones, relaciones, dónde se ve y de qué archivo o clave sale;
+  - **matriz de Norman** (`norman.md`) para activo, predicción SUBE/BAJA, alerta, orden simulada y recomendación: modelo de diseño, imagen del sistema con evidencia (página y prueba) y modelo mental **«sin evidencia»** (no hubo pruebas con personas, D-27);
+  - **glosario** (`glosario.md`): un rótulo por concepto en es-PE y en-US, con los «no usar».
+- **Caso del docente resuelto:** «Regresión 30 días» → «Regresión a 30 sesiones» en el menú de los 13 idiomas; regla: «sesión» para horizontes y «día» solo para el calendario.
+- **Otros choques corregidos:** la columna «Ticker» de la tabla del universo pasa a «Activo»; «portafolio de Trading» pasa a «cartera simulada» (Trading, Leaderboard), y Perfil apunta al «portafolio {nivel}».
+- **G.7.4:** `docs/pruebas-personas.md` declara que no se hicieron pruebas con personas y deja un protocolo por si se hacen.
+- **Pruebas:** `tests/unit/glosario.test.mjs` (6); E2E de migas actualizada.
+- **Archivos / PR:** rama `cc/T-126-modelo-conceptual`.
+- **Contrato:** sin cambios
