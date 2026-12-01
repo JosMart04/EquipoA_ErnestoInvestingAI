@@ -703,3 +703,11 @@ Respuesta a «¿Subo a 30 min el límite de la E2E en qa.yml?» (la E2E de T-122
 ```text
 Sí, súbelo a 30 min
 ```
+
+### 2026-11-30 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Al retomar tras el límite de uso:
+
+```text
+Continua, sigue el plan
+```
