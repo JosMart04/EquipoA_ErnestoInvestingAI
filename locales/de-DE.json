@@ -76,7 +76,7 @@
     "tema": "Design",
     "tema_titulo": "Zwischen hellem und dunklem Design wechseln",
     "accesibilidad": "Barrierefreiheit",
-    "accesibilidad_titulo": "Barrierefreiheitszentrum (Alt+Shift+A)",
+    "accesibilidad_titulo": "Barrierefreiheit (Taste A)",
     "anuncio_modo_profesor": "Sie sehen jetzt die synthetischen Daten des Kurses zum Schlusskurs vom {fecha}.",
     "anuncio_modo_real": "Sie sehen jetzt reale Daten zum Schlusskurs vom {fecha}.",
     "anuncio_modo_real_sin": "Der Modus mit realen Daten ist aktiv, aber es wurden noch keine realen Daten veröffentlicht.",
@@ -139,7 +139,7 @@
     "tour_1_t": "Navigation nach Bereichen",
     "tour_1": "Die Module sind in Markt, Beobachtung, Modelle, Portfolio, Handel und Konto gruppiert. Auf dem Handy öffnen Sie sie über die Menüschaltfläche.",
     "tour_2_t": "Suche",
-    "tour_2": "Finden Sie ein Wertpapier, eine Seite oder eine Aktion. Öffnen mit Strg + K oder der Taste „/“.",
+    "tour_2": "Suchen Sie ein Wertpapier, eine Seite oder eine Aktion. Öffnen mit dieser Schaltfläche oder der Taste B.",
     "tour_3_t": "Datenmodus",
     "tour_3": "Der Kursmodus nutzt die synthetischen Daten aus dem Kursleitfaden, der Realmodus Marktdaten mit ihrem Stichtag.",
     "tour_4_t": "Jedes Modul erklärt seine KI",
@@ -154,7 +154,12 @@
     "enlace_no_copiado": "Kopieren nicht möglich; der Link steht in der Adressleiste.",
     "notif_borrar": "Benachrichtigung löschen: {texto}",
     "notif_borrar_corto": "Löschen",
-    "notif_borrada": "Benachrichtigung gelöscht."
+    "notif_borrada": "Benachrichtigung gelöscht.",
+    "atajo_ir": "Drücken Sie jetzt den Buchstaben des Moduls, zum Beispiel D für das Dashboard.",
+    "nada_deshacer": "Es gibt nichts rückgängig zu machen.",
+    "atajos_activos": "Ein-Tasten-Kürzel sind aktiv.",
+    "atajos_apagados": "Ein-Tasten-Kürzel sind ausgeschaltet.",
+    "atajos_cambiar": "In den Einstellungen ändern"
   },
   "aviso": {
     "profesor": {
@@ -320,7 +325,7 @@
     "clic_parpadeo": "Langes Blinzeln",
     "clic_boca": "Mund öffnen",
     "ms": "Verweildauer in Sekunden",
-    "atajo_panel": "Alt+Shift+A öffnet dieses Zentrum auf jeder Seite.",
+    "atajo_panel": "Die Taste A öffnet diese Zentrale von jeder Seite aus (wenn Ein-Tasten-Kürzel aktiv sind).",
     "atajo_esc": "Esc beendet die Kamera und schließt Dialoge.",
     "ayuda_teclado": "Die ganze Website funktioniert mit Tab, Umschalt+Tab, Eingabe, Leertaste und den Pfeiltasten; „Zum Inhalt springen“ ist der erste Link jeder Seite.",
     "pausado": "Steuerung pausiert.",
@@ -487,7 +492,12 @@
     "creada_ejemplo": "Beispiel (Kursdatei)",
     "disparada_cierre": "laut Schlusskurs vom {fecha}",
     "tipo_aria": "Art des Alarms {condicion}",
-    "alerta_editada": "Alarm geändert: {antes} → {ahora}."
+    "alerta_editada": "Alarm geändert: {antes} → {ahora}.",
+    "col_orden": "Reihenfolge",
+    "subir_aria": "{ticker} einen Platz nach oben",
+    "bajar_aria": "{ticker} einen Platz nach unten",
+    "arrastrar": "Ziehen, um die Reihenfolge zu ändern",
+    "movido": "{ticker} ist jetzt auf Platz {puesto} von {total}."
   },
   "trading": {
     "titulo_pagina": "Simulierter Handel · Ernesto Investing AI",
@@ -1010,7 +1020,7 @@
     "panel_activar": "Sprachbefehle aktivieren",
     "panel_detener": "Sprachbefehle beenden",
     "panel_ayuda": "Steuern Sie die Website per Sprache: „gehe zu Backtesting“, „Wertpapier NVDA“, „klicke auf Handel“, „Zusammenfassung vorlesen“.",
-    "atajo": "Alt+Shift+V aktiviert oder beendet die Sprachbefehle.",
+    "atajo": "Die Taste V schaltet die Sprachbefehle ein oder aus (wenn Ein-Tasten-Kürzel aktiv sind).",
     "ok_ir": "{modulo} wird geöffnet",
     "ok_siguiente": "Weiter",
     "ok_anterior": "Zurück",
@@ -1350,7 +1360,13 @@
     "col_caracteres": "Zeichen",
     "anuncio_zona": "Zeitzone: {zona}",
     "anuncio_colores": "Farben für Anstieg und Rückgang aktualisiert",
-    "anuncio_numeros": "Ziffern aktualisiert"
+    "anuncio_numeros": "Ziffern aktualisiert",
+    "teclado_titulo": "Tastatur",
+    "teclado_ayuda": "Ein-Tasten-Kürzel für schnelleres Arbeiten. Sie nutzen weder Strg noch Alt, kollidieren also nicht mit denen des Browsers, und wirken nicht, während Sie in ein Feld tippen.",
+    "atajos": "Ein-Tasten-Kürzel verwenden",
+    "ver_atajos": "Alle Kürzel anzeigen",
+    "anuncio_atajos_on": "Ein-Tasten-Kürzel eingeschaltet.",
+    "anuncio_atajos_off": "Ein-Tasten-Kürzel ausgeschaltet."
   },
   "activo": {
     "titulo_pagina": "Wertpapierdetails · Ernesto Investing AI",
@@ -1497,7 +1513,7 @@
     "sin_resultados": "Keine Ergebnisse in der Hilfe.",
     "inicio_titulo": "Erste Schritte",
     "inicio_1": "Wählen Sie in der oberen Leiste den Datenmodus: Der Kursmodus (Standard) nutzt die Daten des Leitfadens, der Realmodus Marktdaten.",
-    "inicio_2": "Öffnen Sie die Module über die Seitenleiste oder suchen Sie sie mit Strg + K.",
+    "inicio_2": "Gehen Sie die Module über die Seitenleiste durch oder suchen Sie sie mit der Taste B.",
     "inicio_3": "Jede Prognose lautet STEIGT oder FÄLLT, mit Wahrscheinlichkeit und Unsicherheit; keine davon ist eine Empfehlung.",
     "inicio_4": "Üben Sie im simulierten Handel: Es ist eine Simulation, und es fließt kein echtes Geld.",
     "modulos_titulo": "Was jede Seite bietet",
@@ -1535,7 +1551,12 @@
     "f5_p": "Wie ändere ich Sprache oder Zeitzone?",
     "f5_r": "Mit der Sprachauswahl in der oberen Leiste oder in den Einstellungen.",
     "f6_p": "Ist das eine Anlageberatung?",
-    "f6_r": "Nein. Es ist ein Lehrprototyp: Die Prognosen sind unsicher und keine Empfehlungen."
+    "f6_r": "Nein. Es ist ein Lehrprototyp: Die Prognosen sind unsicher und keine Empfehlungen.",
+    "at_lista": "Liste der Kürzel anzeigen",
+    "at_deshacer": "Letzte Aktion rückgängig machen (entfernen, löschen, bearbeiten oder verschieben)",
+    "at_ir": "Zu einem Modul: G und dann sein Buchstabe (zum Beispiel G, dann D für das Dashboard)",
+    "at_menu": "Aktionsmenü für das Wertpapier der Zeile öffnen (auch per Rechtsklick, Menütaste oder Schaltfläche ⋯)",
+    "ir_titulo": "Mit G und einem Buchstaben zu einem Modul"
   },
   "acerca": {
     "titulo_pagina": "Über · Ernesto Investing AI",
@@ -1656,5 +1677,19 @@
     "vacio_aceptadas": "Wenn Sie eine Empfehlung annehmen, kommt das Wertpapier auf Ihre Watchlist und Sie können es ins Trading übernehmen.",
     "vacio_titulo_descartadas": "Keine verworfen",
     "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen."
+  },
+  "menu": {
+    "titulo": "Aktionen für {ticker}",
+    "abrir": "Weitere Aktionen für {ticker}",
+    "detalle": "Details zu {ticker}",
+    "comparar": "{ticker} vergleichen",
+    "clasificacion": "Klassifikation von {ticker}",
+    "regresion": "Regression von {ticker}",
+    "recomendacion": "Empfehlung zu {ticker}",
+    "operar": "{ticker} im Trading handeln",
+    "watch_agregar": "{ticker} zur Watchlist hinzufügen",
+    "watch_quitar": "{ticker} von der Watchlist entfernen",
+    "watch_agregado": "{ticker} zur Watchlist hinzugefügt.",
+    "watch_quitado": "{ticker} von der Watchlist entfernt."
   }
 }

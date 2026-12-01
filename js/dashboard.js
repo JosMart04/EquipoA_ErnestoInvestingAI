@@ -120,7 +120,7 @@
         { clave: "detalle", titulo: t("dashboard.col_detalle"), tipo: "texto", fmt: (v, a) => `<a href="activo.html?t=${encodeURIComponent(a.ticker)}">${esc(t("dashboard.ver_detalle", { ticker: a.ticker }))}</a>` },
         { clave: "enlace", titulo: t("dashboard.col_enlace"), tipo: "texto", fmt: (v, a) => `<a href="clasificacion.html?t=${encodeURIComponent(a.ticker)}">${esc(t("dashboard.ver_clasificacion", { ticker: a.ticker }))}</a>` }
       ],
-      filas: filasUniverso(D.c10, f.grupo), claveFila: a => a.ticker, elegida: elegido,
+      filas: filasUniverso(D.c10, f.grupo), claveFila: a => a.ticker, elegida: elegido, menuActivo: a => a.ticker,
       alElegir(a) { elegir(a.ticker); }
     });
   }

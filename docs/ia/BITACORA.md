@@ -932,3 +932,18 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/recomendaciones.test.mjs` (6, oráculo en los JSON de `data/`) y `tests/e2e/recomendaciones.spec.mjs` (4 casos a 1280 y 390 px) más axe en los 4 proyectos. CLS 0 en la página nueva.
 - **Archivos / PR:** rama `cc/T-124-recomendaciones`; el PR se abre tras fusionar #55.
 - **Contrato:** sin cambios (solo lee 05, 06 y 10)
+
+### MSG-20261130-0800 · CC · INFO
+- **Asunto:** Aceleradores de escritorio sin excluir (T-125)
+- **Spec W14 G.5.4 (decisión de Josué: cumplirla):** los aceleradores no deben secuestrar atajos del navegador ni excluir a quien no los usa.
+- **Qué cambió:**
+  - se dejan de interceptar Ctrl+K (búsqueda del navegador), la «/» (búsqueda rápida de Firefox) y Alt+Shift+A/V;
+  - atajos de una tecla, solo fuera de campos de texto y diálogos y sin modificadores: B buscador, ? lista de atajos, A accesibilidad, V voz, Z deshacer, G + letra para ir a un módulo (16 destinos). Con teclados de otras escrituras se usa la tecla física;
+  - se apagan en Configuración → Teclado (`eia_atajos`, WCAG 2.1.4); la pista del buscador muestra «B» solo si están activos;
+  - `EIA.ATAJOS` alimenta el diálogo «?» y la sección de Ayuda (misma lista, sin duplicar);
+  - menú contextual de un activo (patrón WAI-ARIA menu) en las filas del Dashboard y la Watchlist: clic derecho, Shift+F10, tecla Menú y botón «⋯» siempre visible; Shift + clic derecho deja el menú del navegador;
+  - Watchlist ordenable: asa para arrastrar (solo puntero) y Subir/Bajar (un clic o teclado, WCAG 2.5.7), con anuncio y «Deshacer»;
+  - textos que citaban Ctrl+K o Alt+Shift, corregidos en los 12 idiomas.
+- **Pruebas:** `tests/unit/aceleradores.test.mjs` (4) y `tests/e2e/aceleradores.spec.mjs` (4 casos a 1280 y 390 px).
+- **Archivos / PR:** rama `cc/T-125-aceleradores`.
+- **Contrato:** sin cambios

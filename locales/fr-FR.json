@@ -76,7 +76,7 @@
     "tema": "Thème",
     "tema_titulo": "Basculer entre thème clair et sombre",
     "accesibilidad": "Accessibilité",
-    "accesibilidad_titulo": "Centre d’accessibilité (Alt+Shift+A)",
+    "accesibilidad_titulo": "Centre d’accessibilité (touche A)",
     "anuncio_modo_profesor": "Vous voyez maintenant les données synthétiques du professeur à la clôture du {fecha}.",
     "anuncio_modo_real": "Vous voyez maintenant des données réelles à la clôture du {fecha}.",
     "anuncio_modo_real_sin": "Mode données réelles activé, mais aucune donnée n’est encore publiée.",
@@ -139,7 +139,7 @@
     "tour_1_t": "Navigation par blocs",
     "tour_1": "Les modules sont regroupés en Marché, Surveillance, Modèles, Portefeuille, Opérations et Compte. Sur mobile, ouvrez-les avec le bouton de menu.",
     "tour_2_t": "Recherche",
-    "tour_2": "Trouvez un actif, une page ou une action. Ouvrez-la avec Ctrl + K ou la touche « / ».",
+    "tour_2": "Cherchez un actif, une page ou une action. Ouvrez-le avec ce bouton ou la touche B.",
     "tour_3_t": "Mode de données",
     "tour_3": "Le mode professeur utilise les données synthétiques du guide du cours ; le mode réel, des données de marché avec leur date d’arrêté.",
     "tour_4_t": "Chaque module explique son IA",
@@ -154,7 +154,12 @@
     "enlace_no_copiado": "Impossible de copier ; le lien est dans la barre d’adresse.",
     "notif_borrar": "Supprimer la notification : {texto}",
     "notif_borrar_corto": "Supprimer",
-    "notif_borrada": "Notification supprimée."
+    "notif_borrada": "Notification supprimée.",
+    "atajo_ir": "Appuyez maintenant sur la lettre du module ; par exemple D pour le tableau de bord.",
+    "nada_deshacer": "Il n’y a rien à annuler.",
+    "atajos_activos": "Les raccourcis à une touche sont activés.",
+    "atajos_apagados": "Les raccourcis à une touche sont désactivés.",
+    "atajos_cambiar": "Modifier dans les Paramètres"
   },
   "aviso": {
     "profesor": {
@@ -320,7 +325,7 @@
     "clic_parpadeo": "Clignement long",
     "clic_boca": "Ouvrir la bouche",
     "ms": "Durée du pointage prolongé en secondes",
-    "atajo_panel": "Alt+Shift+A ouvre ce centre depuis n’importe quelle page.",
+    "atajo_panel": "La touche A ouvre ce centre depuis n’importe quelle page (si les raccourcis à une touche sont activés).",
     "atajo_esc": "Échap arrête la caméra et ferme les boîtes de dialogue.",
     "ayuda_teclado": "Tout le site s’utilise avec Tab, Maj+Tab, Entrée, Espace et les flèches ; « Aller au contenu » est le premier lien de chaque page.",
     "pausado": "Contrôle en pause.",
@@ -487,7 +492,12 @@
     "creada_ejemplo": "Exemple (fichier du cours)",
     "disparada_cierre": "selon la clôture du {fecha}",
     "tipo_aria": "Type de l’alerte {condicion}",
-    "alerta_editada": "Alerte modifiée : {antes} → {ahora}."
+    "alerta_editada": "Alerte modifiée : {antes} → {ahora}.",
+    "col_orden": "Ordre",
+    "subir_aria": "Monter {ticker} d’un rang",
+    "bajar_aria": "Descendre {ticker} d’un rang",
+    "arrastrar": "Faites glisser pour changer l’ordre",
+    "movido": "{ticker} est passé au rang {puesto} sur {total}."
   },
   "trading": {
     "titulo_pagina": "Trading simulé · Ernesto Investing AI",
@@ -1010,7 +1020,7 @@
     "panel_activar": "Activer les commandes vocales",
     "panel_detener": "Arrêter les commandes vocales",
     "panel_ayuda": "Pilotez le site à la voix : « aller à backtesting », « actif NVDA », « cliquer sur Trading », « lire le résumé ».",
-    "atajo": "Alt+Shift+V active ou arrête les commandes vocales.",
+    "atajo": "La touche V active ou arrête les commandes vocales (si les raccourcis à une touche sont activés).",
     "ok_ir": "Ouverture de {modulo}",
     "ok_siguiente": "Suivant",
     "ok_anterior": "Précédent",
@@ -1350,7 +1360,13 @@
     "col_caracteres": "Caractères",
     "anuncio_zona": "Fuseau horaire : {zona}",
     "anuncio_colores": "Couleurs de hausse et de baisse mises à jour",
-    "anuncio_numeros": "Chiffres mis à jour"
+    "anuncio_numeros": "Chiffres mis à jour",
+    "teclado_titulo": "Clavier",
+    "teclado_ayuda": "Des raccourcis à une touche pour aller plus vite. Ils n’utilisent ni Ctrl ni Alt, donc ne gênent pas ceux du navigateur, et n’agissent pas pendant la saisie dans un champ.",
+    "atajos": "Utiliser les raccourcis à une touche",
+    "ver_atajos": "Voir tous les raccourcis",
+    "anuncio_atajos_on": "Raccourcis à une touche activés.",
+    "anuncio_atajos_off": "Raccourcis à une touche désactivés."
   },
   "activo": {
     "titulo_pagina": "Fiche de l’actif · Ernesto Investing AI",
@@ -1497,7 +1513,7 @@
     "sin_resultados": "Aucun résultat dans l’aide.",
     "inicio_titulo": "Premiers pas",
     "inicio_1": "Choisissez le mode de données dans la barre supérieure : le mode professeur (par défaut) utilise les données du guide ; le mode réel, des données de marché.",
-    "inicio_2": "Parcourez les modules depuis la barre latérale ou recherchez-les avec Ctrl + K.",
+    "inicio_2": "Parcourez les modules depuis la barre latérale ou cherchez-les avec la touche B.",
     "inicio_3": "Chaque prédiction indique HAUSSE ou BAISSE avec sa probabilité et son incertitude ; aucune n’est une recommandation.",
     "inicio_4": "Entraînez-vous dans Trading simulé : c’est une simulation et aucun argent réel n’est engagé.",
     "modulos_titulo": "Ce que contient chaque page",
@@ -1535,7 +1551,12 @@
     "f5_p": "Comment changer la langue ou le fuseau horaire ?",
     "f5_r": "Avec le sélecteur de langue de la barre supérieure ou dans Paramètres.",
     "f6_p": "Est-ce un conseil en investissement ?",
-    "f6_r": "Non. C’est un prototype pédagogique : les prédictions sont incertaines et ne sont pas des recommandations."
+    "f6_r": "Non. C’est un prototype pédagogique : les prédictions sont incertaines et ne sont pas des recommandations.",
+    "at_lista": "Voir la liste des raccourcis",
+    "at_deshacer": "Annuler la dernière action (retirer, supprimer, modifier ou déplacer)",
+    "at_ir": "Aller à un module : G puis sa lettre (par exemple G puis D pour le tableau de bord)",
+    "at_menu": "Ouvrir le menu d’actions de l’actif de la ligne (aussi par clic droit, la touche Menu ou le bouton ⋯)",
+    "ir_titulo": "Aller à un module avec G et une lettre"
   },
   "acerca": {
     "titulo_pagina": "À propos · Ernesto Investing AI",
@@ -1656,5 +1677,19 @@
     "vacio_aceptadas": "Quand vous acceptez une recommandation, l’actif rejoint votre watchlist et vous pouvez le passer au Trading.",
     "vacio_titulo_descartadas": "Vous n’en avez écarté aucune",
     "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré."
+  },
+  "menu": {
+    "titulo": "Actions pour {ticker}",
+    "abrir": "Plus d’actions pour {ticker}",
+    "detalle": "Voir le détail de {ticker}",
+    "comparar": "Comparer {ticker}",
+    "clasificacion": "Voir la classification de {ticker}",
+    "regresion": "Voir la régression de {ticker}",
+    "recomendacion": "Voir la recommandation sur {ticker}",
+    "operar": "Négocier {ticker} dans Trading",
+    "watch_agregar": "Ajouter {ticker} à la watchlist",
+    "watch_quitar": "Retirer {ticker} de la watchlist",
+    "watch_agregado": "{ticker} ajouté à votre watchlist.",
+    "watch_quitado": "{ticker} retiré de votre watchlist."
   }
 }

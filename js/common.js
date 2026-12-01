@@ -1031,7 +1031,7 @@
     return `<div class="bar">
   <button id="btn-modulos" type="button" class="solo-cajon ctl-ico" aria-expanded="${menuAbierto}" aria-controls="lateral" title="${esc(t("nav.modulos"))}">${I("menu")}<span class="sr">${esc(t("nav.modulos"))}</span></button>
   <span class="solo-cajon marca-bar">${marca()}</span>
-  <div id="bar-medio" class="bar-medio"><button id="btn-buscar" type="button" class="buscar-disparador" aria-haspopup="dialog" title="${esc(t("shell.buscar_titulo"))}">${I("buscar")}<span class="buscar-txt">${esc(t("shell.buscar"))}</span><kbd aria-hidden="true">Ctrl K</kbd></button><p id="estado-mercado" class="mercado"></p></div>
+  <div id="bar-medio" class="bar-medio"><button id="btn-buscar" type="button" class="buscar-disparador" aria-haspopup="dialog" title="${esc(t("shell.buscar_titulo"))}">${I("buscar")}<span class="buscar-txt">${esc(t("shell.buscar"))}</span>${EIA.atajosActivos() ? '<kbd aria-hidden="true">B</kbd>' : ""}</button><p id="estado-mercado" class="mercado"></p></div>
   <div class="controles">
     <div id="ctl-modo" class="seg" role="group" aria-label="${esc(t("shell.datos_grupo"))}">
       <span class="seg-rot" aria-hidden="true">${esc(t("shell.datos"))}</span>
@@ -1166,6 +1166,113 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       l.some(n => !n.leida) ? `<button type="button" class="enlace" id="notif-leidas">${esc(t("shell.notif_marcar"))}</button>` : ""}</div>${
       l.length ? `<ul class="lista-notif">${l.map(item).join("")}</ul>` : `<p class="mut notif-vacio">${esc(t("shell.notif_vacio"))}</p>`}`;
   }
+  /* ───────────── Aceleradores de escritorio (Spec W14 G.5.4: sin secuestrar los atajos del navegador) ─────────────
+     Una sola tecla, sin Ctrl, Alt ni ⌘, y solo fuera de los campos de texto y los diálogos: no chocan con el navegador
+     (Ctrl+K, Ctrl+F, la «/» de Firefox), ni con el sistema, ni con los lectores de pantalla en modo exploración. Se
+     apagan en Configuración (WCAG 2.1.4). «?» los muestra; Ayuda los lista con los mismos datos. */
+  /** [tecla visible, clave del texto en ayuda.*] */
+  EIA.ATAJOS = [["B", "at_buscar"], ["?", "at_lista"], ["A", "at_a11y"], ["V", "at_voz"], ["Z", "at_deshacer"], ["G → …", "at_ir"],
+    ["Shift + F10", "at_menu"], ["Esc", "at_esc"], ["← →  ↑ ↓", "at_flechas"], ["Tab · Shift + Tab", "at_tab"]];
+  /** g + letra → página (la letra es la inicial del módulo o, si se repite, la de una palabra clave). */
+  EIA.IR_A = { d: "index.html", a: "activo.html", m: "comparador.html", w: "watchlist.html", h: "ordenes.html", c: "clasificacion.html",
+    r: "regresion.html", e: "recomendaciones.html", o: "optimizador.html", p: "portafolios.html", b: "backtesting.html", t: "trading.html",
+    l: "leaderboard.html", f: "perfil.html", s: "configuracion.html", y: "ayuda.html" };
+  EIA.atajosActivos = () => EIA.estado.get("eia_atajos") !== "off";
+  let _esperaG = null;
+  function atajoDeUnaTecla(e) {
+    if (!EIA.atajosActivos() || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+    const t = e.target, escribiendo = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (escribiendo || document.querySelector("dialog[open]") || (t && t.closest && t.closest("[data-teclas-propias]"))) return;
+    // La letra latina de e.key (QWERTY, AZERTY, QWERTZ) o, en teclados de otras escrituras (ruso, árabe, hebreo…),
+    // la tecla física de e.code: así los atajos funcionan en los 13 idiomas
+    const latina = /^[a-z]$/i.test(e.key || "") ? e.key.toLowerCase() : "";
+    const k = latina || (/^Key[A-Z]$/.test(e.code || "") ? e.code.slice(3).toLowerCase() : "");
+    if (_esperaG) {
+      clearTimeout(_esperaG); _esperaG = null;
+      const destino = EIA.IR_A[k];
+      if (destino) { e.preventDefault(); global.location.href = destino; }
+      return;
+    }
+    if (k === "g") { e.preventDefault(); _esperaG = setTimeout(() => { _esperaG = null; }, 1500); EIA.ui.anunciar(EIA.t("shell.atajo_ir")); }
+    else if (k === "b") { e.preventDefault(); EIA.abrirBuscador(); }
+    else if (e.key === "?" || (e.shiftKey && e.code === "Slash")) { e.preventDefault(); EIA.mostrarAtajos(); }
+    else if (k === "a") { e.preventDefault(); EIA.abrirAccesibilidad(); }
+    else if (k === "v") { e.preventDefault(); EIA.cargar("js/a11y/voz.js").then(() => EIA.voz.alternar()).catch(() => {}); }
+    else if (k === "z") { e.preventDefault(); if (!EIA.deshacerUltimo()) EIA.ui.anunciar(EIA.t("shell.nada_deshacer")); }
+  }
+  /** Tabla de atajos (para el diálogo «?» y para Ayuda): primero las teclas, luego los destinos de g + letra. */
+  EIA.ui.tablaAtajos = function (claseFila) {
+    const t = EIA.t, nombre = archivo => { const p = PAGINAS_NAV.find(x => x[0] === archivo); return p ? t(p[1]) : archivo; };
+    const fila = (k, d) => `<tr${claseFila ? ` class="${esc(claseFila)}"` : ""}><th scope="row" class="l"><kbd>${esc(k)}</kbd></th><td class="l">${esc(d)}</td></tr>`;
+    const cab = `<thead><tr><th scope="col" class="l">${esc(t("ayuda.col_atajo"))}</th><th scope="col" class="l">${esc(t("ayuda.col_accion"))}</th></tr></thead>`;
+    return `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("ayuda.atajos_titulo") }))}"><table class="tabla-atajos"><caption class="sr">${esc(t("ayuda.atajos_titulo"))}</caption>${cab}<tbody>${
+      EIA.ATAJOS.map(([k, d]) => fila(k, t("ayuda." + d))).join("")}</tbody></table></div>
+<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("ayuda.ir_titulo") }))}"><table class="tabla-atajos"><caption>${esc(t("ayuda.ir_titulo"))}</caption>${cab}<tbody>${
+      Object.entries(EIA.IR_A).map(([letra, archivo]) => fila("G → " + letra.toUpperCase(), nombre(archivo))).join("")}</tbody></table></div>`;
+  };
+  /** Diálogo «?»: los atajos y si están activos (con el enlace para cambiarlo). */
+  EIA.mostrarAtajos = function () {
+    const t = EIA.t, caja = document.createElement("div");
+    caja.innerHTML = `<p${EIA.atajosActivos() ? "" : ' class="err"'}>${esc(t(EIA.atajosActivos() ? "shell.atajos_activos" : "shell.atajos_apagados"))} <a href="configuracion.html#h-teclado">${esc(t("shell.atajos_cambiar"))}</a></p>${EIA.ui.tablaAtajos()}`;
+    EIA.ui.dialogo({ titulo: t("ayuda.atajos_titulo"), contenido: caja }).abrir();
+  };
+
+  /** Menú contextual de un activo (Spec W14 G.5.4): clic derecho en su fila, Shift+F10 o la tecla Menú, y siempre el
+      botón «⋯» visible, que es la alternativa de teclado y de un solo puntero. Con Shift + clic derecho sale el menú del
+      navegador (no se le quita). Patrón WAI-ARIA «menu»: flechas, Inicio y Fin; Esc o Tab lo cierran y el foco vuelve. */
+  let _menuActivo = null;
+  function cerrarMenuActivo(devolverFoco) {
+    if (!_menuActivo) return;
+    const { m, ancla } = _menuActivo;
+    _menuActivo = null;
+    if (m.parentNode) m.parentNode.removeChild(m);
+    if (devolverFoco && ancla && ancla.isConnected) ancla.focus();
+  }
+  EIA.ui.menuActivo = function (ticker, ancla, punto) {
+    cerrarMenuActivo();
+    const t = EIA.t, I = EIA.ui.icono, tk = encodeURIComponent(ticker), enWatch = EIA.watch.tiene(ticker);
+    const items = [
+      ["activo.html?t=" + tk, "activo", t("menu.detalle", { ticker })],
+      ["comparador.html?activos=" + tk, "comparar", t("menu.comparar", { ticker })],
+      ["clasificacion.html?t=" + tk, "clasificacion", t("menu.clasificacion", { ticker })],
+      ["regresion.html?t=" + tk, "regresion", t("menu.regresion", { ticker })],
+      ["recomendaciones.html?t=" + tk, "recomendacion", t("menu.recomendacion", { ticker })],
+      ["trading.html?t=" + tk, "trading", t("menu.operar", { ticker })],
+      [null, "estrella", t(enWatch ? "menu.watch_quitar" : "menu.watch_agregar", { ticker })]
+    ];
+    const m = document.createElement("div");
+    m.className = "menu-activo"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", t("menu.titulo", { ticker }));
+    m.innerHTML = items.map(([href, ico, txt]) => href ? `<a role="menuitem" tabindex="-1" href="${href}">${I(ico)}<span>${esc(txt)}</span></a>`
+      : `<button type="button" role="menuitem" tabindex="-1" data-accion="watch">${I(ico)}<span>${esc(txt)}</span></button>`).join("");
+    document.body.appendChild(m);
+    // Junto al clic o bajo el botón, sin salirse de la ventana (position: fixed)
+    const r = ancla.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+    let x = punto ? punto.x : (EIA.dir() === "rtl" ? r.right - mw : r.left), y = punto ? punto.y : r.bottom + 4;
+    x = Math.max(8, Math.min(x, global.innerWidth - mw - 8));
+    if (y + mh > global.innerHeight - 8) y = Math.max(8, (punto ? punto.y : r.top) - mh - 4);
+    m.style.left = x + "px"; m.style.top = y + "px";
+    const its = $$("[role=menuitem]", m);
+    its[0].focus();
+    _menuActivo = { m, ancla };
+    m.addEventListener("keydown", e => {
+      const i = its.indexOf(document.activeElement), k = EIA.teclaLogica(e.key);
+      const ir = j => { e.preventDefault(); its[(j + its.length) % its.length].focus(); };
+      if (k === "ArrowDown") ir(i + 1);
+      else if (k === "ArrowUp") ir(i - 1);
+      else if (k === "Home") ir(0);
+      else if (k === "End") ir(its.length - 1);
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrarMenuActivo(true); }
+      else if (e.key === "Tab") cerrarMenuActivo(false);
+    });
+    m.addEventListener("click", e => {
+      if (!e.target.closest("[data-accion=watch]")) return;
+      const agregado = EIA.watch.alternar(ticker);
+      cerrarMenuActivo(true);
+      EIA.ui.anunciar(t(agregado ? "menu.watch_agregado" : "menu.watch_quitado", { ticker }));
+      EIA.repintar(); // la estrella de la fila y la watchlist reflejan el cambio
+    });
+  };
+
   /** Borra una notificación del panel con «Deshacer»; el foco pasa a la siguiente (o a la campana si no quedan). */
   function borrarNotif(i) {
     const n = EIA.notificaciones.borrar(i); if (!n) return;
@@ -1196,7 +1303,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     caja.innerHTML = `<button type="button" id="cinta-pausa" class="cinta-pausa" aria-pressed="${pausada}" title="${esc(t("shell.cinta_pausar"))}">${EIA.ui.icono(pausada ? "reproducir" : "pausa")}<span class="sr">${esc(t("shell.cinta_pausar"))}</span></button>
 <div class="cinta-ventana" data-marquesina><ul class="cinta-pista">${items}</ul><ul class="cinta-pista cinta-copia" aria-hidden="true">${items}</ul></div>`;
   }
-  /* ───────────── Buscador global (Ctrl+K o «/»): activos, páginas y acciones — patrón combobox con listbox (WAI-ARIA) ───────────── */
+  /* ───────────── Buscador global (tecla B o el botón de la barra): activos, páginas y acciones — patrón combobox con listbox (WAI-ARIA) ───────────── */
   /** Minúsculas, sin tildes ni marcas combinantes, en cualquier escritura (la misma idea que la voz). Pura. */
   EIA.normalizar = s => String(s == null ? "" : s).normalize("NFKC").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ").trim();
   /** Pura: los resultados de un texto entre fuentes [{claves: [...], …}]: primero la coincidencia exacta, luego al inicio y luego contenida. */
@@ -1563,6 +1670,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       if (cuentaAbierta && fuera(".cuenta")) alternarCuenta(false);
       if (notifAbierta && fuera(".notif")) alternarNotif(false);
       // Botones de cualquier página: «Copiar enlace» de la vista y «Buscar» de los avisos de ruta inválida y del 404
+      if (_menuActivo && !e.target.closest(".menu-activo")) cerrarMenuActivo(false);
+      const mas = e.target.closest("button[data-menu-activo]");
+      if (mas) { EIA.ui.menuActivo(mas.dataset.menuActivo, mas); return; }
       if (e.target.closest("[data-copiar-enlace]")) EIA.copiarEnlace();
       else if (e.target.closest("[data-abrir-buscador]")) EIA.abrirBuscador();
     });
@@ -1581,7 +1691,16 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       const alCambiar = q => { if (!q.matches && menuAbierto) alternarMenu(false); };
       if (mq.addEventListener) mq.addEventListener("change", alCambiar);
     }
+    document.addEventListener("contextmenu", e => {
+      const f = !e.shiftKey && e.target.closest && e.target.closest("[data-menu-activo]");
+      if (f) { e.preventDefault(); EIA.ui.menuActivo(f.dataset.menuActivo, f.querySelector("button[data-menu-activo]") || f, { x: e.clientX, y: e.clientY }); }
+    });
     document.addEventListener("keydown", e => {
+      // Shift+F10 o la tecla Menú sobre una fila de activo: su menú, anclado al botón «⋯» de la fila
+      if ((e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) && document.activeElement && document.activeElement.closest) {
+        const f = document.activeElement.closest("[data-menu-activo]");
+        if (f) { e.preventDefault(); EIA.ui.menuActivo(f.dataset.menuActivo, f.querySelector("button[data-menu-activo]") || f); return; }
+      }
       if (e.key === "Escape" && cuentaAbierta) { alternarCuenta(false, true); return; }
       if (e.key === "Escape" && notifAbierta) { alternarNotif(false, true); return; }
       if (e.key === "Escape" && menuAbierto) alternarMenu(false, true);
@@ -1592,15 +1711,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
         else if (f.length && !e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
         else if (f.length && !lat.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
       }
-      // Atajo con modificadores para no chocar con los lectores de pantalla (WCAG 2.1.4)
-      if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyA") { e.preventDefault(); EIA.abrirAccesibilidad(); }
-      // Buscador: Ctrl+K (⌘K) en cualquier lugar; «/» si no se está escribiendo en un campo
-      const escribiendo = e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
-      if (((e.ctrlKey || e.metaKey) && !e.altKey && e.code === "KeyK") || (e.key === "/" && !escribiendo && !e.ctrlKey && !e.metaKey && !e.altKey)) {
-        if (!document.querySelector("dialog[open]")) { e.preventDefault(); EIA.abrirBuscador(); }
-      }
-      // Alt+Shift+V: activar o detener los comandos de voz (T-90)
-      if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyV") { e.preventDefault(); EIA.cargar("js/a11y/voz.js").then(() => EIA.voz.alternar()).catch(() => {}); }
+      atajoDeUnaTecla(e);
     });
     // Otra pestaña cambió el estado: se reenvía como evento
     global.addEventListener("storage", e => {
@@ -2008,10 +2119,12 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       cuerpo.innerHTML = vis.map(f => {
         const k = clave(f);
         const clases = [elegida != null && k === String(elegida) ? "elegida" : "", cfg.claseFila ? cfg.claseFila(f) || "" : ""].filter(Boolean).join(" ");
-        return `<tr data-clave="${esc(k)}"${clases ? ' class="' + esc(clases) + '"' : ""}${elegida != null && k === String(elegida) ? ' aria-current="true"' : ""}>` + cols.map((c, i) => {
+        const tkMenu = cfg.menuActivo ? cfg.menuActivo(f) : null;
+        const mas = tkMenu ? ` <button type="button" class="ctl-ico menu-mas" data-menu-activo="${esc(tkMenu)}" aria-haspopup="menu" aria-label="${esc(EIA.t("menu.abrir", { ticker: tkMenu }))}" title="${esc(EIA.t("menu.abrir", { ticker: tkMenu }))}"><span aria-hidden="true">⋯</span></button>` : "";
+        return `<tr data-clave="${esc(k)}"${tkMenu ? ` data-menu-activo="${esc(tkMenu)}"` : ""}${clases ? ' class="' + esc(clases) + '"' : ""}${elegida != null && k === String(elegida) ? ' aria-current="true"' : ""}>` + cols.map((c, i) => {
           const crudo = c.valor ? c.valor(f) : f[c.clave];
           const html = c.fmt ? c.fmt(crudo, f) : esc(crudo);
-          if (i === 0) return `<th scope="row" class="l">${cfg.alElegir ? `<button type="button" class="enlace" data-elegir="${esc(k)}">${html}</button>` : html}</th>`;
+          if (i === 0) return `<th scope="row" class="l">${cfg.alElegir ? `<button type="button" class="enlace" data-elegir="${esc(k)}">${html}</button>` : html}${mas}</th>`;
           return `<td class="${c.tipo === "num" ? "" : "l"}${c.clase ? " " + c.clase : ""}">${html}</td>`;
         }).join("") + "</tr>";
       }).join("");
@@ -2175,6 +2288,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       // El lienzo es un control: role="application" deja pasar las flechas aunque haya un lector de pantalla
       lienzo.tabIndex = 0;
       lienzo.setAttribute("role", "application");
+      lienzo.setAttribute("data-teclas-propias", ""); // usa sus teclas (S, flechas): los atajos de una tecla no actúan aquí
       lienzo.setAttribute("aria-roledescription", t("grafico.rol"));
       lienzo.setAttribute("aria-describedby", id + "-ayuda");
     }
@@ -2482,7 +2596,8 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     EIA.on("eia:zona", () => { if (_modulo) correr(false); });
     EIA.on("eia:modo", () => { pintarCinta(); revisarAlertas().then(pintarCampana); });
     EIA.on("eia:idioma", () => { pintarCinta(); const f = $(".franja-tour"); if (f) { f.remove(); ofrecerTour(); } });
-    EIA.on("eia:estado", d => { if (d.clave === "eia_perfil") pintarShell(); });
+    // El alias cambia el avatar y el interruptor de atajos cambia la pista «B» del buscador
+    EIA.on("eia:estado", d => { if (d.clave === "eia_perfil" || d.clave === "eia_atajos") pintarShell(); });
     // Atrás/Adelante (Spec W14 G.5.2, P04): el módulo se vuelve a pintar desde la URL, sin recargar la página; después
     // el foco va al <h1> y se anuncia el título de la vista, como en una navegación nueva
     global.addEventListener("popstate", async () => {

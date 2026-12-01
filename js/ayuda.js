@@ -8,7 +8,8 @@
   /** Subtítulo de cada página (descripción en «Qué hay en cada página»). */
   const SUBTITULO = { configuracion: "config.sub" };
   /** Atajos: [teclas (no se traducen), clave de la descripción]. */
-  const ATAJOS = [["Ctrl + K", "at_buscar"], ["/", "at_barra"], ["Alt + Shift + A", "at_a11y"], ["Alt + Shift + V", "at_voz"], ["Esc", "at_esc"], ["← →  ↑ ↓", "at_flechas"], ["Tab · Shift + Tab", "at_tab"]];
+  // Los atajos viven en el núcleo (EIA.ATAJOS): el diálogo «?» y esta página muestran los mismos (Spec W14 G.5.4)
+  const ATAJOS = EIA.ATAJOS;
   const VOZ = ["ayuda_ir", "ayuda_nav", "ayuda_activo", "ayuda_buscar", "ayuda_vista", "ayuda_filtros", "ayuda_lectura", "ayuda_acciones", "ayuda_detener"];
   /** Glosario: [término (clave existente o texto propio), clave de la definición]. */
   const GLOSARIO = [["dashboard.col_vol", "def_volatilidad"], ["dashboard.col_beta", "def_beta"], ["=Sharpe", "def_sharpe"], ["=CVaR", "def_cvar"],
@@ -33,8 +34,7 @@
       seccion("inicio", t("ayuda.inicio_titulo"), `<ol class="ayuda-lista">${["inicio_1", "inicio_2", "inicio_3", "inicio_4"].map(k => `<li class="ayuda-item">${esc(t("ayuda." + k))}</li>`).join("")}</ol>`),
       seccion("modulos", t("ayuda.modulos_titulo"), comun.NAVEGACION.map(([b, l]) => `<h3>${esc(t("nav.bloque_" + b))}</h3><dl class="ayuda-dl">${l.map(p =>
         `<div class="ayuda-item"><dt><a href="${p[0]}">${esc(t(p[1]))}</a></dt><dd>${esc(t(SUBTITULO[p[2]] || p[2] + ".sub"))}</dd></div>`).join("")}</dl>`).join("")),
-      seccion("atajos", t("ayuda.atajos_titulo"), `<div class="tw" role="region" tabindex="0" aria-label="${esc(t("comun.tabla_region", { titulo: t("ayuda.atajos_titulo") }))}"><table><caption class="sr">${esc(t("ayuda.atajos_titulo"))}</caption><thead><tr><th scope="col" class="l">${esc(t("ayuda.col_atajo"))}</th><th scope="col" class="l">${esc(t("ayuda.col_accion"))}</th></tr></thead><tbody>${
-        ATAJOS.map(([k, d]) => `<tr class="ayuda-item"><th scope="row" class="l"><kbd>${esc(k)}</kbd></th><td class="l">${esc(t("ayuda." + d))}</td></tr>`).join("")}</tbody></table></div>`),
+      seccion("atajos", t("ayuda.atajos_titulo"), `<p class="mut ayuda-item">${esc(t(EIA.atajosActivos() ? "shell.atajos_activos" : "shell.atajos_apagados"))} <a href="configuracion.html#h-teclado">${esc(t("shell.atajos_cambiar"))}</a></p>${EIA.ui.tablaAtajos("ayuda-item")}`),
       seccion("voz", t("ayuda.voz_titulo"), `<p class="mut">${esc(t("voz.ayuda_intro"))}</p><ul class="ayuda-lista">${VOZ.map(k => `<li class="ayuda-item">${esc(t("voz." + k))}</li>`).join("")}</ul>`),
       seccion("glosario", t("ayuda.glosario_titulo"), `<dl class="ayuda-dl">${GLOSARIO.map(([term, d]) => `<div class="ayuda-item"><dt>${esc(termino(term))}</dt><dd>${esc(t("ayuda." + d))}</dd></div>`).join("")}</dl>`),
       seccion("faq", t("ayuda.faq_titulo"), FAQ.map(f => `<details class="ayuda-item faq"><summary>${esc(t("ayuda." + f + "_p"))}</summary><p>${esc(t("ayuda." + f + "_r"))}</p></details>`).join(""))

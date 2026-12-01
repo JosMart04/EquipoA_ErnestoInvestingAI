@@ -76,7 +76,7 @@
     "tema": "Tema",
     "tema_titulo": "Alternar entre tema claro e escuro",
     "accesibilidad": "Acessibilidade",
-    "accesibilidad_titulo": "Central de acessibilidade (Alt+Shift+A)",
+    "accesibilidad_titulo": "Central de acessibilidade (tecla A)",
     "anuncio_modo_profesor": "Agora você vê os dados sintéticos do professor no fechamento de {fecha}.",
     "anuncio_modo_real": "Agora você vê dados reais no fechamento de {fecha}.",
     "anuncio_modo_real_sin": "Modo de dados reais ativado, mas ainda não há dados publicados.",
@@ -139,7 +139,7 @@
     "tour_1_t": "Navegação por blocos",
     "tour_1": "Os módulos estão agrupados em Mercado, Monitoramento, Modelos, Carteira, Operações e Conta. No celular, abra-os com o botão de menu.",
     "tour_2_t": "Busca",
-    "tour_2": "Encontre um ativo, uma página ou uma ação. Abra com Ctrl + K ou com a tecla «/».",
+    "tour_2": "Busque um ativo, uma página ou uma ação. Abra com este botão ou com a tecla B.",
     "tour_3_t": "Modo de dados",
     "tour_3": "O Modo professor usa os dados sintéticos do guia do curso; o Modo real, dados de mercado com sua data de corte.",
     "tour_4_t": "Cada módulo explica sua IA",
@@ -154,7 +154,12 @@
     "enlace_no_copiado": "Não foi possível copiar; o link está na barra de endereços.",
     "notif_borrar": "Apagar a notificação: {texto}",
     "notif_borrar_corto": "Apagar",
-    "notif_borrada": "Notificação apagada."
+    "notif_borrada": "Notificação apagada.",
+    "atajo_ir": "Agora pressione a letra do módulo; por exemplo, D para o painel.",
+    "nada_deshacer": "Não há nada para desfazer.",
+    "atajos_activos": "Os atalhos de uma tecla estão ativos.",
+    "atajos_apagados": "Os atalhos de uma tecla estão desativados.",
+    "atajos_cambiar": "Mudar em Configurações"
   },
   "aviso": {
     "profesor": {
@@ -320,7 +325,7 @@
     "clic_parpadeo": "Piscada longa",
     "clic_boca": "Abrir a boca",
     "ms": "Tempo de permanência em segundos",
-    "atajo_panel": "Alt+Shift+A abre esta central em qualquer página.",
+    "atajo_panel": "A tecla A abre esta central em qualquer página (se os atalhos de uma tecla estiverem ativos).",
     "atajo_esc": "Esc para a câmera e fecha os diálogos.",
     "ayuda_teclado": "Todo o site funciona com Tab, Shift+Tab, Enter, Espaço e as setas; «Pular para o conteúdo» é o primeiro link de cada página.",
     "pausado": "Controle em pausa.",
@@ -487,7 +492,12 @@
     "creada_ejemplo": "De exemplo (arquivo do curso)",
     "disparada_cierre": "segundo o fechamento de {fecha}",
     "tipo_aria": "Tipo do alerta {condicion}",
-    "alerta_editada": "Alerta alterado: {antes} → {ahora}."
+    "alerta_editada": "Alerta alterado: {antes} → {ahora}.",
+    "col_orden": "Ordem",
+    "subir_aria": "Subir {ticker} uma posição",
+    "bajar_aria": "Descer {ticker} uma posição",
+    "arrastrar": "Arraste para mudar a ordem",
+    "movido": "{ticker} passou para a posição {puesto} de {total}."
   },
   "trading": {
     "titulo_pagina": "Negociação simulada · Ernesto Investing AI",
@@ -1010,7 +1020,7 @@
     "panel_activar": "Ativar os comandos de voz",
     "panel_detener": "Parar os comandos de voz",
     "panel_ayuda": "Controle o site falando: «ir para backtesting», «ativo NVDA», «clicar em Negociação», «ler resumo».",
-    "atajo": "Alt+Shift+V ativa ou para os comandos de voz.",
+    "atajo": "A tecla V ativa ou desativa os comandos de voz (se os atalhos de uma tecla estiverem ativos).",
     "ok_ir": "Abrindo {modulo}",
     "ok_siguiente": "Próximo",
     "ok_anterior": "Anterior",
@@ -1350,7 +1360,13 @@
     "col_caracteres": "Caracteres",
     "anuncio_zona": "Fuso horário: {zona}",
     "anuncio_colores": "Cores de alta e baixa atualizadas",
-    "anuncio_numeros": "Algarismos atualizados"
+    "anuncio_numeros": "Algarismos atualizados",
+    "teclado_titulo": "Teclado",
+    "teclado_ayuda": "Atalhos de uma tecla para ir mais rápido. Não usam Ctrl nem Alt, então não conflitam com os do navegador, e não agem enquanto você digita em um campo.",
+    "atajos": "Usar atalhos de uma tecla",
+    "ver_atajos": "Ver todos os atalhos",
+    "anuncio_atajos_on": "Atalhos de uma tecla ativados.",
+    "anuncio_atajos_off": "Atalhos de uma tecla desativados."
   },
   "activo": {
     "titulo_pagina": "Detalhe do ativo · Ernesto Investing AI",
@@ -1497,7 +1513,7 @@
     "sin_resultados": "Nenhum resultado na ajuda.",
     "inicio_titulo": "Primeiros passos",
     "inicio_1": "Escolha o modo de dados na barra superior: o Modo professor (padrão) usa os dados do guia; o Modo real, dados de mercado.",
-    "inicio_2": "Percorra os módulos pela barra lateral ou busque-os com Ctrl + K.",
+    "inicio_2": "Percorra os módulos pela barra lateral ou busque-os com a tecla B.",
     "inicio_3": "Cada previsão diz SOBE ou DESCE, com sua probabilidade e sua incerteza; nenhuma é uma recomendação.",
     "inicio_4": "Pratique em Negociação simulada: é uma simulação e não movimenta dinheiro real.",
     "modulos_titulo": "O que há em cada página",
@@ -1535,7 +1551,12 @@
     "f5_p": "Como mudo o idioma ou o fuso horário?",
     "f5_r": "Com o seletor de idioma da barra superior ou em Configurações.",
     "f6_p": "Isto é recomendação de investimento?",
-    "f6_r": "Não. É um protótipo educacional: as previsões têm incerteza e não são recomendações."
+    "f6_r": "Não. É um protótipo educacional: as previsões têm incerteza e não são recomendações.",
+    "at_lista": "Ver a lista de atalhos",
+    "at_deshacer": "Desfazer a última ação (remover, apagar, editar ou mover)",
+    "at_ir": "Ir a um módulo: G e depois sua letra (por exemplo, G e D para o painel)",
+    "at_menu": "Abrir o menu de ações do ativo da linha (também com o botão direito, a tecla Menu ou o botão ⋯)",
+    "ir_titulo": "Ir a um módulo com G e uma letra"
   },
   "acerca": {
     "titulo_pagina": "Sobre · Ernesto Investing AI",
@@ -1656,5 +1677,19 @@
     "vacio_aceptadas": "Ao aceitar uma recomendação, o ativo vai para sua watchlist e você pode levá-lo ao Trading.",
     "vacio_titulo_descartadas": "Você não descartou nenhuma",
     "vacio_descartadas": "O que você descartar fica aqui e pode ser recuperado."
+  },
+  "menu": {
+    "titulo": "Ações para {ticker}",
+    "abrir": "Mais ações para {ticker}",
+    "detalle": "Ver o detalhe de {ticker}",
+    "comparar": "Comparar {ticker}",
+    "clasificacion": "Ver a classificação de {ticker}",
+    "regresion": "Ver a regressão de {ticker}",
+    "recomendacion": "Ver a recomendação de {ticker}",
+    "operar": "Negociar {ticker} no Trading",
+    "watch_agregar": "Adicionar {ticker} à watchlist",
+    "watch_quitar": "Remover {ticker} da watchlist",
+    "watch_agregado": "{ticker} adicionado à sua watchlist.",
+    "watch_quitado": "{ticker} removido da sua watchlist."
   }
 }
