@@ -82,3 +82,20 @@ Mismo método, equipo y red; 3 repeticiones por página y ancho, mediana.
    pie empieza fuera de la vista), la barra de desplazamiento tiene su espacio reservado (`scrollbar-gutter`) y la
    franja del recorrido es un aviso flotante;
 5. objetivos de 24 px: casillas y radios de 1,5 rem y enlaces de tabla que no se parten letra a letra.
+
+## Final: la versión entregada (T-121 a T-127)
+
+Misma medición después de todo W14 (rutas, vigilancia, Recomendaciones, aceleradores, glosario y PWA), con las
+**17 páginas** de la barra lateral (se sumó Recomendaciones). Perfil local, 3 repeticiones, mediana.
+
+| Perfil | Ancho | CLS mediano | Páginas con CLS ≤ 0,10 | LCP mediano | LCP máximo | Objetivos < 24 px (máx.) | Con manifiesto |
+|---|---|---|---|---|---|---|---|
+| local | 1366 px | **0,000** | **17 de 17** | 428 ms | 1940 ms | **0** | 17 de 17 |
+| local | 390 px | **0,000** | **17 de 17** | 396 ms | 1528 ms | **0** | 17 de 17 |
+
+- **CLS 0** en las 17 páginas y en cada repetición: la meta de la Spec (≤ 0,10 en las tres peores) se cumple con margen.
+- **LCP ≤ 2,5 s** en todas; las más lentas esperan un gráfico de ECharts: regresion a 1366 px (1940 ms), optimizador a 1366 px (1572 ms), regresion a 390 px (1528 ms).
+- **PWA detectada:** manifiesto en todas las páginas y service worker registrado (columnas `manifest` y `sw`).
+- **axe:** sin violaciones; **errores JS:** 0; **desborde:** 0 a 360, 768 y 1366 px.
+- El análisis completo, con figuras por página y la comparación con la auditoría del docente, está en el notebook
+  ejecutado [`notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb`](../../notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb).

@@ -981,3 +981,15 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Escritorio:** se cubre con la PWA instalable; no se usa Electron (D-27: sin compilación ni frameworks).
 - **Archivos / PR:** rama `cc/T-127-pwa`.
 - **Contrato:** sin cambios
+
+### MSG-20261201-1700 · CC · INFO
+- **Asunto:** Entregables finales de la Semana 14 (T-128)
+- **G.7.6 UML:** clases (en `docs/modelo-conceptual/`), componentes, dos secuencias (cambiar de activo con Atrás; orden simulada), actividades (recomendación) y casos de uso, en `.puml` y `.png`. Se renderizan con `plantuml.jar` 1.2026.10 del release oficial (tamaño verificado) y el motor `smetana` (no hay Graphviz).
+- **G.7.3 CSV y G.5.3 medición final:** versión «final» con las 17 páginas: CLS 0 en todas y en cada repetición, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones, manifiesto y service worker detectados.
+- **G.7.5 notebook:** `notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb`, ejecutado en un venv temporal (pandas 3.1, matplotlib 3.11, nbclient), con 4 figuras en `notebooks/figuras/` y conclusiones calculadas de los CSV.
+- **G.7.2 documento final y G.7.7 checklist:** `docs/informe/S14_EquipoA_Documento_Final.{docx,pdf}` (12 páginas, 15 figuras) y `S14_EquipoA_Checklist_Ajuste_Final.{docx,pdf}`. Se generan desde el repositorio (`tools/informe/generar_final.cjs` + `unir_final.ps1`, con la carátula del curso); las cifras salen de los CSV y JSON.
+- **Capturas antes/después:** `docs/capturas/w14/` (`tools/capturas_w14.mjs`, hora fija y perfil limpio).
+- **G.7.4 y G.7.9:** `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`; D-28 registra el límite de 30 min de la CI.
+- **Falta (equipo):** el video de 3 minutos.
+- **Archivos / PR:** rama `cc/T-128-entregables` (basada en T-127).
+- **Contrato:** sin cambios
