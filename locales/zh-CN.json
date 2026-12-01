@@ -1659,5 +1659,23 @@
     "watch_quitar": "将 {ticker} 移出自选列表",
     "watch_agregado": "已将 {ticker} 加入自选列表。",
     "watch_quitado": "已将 {ticker} 移出自选列表。"
+  },
+  "pwa": {
+    "titulo": "安装应用",
+    "sin_conexion": "已离线。",
+    "sin_conexion_fecha": "数据可能已过时：截至 {fecha} 收盘。",
+    "sin_conexion_sin_fecha": "数据可能已过时。",
+    "con_conexion": "已恢复连接。",
+    "nueva_version": "网站有新版本。",
+    "actualizar": "更新",
+    "instalada_ok": "应用已安装。可从桌面或主屏幕打开。",
+    "ya_instalada": "你已在使用已安装的应用。",
+    "instalar_texto": "Ernesto Investing AI 可以作为应用安装：在独立窗口中打开，带有快捷方式，离线时使用最近保存的数据。",
+    "instalar": "安装 Ernesto Investing AI",
+    "como_escritorio": "在电脑版 Chrome 或 Edge 中：地址栏的安装图标，或菜单 → 安装。",
+    "como_android": "在 Android（Chrome）上：菜单 ⋮ → 安装应用或添加到主屏幕。",
+    "como_ios": "在 iPhone 或 iPad（Safari）上：分享 → 添加到主屏幕。",
+    "sin_conexion_explica": "离线时会打开最近保存的内容，并有横幅说明数据日期。不会保存摄像头模型。",
+    "instalar_cancelado": "未安装应用。"
   }
 }

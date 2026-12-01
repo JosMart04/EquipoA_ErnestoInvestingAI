@@ -1723,5 +1723,23 @@
     "watch_quitar": "הסרת {ticker} מרשימת המעקב",
     "watch_agregado": "{ticker} נוסף לרשימת המעקב.",
     "watch_quitado": "{ticker} הוסר מרשימת המעקב."
+  },
+  "pwa": {
+    "titulo": "התקנת האפליקציה",
+    "sin_conexion": "אין חיבור.",
+    "sin_conexion_fecha": "ייתכן שהנתונים לא עדכניים: הם מהנעילה של {fecha}.",
+    "sin_conexion_sin_fecha": "ייתכן שהנתונים לא עדכניים.",
+    "con_conexion": "החיבור חזר.",
+    "nueva_version": "יש גרסה חדשה של האתר.",
+    "actualizar": "עדכון",
+    "instalada_ok": "האפליקציה הותקנה. פתחו אותה משולחן העבודה או ממסך הבית.",
+    "ya_instalada": "את/ה כבר משתמש/ת באפליקציה המותקנת.",
+    "instalar_texto": "אפשר להתקין את Ernesto Investing AI כאפליקציה: היא נפתחת בחלון משלה, יש לה קיצורי דרך והיא פועלת בלי חיבור עם הנתונים האחרונים שנשמרו.",
+    "instalar": "התקנת Ernesto Investing AI",
+    "como_escritorio": "ב־Chrome או Edge במחשב: סמל ההתקנה בשורת הכתובת, או התפריט ← התקנה.",
+    "como_android": "ב־Android (Chrome): תפריט ⋮ ← התקנת אפליקציה או הוספה למסך הבית.",
+    "como_ios": "ב־iPhone או iPad (Safari): שיתוף ← הוספה למסך הבית.",
+    "sin_conexion_explica": "בלי חיבור נפתח מה שנשמר לאחרונה ופס מציין מאיזה תאריך הנתונים. מודלי המצלמה לא נשמרים.",
+    "instalar_cancelado": "האפליקציה לא הותקנה."
   }
 }

@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-11-29 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-126-modelo-conceptual` (versión final W14: modelo conceptual y glosario)
+- Rama / último commit: `cc/T-127-pwa` (versión final W14: PWA)
 
 ## Hecho (con evidencia)
 
@@ -86,7 +86,8 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **T-123** (PR #55): `EIA.ui.deshacer` (aviso con botón, `EIA.deshacerUltimo` para la tecla z de T-125), alertas editables, borrar notificaciones, franja «SIMULACIÓN» (`franjaSimulacion` en la cabecera de trading, ordenes y leaderboard) y «Dónde se guardan tus datos» (`js/lib/almacen.js` + `EIA.ui.datosLocales`).
   - **T-124** (PR #56): bloque nuevo entre Modelos y Cartera. La regla vive en `js/recomendaciones.js` (`senales`, `recomendar`, `umbralesPerfil`, `modeloVista`); el horizonte se lee de `06.fechas_pronostico`.
   - **T-125** (PR #57): `atajoDeUnaTecla` en el manejador global de teclado, `EIA.ATAJOS`/`EIA.IR_A`/`EIA.mostrarAtajos`, `EIA.ui.menuActivo` (y `menuActivo` en la configuración de `EIA.ui.tabla`), reordenar en `js/watchlist.js`. Un elemento con teclas propias lleva `data-teclas-propias` para que los atajos no actúen ahí.
-  - **T-126** está en revisión en `cc/T-126-modelo-conceptual`: `docs/modelo-conceptual/` y glosario aplicado. Un rótulo nuevo se elige del glosario; `tests/unit/glosario.test.mjs` vigila los prohibidos en es-PE, en-US y el HTML.
+  - **T-126** (PR #58): `docs/modelo-conceptual/` y glosario aplicado. Un rótulo nuevo se elige del glosario; `tests/unit/glosario.test.mjs` vigila los prohibidos en es-PE, en-US y el HTML.
+  - **T-127** está en revisión en `cc/T-127-pwa`. Al agregar una página o un módulo JS, súmalo a las listas de `sw.js` (`tests/unit/pwa.test.mjs` lo exige) y sube `VERSION`. La suite E2E bloquea el service worker (`serviceWorkers: 'block'`) salvo `tests/e2e/pwa.spec.mjs`.
   - **CI:** la E2E de `qa.yml` tiene ahora un límite de 30 min (aprobado por Josué el 30-nov; antes 15 min, que la suite de W14 ya superaba).
   - Faltan, en orden: **T-123** Vigilancia y Cuenta; **T-124** Recomendaciones; **T-125** aceleradores; **T-126** modelo conceptual y glosario; **T-127** PWA; **T-128** entregables.
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08). El plan está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.

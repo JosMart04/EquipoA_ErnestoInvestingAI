@@ -1659,5 +1659,23 @@
     "watch_quitar": "{ticker}을(를) 관심 목록에서 빼기",
     "watch_agregado": "{ticker}을(를) 관심 목록에 추가했습니다.",
     "watch_quitado": "{ticker}을(를) 관심 목록에서 뺐습니다."
+  },
+  "pwa": {
+    "titulo": "앱 설치",
+    "sin_conexion": "오프라인입니다.",
+    "sin_conexion_fecha": "데이터가 오래되었을 수 있습니다. {fecha} 종가 기준입니다.",
+    "sin_conexion_sin_fecha": "데이터가 오래되었을 수 있습니다.",
+    "con_conexion": "연결이 복구되었습니다.",
+    "nueva_version": "사이트의 새 버전이 있습니다.",
+    "actualizar": "업데이트",
+    "instalada_ok": "앱을 설치했습니다. 바탕 화면이나 홈 화면에서 여세요.",
+    "ya_instalada": "이미 설치된 앱을 사용하고 있습니다.",
+    "instalar_texto": "Ernesto Investing AI는 앱으로 설치할 수 있습니다. 별도 창에서 열리고 바로 가기가 있으며, 마지막으로 저장한 데이터로 오프라인에서도 작동합니다.",
+    "instalar": "Ernesto Investing AI 설치",
+    "como_escritorio": "컴퓨터의 Chrome이나 Edge: 주소 표시줄의 설치 아이콘 또는 메뉴 → 설치.",
+    "como_android": "Android(Chrome): 메뉴 ⋮ → 앱 설치 또는 홈 화면에 추가.",
+    "como_ios": "iPhone이나 iPad(Safari): 공유 → 홈 화면에 추가.",
+    "sin_conexion_explica": "오프라인에서는 마지막으로 저장한 내용을 열고, 띠 배너로 데이터 날짜를 알려 줍니다. 카메라 모델은 저장하지 않습니다.",
+    "instalar_cancelado": "앱을 설치하지 않았습니다."
   }
 }

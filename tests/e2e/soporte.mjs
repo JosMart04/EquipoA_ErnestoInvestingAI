@@ -48,7 +48,13 @@ export const test = base.extend({
   registro: [async ({ page }, use, testInfo) => {
     const datos = { navegador: page.context().browser().version(), excepciones: [], fallosRed: [], http: [], consola: [] };
     page.on('pageerror', error => datos.excepciones.push(error.message));
-    page.on('requestfailed', request => datos.fallosRed.push({ url: request.url(), error: request.failure()?.errorText }));
+    page.on('requestfailed', request => {
+      const error = request.failure()?.errorText;
+      // El navegador pide el ícono de la pestaña (PWA, assets/app/*.png) en paralelo y lo cancela si la página recarga o
+      // navega antes de que llegue (net::ERR_ABORTED): no es un recurso fallido del sitio. Cualquier otro fallo cuenta.
+      if (error === 'net::ERR_ABORTED' && /\/assets\/app\/[^/?]+\.png$/.test(new URL(request.url()).pathname)) return;
+      datos.fallosRed.push({ url: request.url(), error });
+    });
     page.on('response', response => {
       if (response.status() >= 400) datos.http.push({ url: response.url(), estado: response.status() });
     });

@@ -1691,5 +1691,23 @@
     "watch_quitar": "Remover {ticker} da watchlist",
     "watch_agregado": "{ticker} adicionado à sua watchlist.",
     "watch_quitado": "{ticker} removido da sua watchlist."
+  },
+  "pwa": {
+    "titulo": "Instalar o app",
+    "sin_conexion": "Sem conexão.",
+    "sin_conexion_fecha": "Os dados podem estar desatualizados: são do fechamento de {fecha}.",
+    "sin_conexion_sin_fecha": "Os dados podem estar desatualizados.",
+    "con_conexion": "Conexão restabelecida.",
+    "nueva_version": "Há uma versão nova do site.",
+    "actualizar": "Atualizar",
+    "instalada_ok": "App instalado. Abra-o pela área de trabalho ou pela tela inicial.",
+    "ya_instalada": "Você já está usando o app instalado.",
+    "instalar_texto": "O Ernesto Investing AI pode ser instalado como app: abre em janela própria, tem atalhos e funciona sem conexão com os últimos dados salvos.",
+    "instalar": "Instalar o Ernesto Investing AI",
+    "como_escritorio": "No Chrome ou Edge do computador: o ícone de instalar na barra de endereços, ou menu → Instalar.",
+    "como_android": "No Android (Chrome): menu ⋮ → Instalar app ou Adicionar à tela inicial.",
+    "como_ios": "No iPhone ou iPad (Safari): Compartilhar → Adicionar à Tela de Início.",
+    "sin_conexion_explica": "Sem conexão, abre o último conteúdo salvo e uma faixa diz de que data são os dados. Os modelos da câmera não são salvos.",
+    "instalar_cancelado": "O app não foi instalado."
   }
 }

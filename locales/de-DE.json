@@ -1691,5 +1691,23 @@
     "watch_quitar": "{ticker} von der Watchlist entfernen",
     "watch_agregado": "{ticker} zur Watchlist hinzugefügt.",
     "watch_quitado": "{ticker} von der Watchlist entfernt."
+  },
+  "pwa": {
+    "titulo": "App installieren",
+    "sin_conexion": "Offline.",
+    "sin_conexion_fecha": "Die Daten können veraltet sein: Sie stammen vom Schlusskurs am {fecha}.",
+    "sin_conexion_sin_fecha": "Die Daten können veraltet sein.",
+    "con_conexion": "Wieder online.",
+    "nueva_version": "Eine neue Version der Website ist verfügbar.",
+    "actualizar": "Aktualisieren",
+    "instalada_ok": "App installiert. Öffnen Sie sie vom Desktop oder Startbildschirm.",
+    "ya_instalada": "Sie verwenden bereits die installierte App.",
+    "instalar_texto": "Ernesto Investing AI lässt sich als App installieren: Sie öffnet sich im eigenen Fenster, hat Verknüpfungen und funktioniert offline mit den zuletzt gespeicherten Daten.",
+    "instalar": "Ernesto Investing AI installieren",
+    "como_escritorio": "In Chrome oder Edge am Computer: das Installationssymbol in der Adressleiste oder Menü → Installieren.",
+    "como_android": "Unter Android (Chrome): Menü ⋮ → App installieren oder Zum Startbildschirm hinzufügen.",
+    "como_ios": "Auf iPhone oder iPad (Safari): Teilen → Zum Home-Bildschirm.",
+    "sin_conexion_explica": "Offline öffnet sie das zuletzt Gespeicherte, und ein Streifen sagt, von wann die Daten sind. Die Kameramodelle werden nicht gespeichert.",
+    "instalar_cancelado": "Die App wurde nicht installiert."
   }
 }
