@@ -233,7 +233,7 @@ Watchlist "1" o-- "0..*" Activo
 Recomendacion ..> Watchlist : aceptar agrega
 Alerta "0..*" --> "1" Activo : vigila >
 Alerta "1" --> "0..*" Notificacion : dispara >
-Portafolio --|> Cartera
+Portafolio -up-|> Cartera
 Backtest "1" --> "1" Portafolio
 Backtest "1" --> "1..*" Referencia : compara con >
 CarteraSimulada "1" *-- "0..*" Posicion

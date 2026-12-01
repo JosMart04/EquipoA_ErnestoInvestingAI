@@ -465,3 +465,15 @@ Al retomar tras el límite de uso:
 ```text
 Continua, sigue el plan
 ```
+
+## 2026-12-01 · Claude Code · Claude Opus 5.5
+
+```text
+Continúa, fusiona los PR que faltan
+```
+
+Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?»:
+
+```text
+Revisa y fusiona
+```

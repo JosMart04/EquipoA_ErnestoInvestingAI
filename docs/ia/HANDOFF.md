@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-11-29 (Lima)
+- Fecha y hora: 2026-12-01 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-127-pwa` (versión final W14: PWA)
+- Rama / último commit: `cc/T-128-entregables` (versión final W14: entregables)
 
 ## Hecho (con evidencia)
 
@@ -79,33 +79,24 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **T-114** (PR #50): capturas antes/después en `docs/capturas/ui/` (`tools/capturas_ui.mjs`), medición i18n de las 16 páginas en `docs/i18n/`, README, guía de uso (`docs/guia-usuario/uso.md`) y D-26. Con él se cerró la iteración 2.
   - **T-115** (PR #51). Corrige la barra superior, que se distorsionaba con la barra lateral abierta (reporte de Josué con texto al 120 %): «Mercado cerrado» se partía sobre «Datos:» y el avatar quedaba solo en otra fila. Ahora `ajustarBarra` mide y oculta textos por niveles; se agregaron 4 pruebas en `tests/e2e/barra.spec.mjs`.
 - **Versión final W14 (plan aprobado el 29-nov; Spec W14 «completo, coherente y web de verdad», D-27):**
-  - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso. En la guía del Lab 14 midió nuestro CLS: 0,74 / 0,95.
-  - **T-120** (PR #52): `tools/medir_web.mjs` replica su método. «Antes» da CLS mediano 0,684 / 0,764, con 16 de 16 páginas por encima de 0,25.
-  - **T-121** (PR #53): **CLS 0 en las 16 páginas** (1366 y 390 px, perfiles local y lento, 3 repeticiones) y 0 objetivos < 24 px. El shell se monta antes de `<main>` (`montarShellTemprano`), la primera carga oculta con `visibility` (`html.carga-inicial`) y hay huecos reservados. Resultados en `docs/rendimiento/README.md`.
-  - **T-122** (PR #54): `EIA.ruta` en `js/common.js` (pushState para el recurso, replaceState para refinar, `popstate` repinta desde la URL, enfoca el `<h1>` y anuncia el título), estado en la URL en 10 módulos, título por vista, ruta inválida con salida (`EIA.ui.rutaInvalida`), «Copiar enlace» en 8 páginas, `404.html` y `tests/e2e/web.spec.mjs` con los 8 casos del P04. Mapa de rutas en `docs/web/README.md`.
-  - **T-123** (PR #55): `EIA.ui.deshacer` (aviso con botón, `EIA.deshacerUltimo` para la tecla z de T-125), alertas editables, borrar notificaciones, franja «SIMULACIÓN» (`franjaSimulacion` en la cabecera de trading, ordenes y leaderboard) y «Dónde se guardan tus datos» (`js/lib/almacen.js` + `EIA.ui.datosLocales`).
-  - **T-124** (PR #56): bloque nuevo entre Modelos y Cartera. La regla vive en `js/recomendaciones.js` (`senales`, `recomendar`, `umbralesPerfil`, `modeloVista`); el horizonte se lee de `06.fechas_pronostico`.
-  - **T-125** (PR #57): `atajoDeUnaTecla` en el manejador global de teclado, `EIA.ATAJOS`/`EIA.IR_A`/`EIA.mostrarAtajos`, `EIA.ui.menuActivo` (y `menuActivo` en la configuración de `EIA.ui.tabla`), reordenar en `js/watchlist.js`. Un elemento con teclas propias lleva `data-teclas-propias` para que los atajos no actúen ahí.
-  - **T-126** (PR #58): `docs/modelo-conceptual/` y glosario aplicado. Un rótulo nuevo se elige del glosario; `tests/unit/glosario.test.mjs` vigila los prohibidos en es-PE, en-US y el HTML.
-  - **T-127** está en revisión en `cc/T-127-pwa`. Al agregar una página o un módulo JS, súmalo a las listas de `sw.js` (`tests/unit/pwa.test.mjs` lo exige) y sube `VERSION`. La suite E2E bloquea el service worker (`serviceWorkers: 'block'`) salvo `tests/e2e/pwa.spec.mjs`.
-  - **CI:** la E2E de `qa.yml` tiene ahora un límite de 30 min (aprobado por Josué el 30-nov; antes 15 min, que la suite de W14 ya superaba).
-  - Faltan, en orden: **T-123** Vigilancia y Cuenta; **T-124** Recomendaciones; **T-125** aceleradores; **T-126** modelo conceptual y glosario; **T-127** PWA; **T-128** entregables.
-  - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08). El plan está en `C:\Users\JosueMart\.claude\plans\mensaje-para-cc-snazzy-creek.md`.
+  - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso.
+  - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores) y T-126 (PR #58, modelo conceptual y glosario).
+  - **En revisión, en orden:** T-127 (PR #59, PWA) y T-128 (`cc/T-128-entregables`, entregables), que se basa en T-127.
+  - **Medición final** (versión «final», 17 páginas): CLS 0 en todas, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones y PWA detectada (`docs/rendimiento/README.md`).
+  - **Entregables (T-128):** UML en `docs/uml/` y `docs/modelo-conceptual/` (.puml y .png), notebook ejecutado en `notebooks/`, CSV en `docs/rendimiento/` y `docs/web/`, documento final y checklist en `docs/informe/S14_*` (.docx y .pdf), `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`. Falta el video (equipo).
+  - **CI:** la E2E de `qa.yml` tiene un límite de 30 min (D-28).
+  - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08).
 
 ## Siguiente paso exacto
-0. **Versión final W14:**
-   - fusionar T-122 con la CI en verde; seguir con T-123 (Vigilancia con edición y deshacer, «SIMULACIÓN» visible, «Dónde se guardan tus datos»). Un módulo nuevo con estado lo lee con `EIA.ruta.vista(...)`/`EIA.ruta.activo(...)` en cada `pintar` y nunca toca `history` directamente (`tests/unit/ruta.test.mjs`). No reintroducir `display: none` durante la carga ni insertar nada en el flujo después de pintar: `tests/unit/estabilidad.test.mjs` lo vigila;
-   - medir con `node tools/medir_web.mjs --version despues --anexar` (y `--perfil lento`); diagnosticar con `--fuentes`;
-   - si cambia algo visible: `node tools/capturas_ui.mjs <nombre>` (la etiqueta `ui-antes` es la interfaz anterior) y, si afecta al informe, `node tools/capturas.mjs <nombre>`;
-   - `tools/i18n/medir_i18n.mjs` (versión B) ya mide por defecto todas las páginas de `PAGINAS_NAV`;
-   - cada cambio de textos trae sus claves en los 13 idiomas (`node tools/i18n/fusionar.mjs <lote.json>`).
-
-   El experimento 13.3 con personas y la revisión de los borradores por hablantes son tareas del equipo. Para repetir la medición i18n o el notebook, sigue `docs/i18n/README.md`; el notebook necesita pandas y matplotlib, que no están instalados en el sistema (usa un venv).
-1. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
-2. **Informe aprobado por Josué (18-nov).** Si cambia algo del sitio o de las cifras antes de la entrega, se editan los textos en `tools/informe/generar_informe.cjs` y se regenera (ver «Cómo probar»). No editar el PDF a mano.
-3. **Pendientes humanos** (Josué ya comprobó el 18-nov que el archivo de Figma Make se abre sin iniciar sesión): pruebas por rol del Anexo A (T-80, incluidos lectores de pantalla); registrar los enlaces en la tabla del curso; video opcional (T-64).
-4. **Congelamiento de funciones** (jue 19, 20:00): desde ahí solo correcciones. Si cambia algo visible, repetir las capturas (`node tools/capturas.mjs <nombre>`) y regenerar el informe.
-5. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32). El Optimizador a 390 px sigue con frentes superpuestos (se elige apagando series o desde la tabla).
+0. **Cerrar W14:** fusionar #59 (T-127) y luego T-128, con la CI en verde y trayendo `main` antes de abrir su PR.
+   - **Si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
+   - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
+   - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
+   - **Regenerar los UML:** `java -jar plantuml.jar -Playout=smetana -tpng -charset UTF-8 docs/uml/*.puml docs/modelo-conceptual/S14_UML_clases.puml`.
+   - **Al agregar una página o un módulo JS:** sumarlo a las listas de `sw.js` y subir su `VERSION`; `tests/unit/pwa.test.mjs` lo exige.
+1. **Pendientes humanos:** el video de 3 minutos (URL, Atrás, móvil, RTL y un acelerador); pruebas con personas si el equipo decide hacerlas (protocolo en `docs/pruebas-personas.md`); revisión de traducciones por hablantes.
+2. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
+3. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32).
 
 ## Cómo se hace un módulo (el ejemplo vivo es `js/clasificacion.js` + `tests/unit/clasificacion.test.mjs`)
 1. HTML mínimo: `<body data-page="<id>">`, un `<h1>`, un `<p class="sub">`, contenedores vacíos con `id`, `js/common.js` y luego `js/<id>.js`. Texto estático con `data-i18n="clave"`. Sin cifras en el HTML.
