@@ -717,3 +717,9 @@ Continua, sigue el plan
 ```text
 Continúa, fusiona los PR que faltan
 ```
+
+Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?»:
+
+```text
+Revisa y fusiona
+```
