@@ -159,7 +159,10 @@
     "nada_deshacer": "Es gibt nichts rückgängig zu machen.",
     "atajos_activos": "Ein-Tasten-Kürzel sind aktiv.",
     "atajos_apagados": "Ein-Tasten-Kürzel sind ausgeschaltet.",
-    "atajos_cambiar": "In den Einstellungen ändern"
+    "atajos_cambiar": "In den Einstellungen ändern",
+    "instalar_app": "App installieren",
+    "instalar_titulo": "Ernesto Investing AI auf diesem Gerät installieren: öffnet sich im eigenen Fenster und funktioniert offline",
+    "menu_instalar": "App installieren"
   },
   "aviso": {
     "profesor": {

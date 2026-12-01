@@ -157,7 +157,10 @@
     "nada_deshacer": "没有可以撤销的操作。",
     "atajos_activos": "单键快捷键已开启。",
     "atajos_apagados": "单键快捷键已关闭。",
-    "atajos_cambiar": "在设置中更改"
+    "atajos_cambiar": "在设置中更改",
+    "instalar_app": "安装应用",
+    "instalar_titulo": "在此设备上安装 Ernesto Investing AI：在独立窗口中打开，离线也能使用",
+    "menu_instalar": "安装应用"
   },
   "aviso": {
     "profesor": {

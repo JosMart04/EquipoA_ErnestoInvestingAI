@@ -72,3 +72,12 @@ test("Núcleo: registro, versión nueva sin recarga forzada, franja «Sin conexi
   assert.match(leer("js", "configuracion.js"), /EIA\.ui\.instalarApp\(\$\("#instalar-app"\)\)/);
   assert.match(leer("js", "ayuda.js"), /EIA\.ui\.instalarApp\(\$\("#ayuda-instalar"\)\)/);
 });
+
+test("«Instalar app» a la vista: botón en la barra superior (solo si el navegador lo ofrece) y entrada fija en el menú de la cuenta", () => {
+  const c = leer("js", "common.js");
+  assert.match(c, /<button id="btn-instalar" type="button" class="ctl-ico btn-instalar"[^>]*\$\{EIA\.pwa && EIA\.pwa\.puedeInstalar\(\) \? "" : " hidden"\}>/);
+  assert.match(c, /id="menu-instalar" class="menu-accion"/);
+  assert.match(c, /else global\.location\.href = "configuracion\.html#h-instalar"/, "sin oferta del navegador, a las instrucciones");
+  assert.match(c, /EIA\.on\("eia:pwa", \(\) => \{ if \(_listo\) pintarShell\(\); \}\)/, "la cabecera se repinta al llegar la oferta");
+});
+

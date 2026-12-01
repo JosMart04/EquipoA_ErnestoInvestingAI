@@ -161,7 +161,10 @@
     "nada_deshacer": "אין מה לבטל.",
     "atajos_activos": "קיצורי מקש יחיד פעילים.",
     "atajos_apagados": "קיצורי מקש יחיד כבויים.",
-    "atajos_cambiar": "לשנות בהגדרות"
+    "atajos_cambiar": "לשנות בהגדרות",
+    "instalar_app": "התקנת האפליקציה",
+    "instalar_titulo": "התקנת Ernesto Investing AI במכשיר הזה: נפתחת בחלון משלה ופועלת בלי חיבור",
+    "menu_instalar": "התקנת האפליקציה"
   },
   "aviso": {
     "profesor": {

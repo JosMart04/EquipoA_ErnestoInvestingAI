@@ -477,3 +477,19 @@ Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?»:
 ```text
 Revisa y fusiona
 ```
+
+Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?» (después de corregir la E2E intermitente del ícono de la pestaña):
+
+```text
+Revisa y fusiona
+```
+
+```text
+Se incorporó lo de PWA?? Donde está el botón que permite realizar la instalación en celular o escritorio?? Esa es la función de un PWA, no?
+```
+
+Respuesta al botón «¿Agrego un botón «Instalar app» visible en la barra superior?»:
+
+```text
+Sí, agrégalo
+```

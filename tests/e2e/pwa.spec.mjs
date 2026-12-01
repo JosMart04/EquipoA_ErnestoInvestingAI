@@ -68,3 +68,34 @@ test('Configuración ofrece instalar la app (o explica cómo) en la sección «I
   await expect(s).toContainText('Compartir');
   await expect(s).toContainText('Instalar');
 });
+
+test('«Instalar app» en la barra superior: aparece cuando el navegador ofrece instalar y abre su diálogo', async ({ page }) => {
+  await cdnLocal(page.context());
+  await page.goto('/index.html');
+  await listo(page);
+  const b = page.locator('#btn-instalar');
+  await expect(b).toBeHidden();
+  // El navegador ofrece instalar: beforeinstallprompt simulado (Playwright no abre el diálogo real de instalación)
+  await page.evaluate(() => {
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = () => { window.__pidioInstalar = true; };
+    e.userChoice = Promise.resolve({ outcome: 'accepted' });
+    window.dispatchEvent(e);
+  });
+  await expect(b).toBeVisible();
+  await expect(b).toHaveAccessibleName(/Instalar app/);
+  await b.click();
+  expect(await page.evaluate(() => window.__pidioInstalar)).toBe(true);
+  await expect(b).toBeHidden();
+});
+
+test('Menú de la cuenta: «Instalar la app» siempre presente; sin oferta del navegador lleva a las instrucciones', async ({ page }) => {
+  await cdnLocal(page.context());
+  await page.goto('/index.html');
+  await listo(page);
+  await page.locator('#btn-cuenta').click();
+  await page.locator('#menu-instalar').click();
+  await expect(page).toHaveURL(/configuracion\.html#h-instalar$/);
+  await listo(page);
+  await expect(page.locator('#instalar-app')).toContainText('Compartir');
+});

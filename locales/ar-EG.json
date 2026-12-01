@@ -167,7 +167,10 @@
     "nada_deshacer": "لا يوجد ما يمكن التراجع عنه.",
     "atajos_activos": "اختصارات المفتاح الواحد مفعّلة.",
     "atajos_apagados": "اختصارات المفتاح الواحد معطّلة.",
-    "atajos_cambiar": "التغيير من الإعدادات"
+    "atajos_cambiar": "التغيير من الإعدادات",
+    "instalar_app": "تثبيت التطبيق",
+    "instalar_titulo": "ثبّت Ernesto Investing AI على هذا الجهاز: يفتح في نافذته الخاصة ويعمل دون اتصال",
+    "menu_instalar": "تثبيت التطبيق"
   },
   "aviso": {
     "profesor": {

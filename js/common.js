@@ -1042,13 +1042,16 @@
     <button id="tema" type="button" class="ctl-ico" aria-pressed="${EIA.tema() === "dark"}" title="${esc(t("shell.tema_titulo"))}">${I("tema")}<span class="ctl-txt">${esc(t("shell.tema"))}</span></button>
     <button id="btn-a11y" type="button" class="ctl-ico" aria-haspopup="dialog" title="${esc(t("shell.accesibilidad_titulo"))}">${I("accesibilidad")}<span class="ctl-txt">${esc(t("shell.accesibilidad"))}</span></button>
   </div>
+  <!-- «Instalar app» junto a la campana: en el celular cabe en la primera fila (dentro de los controles quedaba solo en una cuarta) -->
+  <button id="btn-instalar" type="button" class="ctl-ico btn-instalar" title="${esc(t("shell.instalar_titulo"))}"${EIA.pwa && EIA.pwa.puedeInstalar() ? "" : " hidden"}>${I("descargar")}<span class="ctl-txt">${esc(t("shell.instalar_app"))}</span></button>
   <div class="notif">${plantillaCampana()}</div>
   <div class="cuenta">
       <button id="btn-cuenta" type="button" aria-expanded="${cuentaAbierta}" aria-controls="menu-cuenta" title="${esc(t("shell.cuenta"))}"><span class="avatar" aria-hidden="true">${ini ? esc(ini) : I("usuario")}</span><span class="sr">${esc(t("shell.cuenta"))}</span>${I("abajo", "ico-chev")}</button>
       <div id="menu-cuenta" class="menu-cuenta"${cuentaAbierta ? "" : " hidden"}>
         ${alias ? `<p class="menu-hola">${esc(t("shell.cuenta_saludo", { alias }))}</p>` : ""}<p class="menu-cab">${esc(t("shell.cuenta_demo"))}</p>
         <ul>${NAVEGACION.find(b => b[0] === "cuenta")[1].map(p => `<li><a href="${p[0]}"${p[2] === document.body.dataset.page ? ' aria-current="page"' : ""}>${I(p[3])}<span>${esc(t(p[1]))}</span></a></li>`).join("")}
-          <li><button type="button" id="menu-tour" class="menu-accion">${I("ayuda")}<span>${esc(t("shell.accion_tour"))}</span></button></li></ul>
+          <li><button type="button" id="menu-tour" class="menu-accion">${I("ayuda")}<span>${esc(t("shell.accion_tour"))}</span></button></li>${
+            EIA.pwa && EIA.pwa.instalada() ? "" : `<li><button type="button" id="menu-instalar" class="menu-accion">${I("descargar")}<span>${esc(t("shell.menu_instalar"))}</span></button></li>`}</ul>
       </div>
   </div>
 </div>${franjaSinConexion()}${franjaSimulacion()}${franjaIdioma()}`;
@@ -1653,6 +1656,8 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       else if (b.id === "btn-notif") alternarNotif();
       else if (b.id === "btn-buscar") EIA.abrirBuscador();
       else if (b.id === "menu-tour") { alternarCuenta(false); EIA.tour.iniciar(); }
+      else if (b.id === "btn-instalar") instalarApp();
+      else if (b.id === "menu-instalar") { alternarCuenta(false); if (EIA.pwa.puedeInstalar()) instalarApp(); else global.location.href = "configuracion.html#h-instalar"; }
       else if (b.id === "notif-leidas") { EIA.notificaciones.marcarLeidas(); const x = $("#btn-notif"); if (x) x.focus(); }
       else if (b.dataset.borrarNotif != null) borrarNotif(Number(b.dataset.borrarNotif));
     });
@@ -2584,8 +2589,17 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   /** El navegador puede ofrecer instalar la app antes de que termine el arranque: se escucha desde que carga el script. */
   function escucharInstalacion() {
     if (!hayDOM) return;
+    EIA.on("eia:pwa", () => { if (_listo) pintarShell(); });
     global.addEventListener("beforeinstallprompt", e => { e.preventDefault(); _instalar = e; EIA.emit("eia:pwa", { instalable: true }); });
     global.addEventListener("appinstalled", () => { _instalar = null; EIA.emit("eia:pwa", { instalada: true }); EIA.ui.notificar(EIA.t("pwa.instalada_ok"), "ok"); });
+  }
+  /** «Instalar app» de la barra superior y del menú de la cuenta: abre el diálogo del navegador y, si la persona no
+      instala, lo anuncia; después se repinta la cabecera (el botón se va: el navegador solo lo ofrece una vez). */
+  async function instalarApp() {
+    const ok = await EIA.pwa.instalar();
+    if (!ok) EIA.ui.anunciar(EIA.t("pwa.instalar_cancelado"));
+    pintarShell();
+    const vuelta = $("#btn-cuenta"); if (vuelta && !ok) vuelta.focus();
   }
   /** Aviso con botón «Actualizar» (no se recarga sola: la persona decide cuándo, para no perder lo que está haciendo). */
   function ofrecerVersionNueva(w) {
