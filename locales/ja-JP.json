@@ -157,7 +157,10 @@
     "nada_deshacer": "元に戻す操作はありません。",
     "atajos_activos": "ワンキーのショートカットは有効です。",
     "atajos_apagados": "ワンキーのショートカットは無効です。",
-    "atajos_cambiar": "設定で変更"
+    "atajos_cambiar": "設定で変更",
+    "instalar_app": "アプリをインストール",
+    "instalar_titulo": "この端末に Ernesto Investing AI をインストール：専用のウィンドウで開き、オフラインでも動きます",
+    "menu_instalar": "アプリをインストール"
   },
   "aviso": {
     "profesor": {

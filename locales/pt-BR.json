@@ -159,7 +159,10 @@
     "nada_deshacer": "Não há nada para desfazer.",
     "atajos_activos": "Os atalhos de uma tecla estão ativos.",
     "atajos_apagados": "Os atalhos de uma tecla estão desativados.",
-    "atajos_cambiar": "Mudar em Configurações"
+    "atajos_cambiar": "Mudar em Configurações",
+    "instalar_app": "Instalar app",
+    "instalar_titulo": "Instalar o Ernesto Investing AI neste dispositivo: abre em janela própria e funciona sem conexão",
+    "menu_instalar": "Instalar o app"
   },
   "aviso": {
     "profesor": {

@@ -159,7 +159,10 @@
     "nada_deshacer": "पूर्ववत करने के लिए कुछ नहीं है।",
     "atajos_activos": "एक-कुंजी शॉर्टकट चालू हैं।",
     "atajos_apagados": "एक-कुंजी शॉर्टकट बंद हैं।",
-    "atajos_cambiar": "सेटिंग्स में बदलें"
+    "atajos_cambiar": "सेटिंग्स में बदलें",
+    "instalar_app": "ऐप इंस्टॉल करें",
+    "instalar_titulo": "इस डिवाइस पर Ernesto Investing AI इंस्टॉल करें: यह अपनी विंडो में खुलता है और बिना इंटरनेट के चलता है",
+    "menu_instalar": "ऐप इंस्टॉल करें"
   },
   "aviso": {
     "profesor": {

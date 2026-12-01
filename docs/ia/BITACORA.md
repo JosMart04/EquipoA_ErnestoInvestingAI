@@ -993,3 +993,15 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Falta (equipo):** el video de 3 minutos.
 - **Archivos / PR:** rama `cc/T-128-entregables` (basada en T-127).
 - **Contrato:** sin cambios
+
+### MSG-20261201-1800 · CC · INFO
+- **Asunto:** Versión final W14 en `main` y publicada; botón «Instalar app» a la vista (T-129)
+- **W14 cerrada:** PR #52 a #60 fusionados con la CI en verde. La E2E de #59 falló una vez (1 de 370) porque el navegador cancela la petición del ícono de la pestaña al recargar; `tests/e2e/soporte.mjs` ya no cuenta esa cancelación como recurso fallido.
+- **Comprobado en el sitio publicado:**
+  - el service worker se registra con el alcance del repositorio;
+  - Edge no reporta errores de instalación (con un perfil normal);
+  - Recomendaciones y la 404 en una ruta profunda funcionan.
+- **Pedido de Josué:** el botón de instalar estaba solo en Configuración y Ayuda. T-129 lo pone en la barra superior (visible cuando el navegador ofrece instalar) y agrega «Instalar la app» al menú de la cuenta (siempre presente; en iPhone lleva a las instrucciones).
+- **Falta (equipo):** el video de 3 minutos.
+- **Archivos / PR:** rama `cc/T-129-instalar-visible`.
+- **Contrato:** sin cambios

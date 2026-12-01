@@ -157,7 +157,10 @@
     "nada_deshacer": "실행 취소할 작업이 없습니다.",
     "atajos_activos": "단일 키 단축키가 켜져 있습니다.",
     "atajos_apagados": "단일 키 단축키가 꺼져 있습니다.",
-    "atajos_cambiar": "설정에서 변경"
+    "atajos_cambiar": "설정에서 변경",
+    "instalar_app": "앱 설치",
+    "instalar_titulo": "이 기기에 Ernesto Investing AI 설치: 별도 창에서 열리고 오프라인에서도 작동합니다",
+    "menu_instalar": "앱 설치"
   },
   "aviso": {
     "profesor": {

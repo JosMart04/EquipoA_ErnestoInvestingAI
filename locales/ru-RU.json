@@ -163,7 +163,10 @@
     "nada_deshacer": "Нечего отменять.",
     "atajos_activos": "Однокнопочные сочетания включены.",
     "atajos_apagados": "Однокнопочные сочетания выключены.",
-    "atajos_cambiar": "Изменить в настройках"
+    "atajos_cambiar": "Изменить в настройках",
+    "instalar_app": "Установить",
+    "instalar_titulo": "Установить Ernesto Investing AI на это устройство: открывается в отдельном окне и работает без сети",
+    "menu_instalar": "Установить приложение"
   },
   "aviso": {
     "profesor": {

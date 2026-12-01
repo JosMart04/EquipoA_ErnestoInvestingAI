@@ -159,7 +159,10 @@
     "nada_deshacer": "Il n’y a rien à annuler.",
     "atajos_activos": "Les raccourcis à une touche sont activés.",
     "atajos_apagados": "Les raccourcis à une touche sont désactivés.",
-    "atajos_cambiar": "Modifier dans les Paramètres"
+    "atajos_cambiar": "Modifier dans les Paramètres",
+    "instalar_app": "Installer l’app",
+    "instalar_titulo": "Installer Ernesto Investing AI sur cet appareil : elle s’ouvre dans sa propre fenêtre et fonctionne hors ligne",
+    "menu_instalar": "Installer l’application"
   },
   "aviso": {
     "profesor": {

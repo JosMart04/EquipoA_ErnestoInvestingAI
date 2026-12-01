@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-01 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-128-entregables` (versión final W14: entregables)
+- Rama / último commit: `cc/T-129-instalar-visible` (botón «Instalar app» a la vista)
 
 ## Hecho (con evidencia)
 
@@ -80,15 +80,15 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **T-115** (PR #51). Corrige la barra superior, que se distorsionaba con la barra lateral abierta (reporte de Josué con texto al 120 %): «Mercado cerrado» se partía sobre «Datos:» y el avatar quedaba solo en otra fila. Ahora `ajustarBarra` mide y oculta textos por niveles; se agregaron 4 pruebas en `tests/e2e/barra.spec.mjs`.
 - **Versión final W14 (plan aprobado el 29-nov; Spec W14 «completo, coherente y web de verdad», D-27):**
   - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso.
-  - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores) y T-126 (PR #58, modelo conceptual y glosario).
-  - **En revisión, en orden:** T-127 (PR #59, PWA) y T-128 (`cc/T-128-entregables`, entregables), que se basa en T-127.
+  - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores), T-126 (PR #58, modelo conceptual y glosario), T-127 (PR #59, PWA) y T-128 (PR #60, entregables). **W14 cerrada** salvo el video (equipo).
+  - **En revisión:** T-129 (`cc/T-129-instalar-visible`): el botón «Instalar app» pasa a la barra superior (aparece cuando el navegador ofrece instalar) y el menú de la cuenta tiene siempre «Instalar la app».
   - **Medición final** (versión «final», 17 páginas): CLS 0 en todas, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones y PWA detectada (`docs/rendimiento/README.md`).
   - **Entregables (T-128):** UML en `docs/uml/` y `docs/modelo-conceptual/` (.puml y .png), notebook ejecutado en `notebooks/`, CSV en `docs/rendimiento/` y `docs/web/`, documento final y checklist en `docs/informe/S14_*` (.docx y .pdf), `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`. Falta el video (equipo).
   - **CI:** la E2E de `qa.yml` tiene un límite de 30 min (D-28).
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08).
 
 ## Siguiente paso exacto
-0. **Cerrar W14:** fusionar #59 (T-127) y luego T-128, con la CI en verde y trayendo `main` antes de abrir su PR.
+0. **Fusionar T-129** con la CI en verde. W14 ya está en `main` y publicada.
    - **Si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
    - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).

@@ -151,7 +151,10 @@
     "nada_deshacer": "There is nothing to undo.",
     "atajos_activos": "Single-key shortcuts are on.",
     "atajos_apagados": "Single-key shortcuts are off.",
-    "atajos_cambiar": "Change in Settings"
+    "atajos_cambiar": "Change in Settings",
+    "instalar_app": "Install app",
+    "instalar_titulo": "Install Ernesto Investing AI on this device: it opens in its own window and works offline",
+    "menu_instalar": "Install the app"
   },
   "aviso": {
     "profesor": {
