@@ -22,6 +22,7 @@ Claude Code (Opus 5.5) planificó y ejecutó, por bloques y con un PR cada uno, 
 - **Aceleradores (T-125), modelo conceptual y glosario (T-126) y PWA (T-127).**
 - **Entregables (T-128):** diagramas UML, notebook, CSV, documento final, checklist y esta declaración.
 - **Traducciones** de los textos nuevos a 12 idiomas, generadas por la IA.
+- **Video de demostración (G.7, entregable 8), a pedido de Rony Grijalva:** Claude Code (Claude Opus 5.5) escribió el guion, grabó el sitio publicado con un navegador automatizado (Playwright con Microsoft Edge), generó la narración con voz sintética (Microsoft Edge TTS, voz `es-PE-CamilaNeural`) y armó dos versiones de 2:51: una con voz y otra sin voz, con subtítulos. Lo que se ve son pantallas reales del sitio; la voz no es de una persona del equipo. El video está en Google Drive (enlace en el README) y el guion en [`docs/video/`](../video/).
 
 ## Qué decidió y revisó el equipo (personas)
 
@@ -31,7 +32,7 @@ Claude Code (Opus 5.5) planificó y ejecutó, por bloques y con un PR cada uno, 
   - que la IA genere todos los entregables menos el video.
   Aprobó también el límite de 30 minutos de la CI.
 - **Revisión:** el equipo revisa los PR antes de fusionarlos. Ninguno se fusionó sin la CI en verde: pruebas unitarias, búsqueda de secretos y E2E con axe.
-- **Lo que queda a cargo del equipo:** el video de 3 minutos (G.7, entregable 8) y la sustentación.
+- **Lo que queda a cargo del equipo:** revisar el video de 3 minutos (G.7, entregable 8) y la sustentación.
 
 ## Cómo se verificó lo que hizo la IA
 
