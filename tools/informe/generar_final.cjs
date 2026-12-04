@@ -52,8 +52,9 @@ const op = o => Object.assign({ __op: true }, o);
 const h1 = t => new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, spacing: { before: 280, after: 120 }, children: [run(t, { size: 30, bold: true, color: GRANATE })] });
 const h2 = t => new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 180, after: 80 }, children: [run(t, { size: 24, bold: true, color: GRANATE })] });
 const vineta = (...partes) => new Paragraph({ numbering: { reference: "vinetas", level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 50, line: 252 },
-  children: partes.map(x => (Array.isArray(x) ? run(x[0], x[1]) : run(x))) });
-const enlace = (t, url) => new ExternalHyperlink({ link: url, children: [run(t, { color: "0B4F9C", underline: {} })] });
+  // Igual que p(): una lista es texto con formato, una cadena es texto y lo demás (un enlace) pasa tal cual
+  children: partes.map(x => (Array.isArray(x) ? run(x[0], x[1]) : typeof x === "string" ? run(x) : x)) });
+const enlace = (t, url, o = {}) => new ExternalHyperlink({ link: url, children: [run(t, Object.assign({ color: "0B4F9C", underline: {} }, o))] });
 const pngDims = b => ({ w: b.readUInt32BE(16), h: b.readUInt32BE(20) });
 let nFig = 0;
 function figura(rel, anchoPx, pie) {
@@ -86,7 +87,8 @@ function tabla(titulo, cab, filas, anchos) {
   const borde = { style: BorderStyle.SINGLE, size: 4, color: "999999" }, bordes = { top: borde, bottom: borde, left: borde, right: borde };
   const celda = (t, i, cabecera) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: bordes,
     shading: cabecera ? { type: ShadingType.CLEAR, color: "auto", fill: "F2E6E7" } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 },
-    children: [new Paragraph({ children: [run(String(t), { size: 18, bold: !!cabecera })] })] });
+    // Una celda puede ser texto o una lista de partes (texto y enlaces)
+    children: [new Paragraph({ children: Array.isArray(t) ? t.map(x => (typeof x === "string" ? run(x, { size: 18 }) : x)) : [run(String(t), { size: 18, bold: !!cabecera })] })] });
   return [new Paragraph({ keepNext: true, spacing: { before: 100, after: 60 }, children: [run(`Tabla ${nTab}. `, { bold: true, size: 18 }), run(titulo, { italics: true, size: 18 })] }),
     new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: w, rows: [new TableRow({ tableHeader: true, children: cab.map((c, i) => celda(c, i, true)) }),
       ...filas.map(f => new TableRow({ children: f.map((c, i) => celda(c, i, false)) }))] }),
@@ -110,6 +112,8 @@ const CASO = { adelante: "Adelante", atras: "Atrás", copiar_enlace: "Copiar enl
 
 /* ── Documento ── */
 const URL_SITIO = "https://josmart04.github.io/EquipoA_ErnestoInvestingAI/", URL_REPO = "https://github.com/JosMart04/EquipoA_ErnestoInvestingAI";
+// Video de 3 minutos (G.7, entregable 8), grabado a pedido de Rony Grijalva (PR #62)
+const URL_VIDEO = "https://drive.google.com/drive/folders/1lRqhANUvznp3mICN_ExrVjgyMNTeDrbO";
 const cuerpo = [
   h1("Resumen"),
   p("Este documento cierra el proyecto Ernesto Investing AI en la Semana 14. La Spec W14 pidió cuatro cosas: completar lo pendiente, cubrir todos los bloques funcionales con calidad pareja, hacer explícito el modelo conceptual y lograr una web que se comporte como web, midiendo antes y después."),
@@ -233,7 +237,7 @@ const filasCheck = [
   ["Web", "URL, Atrás, Adelante, recarga, marcador, enlace compartido", si, `${ent(RUTAS.length)} casos en S14_rutas_probadas`],
   ["PWA", "Manifiesto, íconos, service worker, sin conexión con fecha de corte", si, "pwa.spec.mjs (red cortada)"],
   ["Entregables", "UML (5 tipos), notebook, CSV, documento, checklist, declaración de IA", si, "docs/uml, notebooks, docs/rendimiento, docs/informe, docs/ia"],
-  ["Entregables", "Video de 3 minutos", "Equipo", "A cargo del equipo (fuera del alcance de la IA)"]
+  ["Entregables", "Video de 3 minutos", si, ["Video de 2:51 con voz y sin voz (con subtítulos): ", enlace("Google Drive", URL_VIDEO, { size: 18 })]]
 ];
 nTab = 0; // la checklist es otro documento: su tabla empieza en 1
 const docCheck = new Document({ styles: estilos, sections: [{ properties: { page: pagina }, children: [
