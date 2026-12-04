@@ -24,8 +24,13 @@ rellenan hacia adelante y se registran; un hueco mayor o último cierre
 faltante impide publicar. No se fabrica historia previa a la cotización.
 VIX solo es variable explicativa, no activo invertible.
 
-`diario` genera 01–13 y conserva los cortes existentes. `cortes` y `completo`
-generan también los doce cierres de mes previos, en dos procesos. En esta
+Siempre se publican los doce cierres de mes previos al mes de la última sesión
+(`pipeline/cortes.py`; el validador lo exige en todos los modos). `diario` y
+`cortes` generan 01–13, reutilizan los cortes ya publicados que siguen en esa
+ventana y entrenan solo los que faltan: el primer día hábil de cada mes, el del
+mes que cerró (de 35 a 70 minutos en el runner). `completo` vuelve a entrenar
+los doce, en dos procesos; tarda más de las cuatro horas que permite el
+workflow, así que se corre a mano en una máquina local (T-130). En esta
 versión `diario` reentrena DL con el mismo presupuesto reducido: no reutiliza
 pesos semanales que contaminarían la evaluación externa. Cada resultado por
 algoritmo/corte se guarda en `pipeline/.cache/modelos/`, identificado por
@@ -100,7 +105,8 @@ entrega se revisa mediante PR.
 
 El workflow `actualizar-datos.yml`, autorizado explícitamente el 17-nov-2026,
 se ejecuta de lunes a viernes a las 22:15 UTC (`diario`), domingos a las
-06:00 UTC (`cortes`) y manualmente. Solo corre en main. Valida y conserva el
+06:00 UTC (`cortes`, que completa los cortes que falten) y manualmente. Solo
+corre en main. Valida y conserva el
 artefacto antes de publicar exclusivamente `data_real/**`; nunca fuerza un
 push ni incorpora cambios de otras rutas. Después solicita reconstruir el
 Pages existente para que reciba los datos (GITHUB_TOKEN no inicia el build

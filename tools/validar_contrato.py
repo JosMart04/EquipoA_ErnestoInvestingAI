@@ -127,7 +127,8 @@ def validar_cortes(ruta,ts,historico,meta):
     mensuales={f[:7]:f for f in historico['fechas'] if f[:7]<corte[:7]}
     esperados=list(mensuales.values())[-12:]
     exigir(all(f in mensuales.values() for f in cortes),'Corte no es última sesión de mes')
-    if meta['metodologia']['modo'] in ['completo','cortes']:exigir(cortes==esperados,'Doce cierres mensuales previos')
+    # En todos los modos (T-130): la corrida diaria agrega el corte del mes que cerró en vez de publicar un índice viejo
+    exigir(cortes==esperados,'Doce cierres mensuales previos')
     exigir(len(cortes)==meta['metodologia']['cortes_publicados'],'Número de cortes meta')
     exigir({p.name for p in (ruta/'cortes').iterdir() if p.is_dir()}==set(cortes),'Carpetas de cortes fuera del índice')
     for fecha in cortes:
