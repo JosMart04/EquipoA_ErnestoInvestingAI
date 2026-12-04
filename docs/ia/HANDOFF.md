@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-12-01 (Lima)
+- Fecha y hora: 2026-12-04 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-129-instalar-visible` (botón «Instalar app» a la vista)
+- Rama / último commit: `cc/T-130-corte-mensual` (corte mensual incremental del bot y enlaces del documento final)
 
 ## Hecho (con evidencia)
 
@@ -81,20 +81,25 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - **Versión final W14 (plan aprobado el 29-nov; Spec W14 «completo, coherente y web de verdad», D-27):**
   - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso.
   - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores), T-126 (PR #58, modelo conceptual y glosario), T-127 (PR #59, PWA) y T-128 (PR #60, entregables). **W14 cerrada** salvo el video (equipo).
-  - **En revisión:** T-129 (`cc/T-129-instalar-visible`): el botón «Instalar app» pasa a la barra superior (aparece cuando el navegador ofrece instalar) y el menú de la cuenta tiene siempre «Instalar la app».
+  - **T-129** (PR #61): el botón «Instalar app» está en la barra superior, junto a la campana (aparece cuando el navegador ofrece instalar), y el menú de la cuenta tiene siempre «Instalar la app».
+  - **Video (PR #62, de Rony Grijalva desde un fork):** dos versiones de 2:51 en Google Drive (con voz y sin voz, con subtítulos), guion y verificación de los 9 entregables en `docs/video/`; completa las líneas «Repositorio» y «Sitio publicado» del documento final y la fila del video del checklist. Revisado y con la CI aprobada; secretos y E2E en verde. **Espera a T-130** porque `test_cortes` falla con los datos de `main`.
+  - **En revisión: T-130** (`cc/T-130-corte-mensual`). Desde el 1-dic faltaba el corte del 30-nov: el modo `diario` copiaba los cortes publicados y el del domingo (`cortes`, 12 entrenamientos de 35 a 70 min cada uno) se cancelaba a las 4 h (22 y 29-nov). Ahora `pipeline/cortes.py` decide: se publican siempre los 12 cierres de mes previos, se reutilizan los publicados y se entrena solo el que falta; el validador lo exige en todos los modos. También arregla `vineta()` de `tools/informe/generar_final.cjs`, que convertía los enlaces en texto vacío, y la fila del video del checklist.
   - **Medición final** (versión «final», 17 páginas): CLS 0 en todas, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones y PWA detectada (`docs/rendimiento/README.md`).
   - **Entregables (T-128):** UML en `docs/uml/` y `docs/modelo-conceptual/` (.puml y .png), notebook ejecutado en `notebooks/`, CSV en `docs/rendimiento/` y `docs/web/`, documento final y checklist en `docs/informe/S14_*` (.docx y .pdf), `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`. Falta el video (equipo).
   - **CI:** la E2E de `qa.yml` tiene un límite de 30 min (D-28).
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08).
 
 ## Siguiente paso exacto
-0. **Fusionar T-129** con la CI en verde. W14 ya está en `main` y publicada.
+0. **Cerrar T-130 y el PR #62.**
+   - La CI de T-130 no puede salir en verde antes de que el bot publique el corte del 30-nov (la prueba de cortes y el validador leen `data_real/` de `main`), y el bot solo corre en `main`. Josué decide cómo cerrar ese círculo.
+   - Con T-130 en `main`: `gh workflow run actualizar-datos.yml -f modo=diario` (el modo por defecto del lanzamiento manual es `completo`, que reentrena los 12 y no cabe en 4 h). Debe imprimir `CORTES: 11 reutilizados, 1 por entrenar ['2026-11-30']`.
+   - Con los datos nuevos en `main`: cerrar y reabrir el PR #62 (o `gh pr update-branch 62`) para que la CI use el `main` actual, aprobar la ejecución del fork y fusionar con la CI en verde.
    - **Si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
    - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
    - **Regenerar los UML:** `java -jar plantuml.jar -Playout=smetana -tpng -charset UTF-8 docs/uml/*.puml docs/modelo-conceptual/S14_UML_clases.puml`.
    - **Al agregar una página o un módulo JS:** sumarlo a las listas de `sw.js` y subir su `VERSION`; `tests/unit/pwa.test.mjs` lo exige.
-1. **Pendientes humanos:** el video de 3 minutos (URL, Atrás, móvil, RTL y un acelerador); pruebas con personas si el equipo decide hacerlas (protocolo en `docs/pruebas-personas.md`); revisión de traducciones por hablantes.
+1. **Pendientes humanos:** pruebas con personas si el equipo decide hacerlas (protocolo en `docs/pruebas-personas.md`); revisión de traducciones por hablantes.
 2. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
 3. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32).
 
@@ -118,6 +123,7 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - **T-00** (fila de Josué en el tablero) sigue en «pendiente» aunque el repo y Pages ya existen: no es una fila de CC.
 
 ## Trampas conocidas
+- **Bot de datos reales (T-130):** el lanzamiento manual de `actualizar-datos.yml` usa `completo` por defecto, que reentrena los 12 cortes y no cabe en las 4 h del runner; para completar un corte lanza `-f modo=diario` o `-f modo=cortes`. El primer día hábil de cada mes la corrida diaria tarda más (entrena el corte del mes que cerró). La CI prueba los PR contra `data_real/` de `main`: si el bot publica algo que el validador rechaza, fallan todos los PR.
 - **Comando de pruebas:** `node --test "tests/unit/*.test.mjs"` (con la carpeta sola, Node ≥ 21 falla).
 - **El panel de navegador integrado de Claude, cuando está oculto, no ejecuta `requestAnimationFrame` ni entrega el evento `close` de `<dialog>`.** Por eso `EIA.ui.dialogo` finaliza también tras `submit`, `cancel` y `cerrar()`, y para probar el puntero sin ver el panel sustituí `requestAnimationFrame` por un temporizador dentro de la prueba. En un navegador normal no pasa.
 - **Nunca reescribas con `innerHTML` un nodo que contenga el `<video>` de la cámara:** al salir del documento el navegador lo pausa y el seguimiento se congela (fue el fallo del 17-nov; hay una prueba que vigila `camara.js`).
