@@ -493,3 +493,27 @@ Respuesta al botón «¿Agrego un botón «Instalar app» visible en la barra su
 ```text
 Sí, agrégalo
 ```
+
+Respuesta al botón «¿Fusiono el #61 cuando su CI esté en verde?»:
+
+```text
+Sí, fusiónalo
+```
+
+## 2026-12-04 · Claude Code · Claude Opus 5.5
+
+Con una captura de pantalla adjunta: el texto que otro asistente le dio a Rony Grijalva con los pasos para fusionar el PR #62 (revisarlo, aprobar la CI del fork y pulsar «Merge pull request»).
+
+```text
+Mi compañero creo un pull request y realiza eso.
+```
+
+```text
+Sí, fusiónalo cuando pase, vi que falló, verifica eso o vi mal
+```
+
+Respuesta al botón «¿Arreglo primero el corte mensual del bot y luego fusiono el PR #62?»:
+
+```text
+Sí, arréglalo primero
+```

@@ -19,6 +19,7 @@ from .modelos import entrenar
 from .mercado import ARCHIVOS,pronosticos,mercado,fechas,numeros
 from .optimizador import ejecutar as optimizar,portafolios
 from .backtesting import ejecutar as backtesting
+from .cortes import CONTRATOS_CORTE,cortes_esperados,cortes_publicados,planificar
 from tools.validar_contrato import validar
 
 def escribir(path,obj):
@@ -67,20 +68,21 @@ def ejecutar(salida,corte=None,modo='completo',epocas=3):
         df=datos[t]
         escribir(staging/'precios'/f'{t}.json',{'ticker':t,'desde':str(df.index[0].date()),'fechas':fechas(df.index),**{k:numeros(df[k],0 if k=='v' else 4) for k in ['o','h','l','c','v']}})
     escribir(staging/'cierres_historicos.json',{'fechas':fechas(panel.index),'cierres':{t:numeros(panel[t],8) for t in panel}})
-    if modo=='diario' and (salida/'cortes').exists():shutil.copytree(salida/'cortes',staging/'cortes')
-    cortes=[]
-    if modo in ['completo','cortes']:
-        mensuales=panel.groupby(panel.index.to_period('M')).tail(1).index
-        cortes=[str(f.date()) for f in mensuales if f.to_period('M')<panel.index[-1].to_period('M')][-12:]
-        # Cortes independientes; dos procesos CPU, cuatro hilos por modelo.
-        with ProcessPoolExecutor(max_workers=2) as pool:
-            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in cortes}
+    # Siempre los doce cierres mensuales previos (T-130): se reutilizan los ya publicados y se entrenan solo los que
+    # faltan, de modo que el primer día hábil de cada mes la corrida diaria agrega el corte del mes que cerró.
+    cortes=cortes_esperados(fechas(panel.index))
+    reutilizar,nuevos=planificar(cortes,cortes_publicados(salida/'cortes',ARCHIVOS),modo)
+    for fecha in reutilizar:shutil.copytree(salida/'cortes'/fecha,staging/'cortes'/fecha)
+    print(f'CORTES: {len(reutilizar)} reutilizados, {len(nuevos)} por entrenar {nuevos}',flush=True)
+    if nuevos:
+        # Cortes independientes; hasta dos procesos CPU, cuatro hilos por modelo.
+        with ProcessPoolExecutor(max_workers=min(2,len(nuevos))) as pool:
+            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in nuevos}
             for trabajo in as_completed(trabajos):
                 fecha=trabajos[trabajo];hist,ha=trabajo.result()
-                for n in ['05','06','07','08']:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
+                for n in CONTRATOS_CORTE:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
                 escribir(staging/'cortes'/fecha/'auditoria.json',adjuntar_precios_validacion(ha,panel,fecha))
                 print('CORTE HISTÓRICO LISTO '+fecha,flush=True)
-    elif (staging/'cortes/index.json').exists():cortes=json.loads((staging/'cortes/index.json').read_text())['cortes']
     escribir(staging/'cortes/index.json',{'ultimo':corte,'cortes':cortes})
     reloj=datetime.now(timezone.utc)
     cal,ultimo=corte_cerrado(reloj)

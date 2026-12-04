@@ -1005,3 +1005,13 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Falta (equipo):** el video de 3 minutos.
 - **Archivos / PR:** rama `cc/T-129-instalar-visible`.
 - **Contrato:** sin cambios
+
+### MSG-20261204-1500 · CC · INFO
+- **Asunto:** PR #62 (video, de Rony Grijalva) revisado; la CI falla por un corte mensual que faltaba en `data_real/` (T-130)
+- **PR #62:** solo documentos (9 archivos, sin código, flujos ni `data/`). Los .docx y .pdf cambian exactamente lo que dice su descripción y conservan sus páginas. La carpeta y los dos videos de Drive se abren sin iniciar sesión. Se aprobó la ejecución de la CI del fork: secretos y E2E en verde; `pruebas` falla solo en `test_cortes`.
+- **Causa:** desde el 1-dic `cortes/index.json` debía terminar en el 2026-11-30 y seguía en el 2026-10-30. El modo `diario` copia los cortes; el del domingo (`cortes`) reentrena los 12 y se canceló a las 4 h el 22 y el 29-nov (6 cortes en 4 h). El validador solo exigía los 12 cierres en `completo` y `cortes`, así que el bot publicó un índice que `test_cortes` rechaza. `main` falla igual.
+- **T-130:** `pipeline/cortes.py` (regla única y plan: reutilizar los publicados y entrenar solo los que faltan), 6 pruebas en `pipeline/tests/test_cortes_mensuales.py`, validador estricto en todos los modos (D-29). Con los datos de hoy: 11 reutilizados y 1 por entrenar (2026-11-30).
+- **Hallazgo de Rony:** las líneas «Repositorio» y «Sitio publicado» del documento final salían vacías porque `vineta()` pasaba los enlaces por `run()`. Corregido en el generador, junto con la fila del video del checklist; no se regeneran los binarios (los trae el PR #62).
+- **Fallo aparte del bot (3-dic):** Yahoo entregó OHLC incoherente de EPU; la corrida del 4-dic se recuperó sola.
+- **Archivos / PR:** rama `cc/T-130-corte-mensual`.
+- **Contrato:** sin cambios de esquema; el validador aplica en todos los modos la regla que ya exigía `tests/datos/test_cortes.py`.
