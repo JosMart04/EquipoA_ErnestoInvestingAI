@@ -13,9 +13,9 @@ const { EIA, NAVEGACION } = comun;
 const es = aplanar(leerJSON("locales", "es-PE.json"));
 const existe = k => k in es || (k + "#other") in es;
 
-test("el bloque Cuenta lleva Perfil, Configuración, Ayuda y Acerca de, en ese orden", () => {
+test("el bloque Cuenta lleva Perfil, Configuración, Ayuda, Acerca de y Cómo funciona, en ese orden", () => {
   const cuenta = NAVEGACION.find(b => b[0] === "cuenta")[1];
-  assert.deepEqual(cuenta.map(p => p[0]), ["perfil.html", "configuracion.html", "ayuda.html", "acerca.html"]);
+  assert.deepEqual(cuenta.map(p => p[0]), ["perfil.html", "configuracion.html", "ayuda.html", "acerca.html", "como-funciona.html"]);
 });
 
 test("perfil de riesgo: cinco respuestas de 1 a 3 puntos y tres niveles, con los umbrales en sus bordes", () => {
@@ -146,7 +146,7 @@ test("voz: las páginas nuevas se abren por su nombre y «buscar …» abre el b
   assert.deepEqual(di("go to settings", EN), { accion: "ir", modulo: "configuracion" });
   assert.deepEqual(di("open order history", EN), { accion: "ir", modulo: "ordenes" });
   assert.deepEqual(di("search for regression", EN), { accion: "buscar", texto: "regression" });
-  for (const m of ["activo", "comparador", "ordenes", "perfil", "configuracion", "ayuda", "acerca"]) assert.ok(V.MODULOS.includes(m), "voz sin el módulo " + m);
+  for (const m of ["activo", "comparador", "ordenes", "perfil", "configuracion", "ayuda", "acerca", "como"]) assert.ok(V.MODULOS.includes(m), "voz sin el módulo " + m);
 });
 
 test("voz: gana el nombre de módulo más largo («注文履歴» es el historial aunque «注文» sea Trading)", () => {

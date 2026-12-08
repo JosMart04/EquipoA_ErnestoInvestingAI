@@ -12,7 +12,11 @@ export const paginas = [
   'regresion', 'optimizador', 'portafolios', 'backtesting',
 ];
 /** Páginas de soporte, de la iteración 2 (Spec W13 G.4) y de la versión final (W14): también pasan axe. */
-export const paginasSoporte = ['configuracion', 'activo', 'comparador', 'ordenes', 'perfil', 'ayuda', 'acerca', 'recomendaciones'];
+export const paginasSoporte = ['configuracion', 'activo', 'comparador', 'ordenes', 'perfil', 'ayuda', 'acerca', 'recomendaciones', 'como-funciona'];
+/** Respuesta simulada de la API pública de GitHub («Cómo funciona», T-134): las pruebas no dependen de la red ni del límite
+    de consultas. tests/e2e/como-funciona.spec.mjs la cambia para probar los demás estados. */
+export const ejecucionSimulada = { total_count: 1, workflow_runs: [{ status: 'completed', conclusion: 'success', event: 'schedule',
+  created_at: '2026-12-04T22:15:00Z', run_started_at: '2026-12-04T22:15:05Z', html_url: 'https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/actions/runs/1' }] };
 
 export async function faltaArchivo(nombre) {
   try { await access(path.join(raiz, 'data_real', nombre)); return false; }
@@ -43,6 +47,7 @@ export const test = base.extend({
         headers: { 'access-control-allow-origin': '*' },
       });
     });
+    await page.route('https://api.github.com/**', route => route.fulfill({ json: ejecucionSimulada }));
     await use(page);
   },
   registro: [async ({ page }, use, testInfo) => {

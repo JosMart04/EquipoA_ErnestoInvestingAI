@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="como.titulo_pagina">Cómo funciona · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="como-funciona.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="como-funciona.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="como-funciona.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="como-funciona.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="como-funciona.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="como-funciona.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="como-funciona.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="como-funciona.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="como-funciona.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="como-funciona.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="como-funciona.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="como-funciona.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="como-funciona.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="como-funciona.html">
+</head>
+<body data-page="como">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="como.titulo">Cómo funciona</h1>
+<p class="sub" data-i18n="como.sub">De dónde salen los datos, quién los calcula y cómo llegan a tu pantalla.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<!-- Módulo nuevo del proyecto final (T-134). Análisis de tareas y prototipo: docs/prototipos/S15_como_funciona/ -->
+<section class="card" aria-labelledby="h-flujo">
+  <h2 id="h-flujo" data-i18n="como.flujo_titulo">El recorrido de los datos</h2>
+  <p class="mut" data-i18n="como.flujo_ayuda">GitHub Actions calcula, GitHub Pages publica y tu navegador lee los JSON. No hay un servidor propio.</p>
+  <ol id="flujo" class="flujo cf-reserva reserva" role="list"></ol><!-- role="list": Safari quita la semántica a las listas sin viñetas -->
+</section>
+<section class="card" aria-labelledby="h-frescura">
+  <h2 id="h-frescura" data-i18n="como.frescura_titulo">Qué tan recientes son los datos</h2>
+  <div id="frescura" class="cf-modos cf-reserva reserva"></div>
+</section>
+<section class="card" aria-labelledby="h-donde">
+  <h2 id="h-donde" data-i18n="como.donde_titulo">Qué se ejecuta dónde</h2>
+  <div id="donde" class="cf-reserva reserva"></div>
+</section>
+<section class="card" aria-labelledby="h-cortes">
+  <h2 id="h-cortes" data-i18n="como.cortes_titulo">Cortes mensuales</h2>
+  <div id="cortes" class="cf-reserva reserva"></div>
+</section>
+<section class="card" aria-labelledby="h-fuente">
+  <h2 id="h-fuente" data-i18n="como.fuente_titulo">Ve a la fuente</h2>
+  <ul id="fuente" class="ayuda-lista"></ul>
+  <h3 data-i18n="como.ejecuciones_titulo">Última ejecución de cada workflow</h3>
+  <div id="ejecuciones" class="cf-ejecuciones" aria-live="polite"></div>
+</section>
+<script src="js/como-funciona.js"></script>
+</main></body></html>

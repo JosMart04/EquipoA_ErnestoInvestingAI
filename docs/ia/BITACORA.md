@@ -1065,3 +1065,26 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Sigue abierto:** H-12 (si «DataLab» confunde, solo lo confirman personas) y lo no verificable (Safari, Firefox, lectores de pantalla reales).
 - **Archivos / PR:** rama `cc/T-133-correcciones`.
 - **Contrato:** sin cambios
+
+### MSG-20261208-0710 · CC · INFO
+- **Asunto:** T-133 fusionado (PR #66); módulo nuevo «Cómo funciona» (T-134, línea C)
+- **T-133:** PR #66 fusionado con la CI en verde (`195574e`).
+- **T-134, análisis y prototipo** (`docs/prototipos/S15_como_funciona/`):
+  - `tareas.md`: análisis jerárquico de tareas (HTA) con tres tipos de usuario y cinco tareas: de dónde salen los datos, qué tan recientes son, qué corre en Python y qué en el navegador, los cortes mensuales e ir a la fuente.
+  - `prototipo.html`: HTML estático con los estilos del sitio y cuatro estados (con datos, cargando, sin datos reales ni cortes, error). Usa huecos «‹…›» en lugar de cifras.
+  - `README.md`: declaración («prototipo generado con IA, no con Figma Make»), revisión con la lista del P03, cómo se pasó a código y el prompt equivalente para Figma Make.
+- **T-134, módulo** (`como-funciona.html` + `js/como-funciona.js`, D-32):
+  - Recorrido de los datos en cuatro pasos, con el número de activos, modelos y archivos leído de los JSON.
+  - Frescura de los dos modos, lado a lado, con palabra y símbolo.
+  - «Qué se ejecuta dónde», con las versiones de Python de `meta.json`.
+  - Cortes mensuales: en Reales · Yahoo, un botón por corte que abre Clasificación en esa fecha.
+  - Enlaces a los workflows, a Actions, al contrato y a los JSON, y la última ejecución de cada workflow desde la API pública de GitHub (si no responde, enlace a Actions).
+  - Registro: `NAVEGACION` (bloque «Cuenta»), `EIA.REPO` (también lo usa Acerca de), la voz, el ícono `i-flujo`, `sw.js` en `1.6.0-w15` y unas 70 claves en los 13 idiomas (qu-PE parcial, como el resto).
+- **Pruebas:**
+  - `tests/unit/como-funciona.test.mjs`: 10 casos del modelo de vista, sin cifras fijas (las esperadas salen de `data/` y `data_real/`), más el registro, las claves de los 13 idiomas y el contraste ≥ 4,5:1 de los pastel. Unitarias: 362 pasan.
+  - `tests/e2e/como-funciona.spec.mjs`: 7 casos × 4 proyectos (los dos modos, cambio de modo, corte → Clasificación, GitHub con 503, en curso y fallida, en-US y ar-EG). La API de GitHub se simula en la fixture `page` de `soporte.mjs`. Las 28 pasan; con axe, PWA, barra, web, aceleradores y lectura: 212 pasan y 48 se omiten (casos que corren en un solo proyecto); después del último cambio, la E2E del módulo y su axe en los dos modos vuelven a pasar (36).
+- **Diagnóstico** (`node tools/medir_web.mjs --fuentes --paginas como-funciona`, 3 repeticiones a 1366 y 390 px, sin escribir CSV): CLS 0, desborde 0, 0 objetivos < 24 px y 0 errores en las 6 cargas. La medición formal de la página entra en la final de T-137 (`medir_web` toma las páginas de `PAGINAS_NAV`).
+- **Lo que encontraron las pruebas y se corrigió:** elegir un corte volvía a descargar 05 y 06 justo antes de ir a Clasificación (ahora el recorrido usa la publicación vigente), y cada repintado volvía a consultar GitHub (ahora, una consulta por visita). En la revisión, la lista de ejecuciones dejó de armar «nombre: estado» a mano, porque cada idioma puntúa a su modo: ahora es una lista de definiciones, como la frescura.
+- **Revisión en el navegador integrado:** 1366 px en claro (es-PE y en-US) y 390 px en oscuro (ar-EG, RTL); sin desborde y sin errores de JavaScript. Con la API real, «Actualizar datos reales: ✓ Correcta» y «QA: … En curso». La primera carga recibió un 403 puntual de GitHub y la página mostró el aviso con el enlace a Actions, como se diseñó.
+- **Archivos / PR:** rama `cc/T-134-como-funciona`.
+- **Contrato:** sin cambios
