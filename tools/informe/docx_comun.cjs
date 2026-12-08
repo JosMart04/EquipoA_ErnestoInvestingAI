@@ -19,8 +19,11 @@ module.exports = function crear(RAIZ) {
     return filas.map(l => Object.fromEntries(partir(l).map((v, i) => [col[i], v])));
   }
   const mediana = a => { const o = a.slice().sort((x, y) => x - y), m = o.length >> 1; return o.length ? (o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2) : NaN; };
-  const n = (x, d = 3) => Number(x).toLocaleString("es-PE", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const ent = x => Number(x).toLocaleString("es-PE");
+  // Cifras con la convención del español escrito («es»): coma decimal y sin separador en las de cuatro dígitos (1540 ms,
+  // 2,5 s, −1,3 %), igual que el texto del informe. Con «es-PE», Intl usa punto decimal y coma de miles (1,540 ms), y el
+  // documento mezclaba las dos convenciones (auditoría de T-137).
+  const n = (x, d = 3) => Number(x).toLocaleString("es", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const ent = x => Number(x).toLocaleString("es");
   const lista = xs => new Intl.ListFormat("es", { type: "conjunction" }).format(xs);
 
   /* ── Estilo ── */

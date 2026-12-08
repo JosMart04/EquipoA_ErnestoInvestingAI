@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-08 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-136-informe-final` (informe final W15, declaración de IA y carpeta de entrega)
+- Rama / último commit: `cc/T-137-cierre` (auditoría del sitio publicado, medición final y cierre del proyecto final W15)
 
 ## Hecho (con evidencia)
 
@@ -106,15 +106,21 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
     - `requirements.txt` en la raíz (apunta a `pipeline/requirements.txt`, con PyTorch para CPU primero).
     - `docs/curso/S15_temas_T03_T14.md`: por tema, qué se ve, dónde está en el código, con qué se comprueba y qué no está comprobado. Sirve al informe y a quien prepara la PPT.
     - `tests/unit/repositorio.test.mjs`: enlaces relativos de los tres documentos, páginas de las vistas, número de páginas, workflows (eventos, permisos, horarios y límites) contra su YAML, `requirements.txt` y las secciones del mapa de temas.
-  - **En revisión: T-136** (`cc/T-136-informe-final`): informe final y entrega.
-    - `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (13 páginas, carátula de S13): arquitectura, cambios propios por etapa (de git), evaluación, correcciones y mediciones (tabla por hallazgo, tabla por página, figura de LCP, código Python del P06 y antecedente W14), módulo «Cómo funciona» (HTA, prototipo, capturas), temas T03–T14, despliegue, limitaciones y uso de IA.
+  - **T-136** (PR #69, `18ae6e7`): informe final y entrega.
+    - `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (14 páginas desde T-137, carátula de S13): arquitectura, cambios propios por etapa (de git), evaluación, correcciones y mediciones (tabla por hallazgo, tabla por página, figura de LCP, código Python del P06 y antecedente W14), módulo «Cómo funciona» (HTA, prototipo, capturas), temas T03–T14, despliegue, limitaciones y uso de IA.
     - Generadores: `tools/informe/generar_informe_s15.cjs` (corre las unitarias para contarlas y se detiene si una mediana no coincide con la de `resumen_mediciones_s15.py`), `tools/informe/figuras_s15.py` (matplotlib), `capturas_s15.mjs --vistas` y `unir_final.ps1 -Titulo … -Semana 15 -Salida …`. `docx_comun.cjs` reúne las piezas de Word; `generar_final.cjs` (W14) lo usa y da el mismo documento.
     - `docs/ia/DECLARACION_USO_IA.md`: sección W15. `docs/entrega/README.md`: los 7 entregables, el verificador 15.2 (sus regex los aplica `repositorio.test.mjs`), la rúbrica y la lista corta W14.
-  - **Pendiente:** T-137 (auditoría del sitio publicado, medición final y cierre).
+  - **T-137** (PR #70, `b52b2de`, y en revisión `cc/T-137-cierre`): auditoría del sitio publicado, medición final y cierre.
+    - `tools/evaluacion/auditar_publicado.mjs` recorre la URL de Pages (red, service worker y hora reales): 228 combinaciones (18 páginas y la 404 profunda × 2 modos × 3 idiomas × 2 anchos), ninguna con errores de JavaScript, de consola, recursos fallidos, axe, desborde ni lang/dir incorrectos; 11 de 11 casos de ruta cumplen; la API de GitHub no respondió en 12 (403: límite de consultas por hora agotado por las pruebas del día; con consultas disponibles respondió en las 12, `docs/web/S15_auditoria_como_funciona_api.md`). Resultado en `docs/web/S15_auditoria_sitio_publicado.md` (lo escribe la herramienta) y sus CSV.
+    - Hallazgo: en la 404 de una ruta profunda (`/repo/a/b.html`), el analizador previo pedía `css/` y `js/` desde la carpeta inexistente (4 errores 404 por visita; evidencia en `docs/web/S15_auditoria_404_antes.md`). Arreglado en el PR #70: `404.html` escribe estilos y scripts después de la base; `ruta.test.mjs` lo vigila; `sw.js` en `1.6.1-w15`.
+    - Medición final (`medir_web.mjs --serie S15 --version final --anexar`): 18 páginas × 2 anchos × 3 repeticiones: CLS 0 en todas, LCP máximo backtesting.html a 1366 px (1540 ms), sin violaciones de axe, objetivos < 24 px, desborde ni errores. Tabla en `docs/rendimiento/README.md`, comprobada contra el CSV por `repositorio.test.mjs`.
+    - Informe final regenerado con la sección 7.1 (auditoría) y 7.2 (medición final). Corregido el comando `NODE_PATH` del README (un `\n` lo partía en T-136).
   - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar T-136 con la CI en verde y seguir con T-137: recorrido automatizado del sitio publicado (18 páginas × 2 modos × 3 idiomas × 2 anchos; consola, recursos, axe y desborde) en `docs/web/S15_auditoria_sitio_publicado_PRUEBA_TECNICA_BOT.csv`, medición final (`node tools/medir_web.mjs --version final-s15 …`), QA en verde en `main` y cierre (HANDOFF, TABLERO, BITACORA y memoria). El plan está en D-31 y en las filas T-131…T-137 del tablero.
+0. **Proyecto final W15:** fusionar `cc/T-137-cierre` con la CI en verde. Con eso, lo que el plan asignó a CC (T-131…T-137) está terminado.
+   - **Lo que falta es de los integrantes:** la PPT (.pptx y .pdf), el guion y el video en YouTube (un video de 45–60 min o 2–3 de unos 20, 1080p, **grabado y narrado por ellos operando la web en vivo**; no se genera con IA). Luego, llenar en `docs/entrega/README.md` las filas 3 y 4 y las claves `videos_url`, `duracion`, `resolucion`, `ppt` y `notebook`, y subir URL, PPT, informe y bitácora al aula virtual antes del miércoles 9-dic a las 23:59.
+   - **Si se cambia algo visible del sitio:** repetir `node tools/evaluacion/auditar_publicado.mjs` cuando Pages publique (`repositorio.test.mjs` exige cobertura completa y cero errores) y regenerar el informe.
    - **Regenerar el informe final** (si cambian las mediciones, las capturas o el sitio): ver el bloque de comandos de «Entregables» en el README. `docx` y matplotlib van fuera del repo (por ejemplo, `npm install docx@9` y un venv en una carpeta temporal); Word exporta el PDF. Revisar el PDF página por página.
    - **Si cambia el README:** `tests/unit/repositorio.test.mjs` comprueba sus enlaces, las páginas de las vistas y lo que dice de cada workflow; el número de pruebas unitarias y de Python del apartado «Pruebas y calidad» se actualiza a mano con su fecha.
    - **Repetir la medición de T-133:** `git worktree add --detach ../EquipoA_T133_antes e614035`; luego `node tools/evaluacion/medir_hallazgos_s15.mjs --antes ../EquipoA_T133_antes` y `node tools/medir_web.mjs --serie S15 --version antes|despues …` (ver `docs/rendimiento/README.md`), y `python tools/evaluacion/resumen_mediciones_s15.py`.

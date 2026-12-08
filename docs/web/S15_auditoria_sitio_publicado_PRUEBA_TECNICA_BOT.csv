@@ -1,0 +1,229 @@
+﻿pagina,modo,idioma,ancho,url,estado_http,estado_esperado,lang,dir,dir_ok,titulo,h1,saltar,desborde,axe_reglas,axe_nodos,axe_ids,errores_js,errores_consola,recursos_propios,recursos_externos,api_github,cancelados,ms_listo,rotulo
+index.html,profesor,es-PE,1366,index.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3552,PRUEBA_TECNICA_BOT
+index.html,profesor,es-PE,390,index.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2902,PRUEBA_TECNICA_BOT
+index.html,profesor,en-US,1366,index.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2894,PRUEBA_TECNICA_BOT
+index.html,profesor,en-US,390,index.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2749,PRUEBA_TECNICA_BOT
+index.html,profesor,ar-EG,1366,index.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2824,PRUEBA_TECNICA_BOT
+index.html,profesor,ar-EG,390,index.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2814,PRUEBA_TECNICA_BOT
+index.html,real,es-PE,1366,index.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3119,PRUEBA_TECNICA_BOT
+index.html,real,es-PE,390,index.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2829,PRUEBA_TECNICA_BOT
+index.html,real,en-US,1366,index.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2632,PRUEBA_TECNICA_BOT
+index.html,real,en-US,390,index.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Dashboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,14056,PRUEBA_TECNICA_BOT
+index.html,real,ar-EG,1366,index.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2834,PRUEBA_TECNICA_BOT
+index.html,real,ar-EG,390,index.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2811,PRUEBA_TECNICA_BOT
+activo.html,profesor,es-PE,1366,activo.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Detalle de activo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2881,PRUEBA_TECNICA_BOT
+activo.html,profesor,es-PE,390,activo.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Detalle de activo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2679,PRUEBA_TECNICA_BOT
+activo.html,profesor,en-US,1366,activo.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Asset detail · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2707,PRUEBA_TECNICA_BOT
+activo.html,profesor,en-US,390,activo.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Asset detail · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2816,PRUEBA_TECNICA_BOT
+activo.html,profesor,ar-EG,1366,activo.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,3170,PRUEBA_TECNICA_BOT
+activo.html,profesor,ar-EG,390,activo.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2881,PRUEBA_TECNICA_BOT
+activo.html,real,es-PE,1366,activo.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Detalle de activo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2850,PRUEBA_TECNICA_BOT
+activo.html,real,es-PE,390,activo.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Detalle de activo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2701,PRUEBA_TECNICA_BOT
+activo.html,real,en-US,1366,activo.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Asset detail · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2996,PRUEBA_TECNICA_BOT
+activo.html,real,en-US,390,activo.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Asset detail · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2874,PRUEBA_TECNICA_BOT
+activo.html,real,ar-EG,1366,activo.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2987,PRUEBA_TECNICA_BOT
+activo.html,real,ar-EG,390,activo.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2849,PRUEBA_TECNICA_BOT
+comparador.html,profesor,es-PE,1366,comparador.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL y SPY · Comparador de activos · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2768,PRUEBA_TECNICA_BOT
+comparador.html,profesor,es-PE,390,comparador.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL y SPY · Comparador de activos · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2744,PRUEBA_TECNICA_BOT
+comparador.html,profesor,en-US,1366,comparador.html?lang=en-US,200,200,en-US,ltr,true,AAPL and SPY · Asset comparison · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2750,PRUEBA_TECNICA_BOT
+comparador.html,profesor,en-US,390,comparador.html?lang=en-US,200,200,en-US,ltr,true,AAPL and SPY · Asset comparison · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2725,PRUEBA_TECNICA_BOT
+comparador.html,profesor,ar-EG,1366,comparador.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2975,PRUEBA_TECNICA_BOT
+comparador.html,profesor,ar-EG,390,comparador.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2811,PRUEBA_TECNICA_BOT
+comparador.html,real,es-PE,1366,comparador.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL y SPY · Comparador de activos · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2888,PRUEBA_TECNICA_BOT
+comparador.html,real,es-PE,390,comparador.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL y SPY · Comparador de activos · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2893,PRUEBA_TECNICA_BOT
+comparador.html,real,en-US,1366,comparador.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL and SPY · Asset comparison · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2783,PRUEBA_TECNICA_BOT
+comparador.html,real,en-US,390,comparador.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL and SPY · Asset comparison · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2749,PRUEBA_TECNICA_BOT
+comparador.html,real,ar-EG,1366,comparador.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2821,PRUEBA_TECNICA_BOT
+comparador.html,real,ar-EG,390,comparador.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2913,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,es-PE,1366,watchlist.html?lang=es-PE,200,200,es-PE,ltr,true,Watchlist y alertas · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1713,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,es-PE,390,watchlist.html?lang=es-PE,200,200,es-PE,ltr,true,Watchlist y alertas · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1812,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,en-US,1366,watchlist.html?lang=en-US,200,200,en-US,ltr,true,Watchlist & alerts · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1891,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,en-US,390,watchlist.html?lang=en-US,200,200,en-US,ltr,true,Watchlist & alerts · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1755,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,ar-EG,1366,watchlist.html?lang=ar-EG,200,200,ar-EG,rtl,true,قائمة المراقبة والتنبيهات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1915,PRUEBA_TECNICA_BOT
+watchlist.html,profesor,ar-EG,390,watchlist.html?lang=ar-EG,200,200,ar-EG,rtl,true,قائمة المراقبة والتنبيهات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1864,PRUEBA_TECNICA_BOT
+watchlist.html,real,es-PE,1366,watchlist.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Watchlist y alertas · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1989,PRUEBA_TECNICA_BOT
+watchlist.html,real,es-PE,390,watchlist.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Watchlist y alertas · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1819,PRUEBA_TECNICA_BOT
+watchlist.html,real,en-US,1366,watchlist.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Watchlist & alerts · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1750,PRUEBA_TECNICA_BOT
+watchlist.html,real,en-US,390,watchlist.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Watchlist & alerts · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1773,PRUEBA_TECNICA_BOT
+watchlist.html,real,ar-EG,1366,watchlist.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,قائمة المراقبة والتنبيهات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1831,PRUEBA_TECNICA_BOT
+watchlist.html,real,ar-EG,390,watchlist.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,قائمة المراقبة والتنبيهات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2073,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,es-PE,1366,ordenes.html?lang=es-PE,200,200,es-PE,ltr,true,Historial de órdenes · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1686,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,es-PE,390,ordenes.html?lang=es-PE,200,200,es-PE,ltr,true,Historial de órdenes · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1725,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,en-US,1366,ordenes.html?lang=en-US,200,200,en-US,ltr,true,Order history · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1798,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,en-US,390,ordenes.html?lang=en-US,200,200,en-US,ltr,true,Order history · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1725,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,ar-EG,1366,ordenes.html?lang=ar-EG,200,200,ar-EG,rtl,true,سجل الأوامر · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1997,PRUEBA_TECNICA_BOT
+ordenes.html,profesor,ar-EG,390,ordenes.html?lang=ar-EG,200,200,ar-EG,rtl,true,سجل الأوامر · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1780,PRUEBA_TECNICA_BOT
+ordenes.html,real,es-PE,1366,ordenes.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Historial de órdenes · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1700,PRUEBA_TECNICA_BOT
+ordenes.html,real,es-PE,390,ordenes.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Historial de órdenes · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1732,PRUEBA_TECNICA_BOT
+ordenes.html,real,en-US,1366,ordenes.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Order history · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1735,PRUEBA_TECNICA_BOT
+ordenes.html,real,en-US,390,ordenes.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Order history · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1727,PRUEBA_TECNICA_BOT
+ordenes.html,real,ar-EG,1366,ordenes.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,سجل الأوامر · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1756,PRUEBA_TECNICA_BOT
+ordenes.html,real,ar-EG,390,ordenes.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,سجل الأوامر · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2088,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,es-PE,1366,clasificacion.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Clasificación binaria de tendencia · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1815,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,es-PE,390,clasificacion.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Clasificación binaria de tendencia · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1817,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,en-US,1366,clasificacion.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Binary trend classification · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1813,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,en-US,390,clasificacion.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Binary trend classification · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1756,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,ar-EG,1366,clasificacion.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2009,PRUEBA_TECNICA_BOT
+clasificacion.html,profesor,ar-EG,390,clasificacion.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1885,PRUEBA_TECNICA_BOT
+clasificacion.html,real,es-PE,1366,clasificacion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Clasificación binaria de tendencia · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1962,PRUEBA_TECNICA_BOT
+clasificacion.html,real,es-PE,390,clasificacion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Clasificación binaria de tendencia · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1820,PRUEBA_TECNICA_BOT
+clasificacion.html,real,en-US,1366,clasificacion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Binary trend classification · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2114,PRUEBA_TECNICA_BOT
+clasificacion.html,real,en-US,390,clasificacion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Binary trend classification · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1946,PRUEBA_TECNICA_BOT
+clasificacion.html,real,ar-EG,1366,clasificacion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1926,PRUEBA_TECNICA_BOT
+clasificacion.html,real,ar-EG,390,clasificacion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1630,PRUEBA_TECNICA_BOT
+regresion.html,profesor,es-PE,1366,regresion.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2558,PRUEBA_TECNICA_BOT
+regresion.html,profesor,es-PE,390,regresion.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2655,PRUEBA_TECNICA_BOT
+regresion.html,profesor,en-US,1366,regresion.html?lang=en-US,200,200,en-US,ltr,true,AAPL · 30-session price regression · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2840,PRUEBA_TECNICA_BOT
+regresion.html,profesor,en-US,390,regresion.html?lang=en-US,200,200,en-US,ltr,true,AAPL · 30-session price regression · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2948,PRUEBA_TECNICA_BOT
+regresion.html,profesor,ar-EG,1366,regresion.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2834,PRUEBA_TECNICA_BOT
+regresion.html,profesor,ar-EG,390,regresion.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2883,PRUEBA_TECNICA_BOT
+regresion.html,real,es-PE,1366,regresion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3291,PRUEBA_TECNICA_BOT
+regresion.html,real,es-PE,390,regresion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2741,PRUEBA_TECNICA_BOT
+regresion.html,real,en-US,1366,regresion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · 30-session price regression · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2816,PRUEBA_TECNICA_BOT
+regresion.html,real,en-US,390,regresion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · 30-session price regression · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2855,PRUEBA_TECNICA_BOT
+regresion.html,real,ar-EG,1366,regresion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2878,PRUEBA_TECNICA_BOT
+regresion.html,real,ar-EG,390,regresion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2656,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,es-PE,1366,recomendaciones.html?lang=es-PE,200,200,es-PE,ltr,true,Recomendaciones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1554,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,es-PE,390,recomendaciones.html?lang=es-PE,200,200,es-PE,ltr,true,Recomendaciones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1559,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,en-US,1366,recomendaciones.html?lang=en-US,200,200,en-US,ltr,true,Recommendations · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1896,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,en-US,390,recomendaciones.html?lang=en-US,200,200,en-US,ltr,true,Recommendations · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1833,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,ar-EG,1366,recomendaciones.html?lang=ar-EG,200,200,ar-EG,rtl,true,التوصيات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1908,PRUEBA_TECNICA_BOT
+recomendaciones.html,profesor,ar-EG,390,recomendaciones.html?lang=ar-EG,200,200,ar-EG,rtl,true,التوصيات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1843,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,es-PE,1366,recomendaciones.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Recomendaciones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1871,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,es-PE,390,recomendaciones.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Recomendaciones · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1770,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,en-US,1366,recomendaciones.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Recommendations · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1788,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,en-US,390,recomendaciones.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Recommendations · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1797,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,ar-EG,1366,recomendaciones.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,التوصيات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1862,PRUEBA_TECNICA_BOT
+recomendaciones.html,real,ar-EG,390,recomendaciones.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,التوصيات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1821,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,es-PE,1366,optimizador.html?lang=es-PE,200,200,es-PE,ltr,true,"Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2904,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,es-PE,390,optimizador.html?lang=es-PE,200,200,es-PE,ltr,true,"Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2739,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,en-US,1366,optimizador.html?lang=en-US,200,200,en-US,ltr,true,"Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2773,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,en-US,390,optimizador.html?lang=en-US,200,200,en-US,ltr,true,"Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2785,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,ar-EG,1366,optimizador.html?lang=ar-EG,200,200,ar-EG,rtl,true,المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2843,PRUEBA_TECNICA_BOT
+optimizador.html,profesor,ar-EG,390,optimizador.html?lang=ar-EG,200,200,ar-EG,rtl,true,المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2860,PRUEBA_TECNICA_BOT
+optimizador.html,real,es-PE,1366,optimizador.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,"Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,3045,PRUEBA_TECNICA_BOT
+optimizador.html,real,es-PE,390,optimizador.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,"Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,3153,PRUEBA_TECNICA_BOT
+optimizador.html,real,en-US,1366,optimizador.html?lang=en-US&modo=real,200,200,en-US,ltr,true,"Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2536,PRUEBA_TECNICA_BOT
+optimizador.html,real,en-US,390,optimizador.html?lang=en-US&modo=real,200,200,en-US,ltr,true,"Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",1,true,0,0,0,,0,0,0,0,0,0,2942,PRUEBA_TECNICA_BOT
+optimizador.html,real,ar-EG,1366,optimizador.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2895,PRUEBA_TECNICA_BOT
+optimizador.html,real,ar-EG,390,optimizador.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2953,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,es-PE,1366,portafolios.html?lang=es-PE,200,200,es-PE,ltr,true,Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2782,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,es-PE,390,portafolios.html?lang=es-PE,200,200,es-PE,ltr,true,Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2776,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,en-US,1366,portafolios.html?lang=en-US,200,200,en-US,ltr,true,Conservative · Portfolios at three risk levels · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2824,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,en-US,390,portafolios.html?lang=en-US,200,200,en-US,ltr,true,Conservative · Portfolios at three risk levels · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2806,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,ar-EG,1366,portafolios.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2924,PRUEBA_TECNICA_BOT
+portafolios.html,profesor,ar-EG,390,portafolios.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2873,PRUEBA_TECNICA_BOT
+portafolios.html,real,es-PE,1366,portafolios.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2959,PRUEBA_TECNICA_BOT
+portafolios.html,real,es-PE,390,portafolios.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2864,PRUEBA_TECNICA_BOT
+portafolios.html,real,en-US,1366,portafolios.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Conservative · Portfolios at three risk levels · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2859,PRUEBA_TECNICA_BOT
+portafolios.html,real,en-US,390,portafolios.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Conservative · Portfolios at three risk levels · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2787,PRUEBA_TECNICA_BOT
+portafolios.html,real,ar-EG,1366,portafolios.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2892,PRUEBA_TECNICA_BOT
+portafolios.html,real,ar-EG,390,portafolios.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,2909,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,es-PE,1366,backtesting.html?lang=es-PE,200,200,es-PE,ltr,true,Backtesting de portafolios · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2916,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,es-PE,390,backtesting.html?lang=es-PE,200,200,es-PE,ltr,true,Backtesting de portafolios · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2844,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,en-US,1366,backtesting.html?lang=en-US,200,200,en-US,ltr,true,Portfolio backtesting · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2834,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,en-US,390,backtesting.html?lang=en-US,200,200,en-US,ltr,true,Portfolio backtesting · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2795,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,ar-EG,1366,backtesting.html?lang=ar-EG,200,200,ar-EG,rtl,true,الاختبار التاريخي للمحافظ · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2932,PRUEBA_TECNICA_BOT
+backtesting.html,profesor,ar-EG,390,backtesting.html?lang=ar-EG,200,200,ar-EG,rtl,true,الاختبار التاريخي للمحافظ · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2960,PRUEBA_TECNICA_BOT
+backtesting.html,real,es-PE,1366,backtesting.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Backtesting de portafolios · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3528,PRUEBA_TECNICA_BOT
+backtesting.html,real,es-PE,390,backtesting.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Backtesting de portafolios · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2801,PRUEBA_TECNICA_BOT
+backtesting.html,real,en-US,1366,backtesting.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Portfolio backtesting · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3004,PRUEBA_TECNICA_BOT
+backtesting.html,real,en-US,390,backtesting.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Portfolio backtesting · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3007,PRUEBA_TECNICA_BOT
+backtesting.html,real,ar-EG,1366,backtesting.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الاختبار التاريخي للمحافظ · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2945,PRUEBA_TECNICA_BOT
+backtesting.html,real,ar-EG,390,backtesting.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الاختبار التاريخي للمحافظ · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3003,PRUEBA_TECNICA_BOT
+trading.html,profesor,es-PE,1366,trading.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Trading simulado · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1728,PRUEBA_TECNICA_BOT
+trading.html,profesor,es-PE,390,trading.html?lang=es-PE,200,200,es-PE,ltr,true,AAPL · Trading simulado · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1711,PRUEBA_TECNICA_BOT
+trading.html,profesor,en-US,1366,trading.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Paper trading · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1754,PRUEBA_TECNICA_BOT
+trading.html,profesor,en-US,390,trading.html?lang=en-US,200,200,en-US,ltr,true,AAPL · Paper trading · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1812,PRUEBA_TECNICA_BOT
+trading.html,profesor,ar-EG,1366,trading.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1846,PRUEBA_TECNICA_BOT
+trading.html,profesor,ar-EG,390,trading.html?lang=ar-EG,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1807,PRUEBA_TECNICA_BOT
+trading.html,real,es-PE,1366,trading.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Trading simulado · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1772,PRUEBA_TECNICA_BOT
+trading.html,real,es-PE,390,trading.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,AAPL · Trading simulado · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1737,PRUEBA_TECNICA_BOT
+trading.html,real,en-US,1366,trading.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Paper trading · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1776,PRUEBA_TECNICA_BOT
+trading.html,real,en-US,390,trading.html?lang=en-US&modo=real,200,200,en-US,ltr,true,AAPL · Paper trading · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1782,PRUEBA_TECNICA_BOT
+trading.html,real,ar-EG,1366,trading.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1822,PRUEBA_TECNICA_BOT
+trading.html,real,ar-EG,390,trading.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩,1,true,0,0,0,,0,0,0,0,0,0,1839,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,es-PE,1366,leaderboard.html?lang=es-PE,200,200,es-PE,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1707,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,es-PE,390,leaderboard.html?lang=es-PE,200,200,es-PE,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1740,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,en-US,1366,leaderboard.html?lang=en-US,200,200,en-US,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1757,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,en-US,390,leaderboard.html?lang=en-US,200,200,en-US,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1748,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,ar-EG,1366,leaderboard.html?lang=ar-EG,200,200,ar-EG,rtl,true,لوحة الصدارة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1910,PRUEBA_TECNICA_BOT
+leaderboard.html,profesor,ar-EG,390,leaderboard.html?lang=ar-EG,200,200,ar-EG,rtl,true,لوحة الصدارة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1615,PRUEBA_TECNICA_BOT
+leaderboard.html,real,es-PE,1366,leaderboard.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1838,PRUEBA_TECNICA_BOT
+leaderboard.html,real,es-PE,390,leaderboard.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1695,PRUEBA_TECNICA_BOT
+leaderboard.html,real,en-US,1366,leaderboard.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1747,PRUEBA_TECNICA_BOT
+leaderboard.html,real,en-US,390,leaderboard.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Leaderboard · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1713,PRUEBA_TECNICA_BOT
+leaderboard.html,real,ar-EG,1366,leaderboard.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,لوحة الصدارة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1816,PRUEBA_TECNICA_BOT
+leaderboard.html,real,ar-EG,390,leaderboard.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,لوحة الصدارة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1814,PRUEBA_TECNICA_BOT
+perfil.html,profesor,es-PE,1366,perfil.html?lang=es-PE,200,200,es-PE,ltr,true,Perfil · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1674,PRUEBA_TECNICA_BOT
+perfil.html,profesor,es-PE,390,perfil.html?lang=es-PE,200,200,es-PE,ltr,true,Perfil · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1674,PRUEBA_TECNICA_BOT
+perfil.html,profesor,en-US,1366,perfil.html?lang=en-US,200,200,en-US,ltr,true,Profile · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1686,PRUEBA_TECNICA_BOT
+perfil.html,profesor,en-US,390,perfil.html?lang=en-US,200,200,en-US,ltr,true,Profile · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1727,PRUEBA_TECNICA_BOT
+perfil.html,profesor,ar-EG,1366,perfil.html?lang=ar-EG,200,200,ar-EG,rtl,true,الملف الشخصي · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1802,PRUEBA_TECNICA_BOT
+perfil.html,profesor,ar-EG,390,perfil.html?lang=ar-EG,200,200,ar-EG,rtl,true,الملف الشخصي · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1792,PRUEBA_TECNICA_BOT
+perfil.html,real,es-PE,1366,perfil.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Perfil · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1708,PRUEBA_TECNICA_BOT
+perfil.html,real,es-PE,390,perfil.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Perfil · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1730,PRUEBA_TECNICA_BOT
+perfil.html,real,en-US,1366,perfil.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Profile · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1728,PRUEBA_TECNICA_BOT
+perfil.html,real,en-US,390,perfil.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Profile · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1766,PRUEBA_TECNICA_BOT
+perfil.html,real,ar-EG,1366,perfil.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الملف الشخصي · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1799,PRUEBA_TECNICA_BOT
+perfil.html,real,ar-EG,390,perfil.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الملف الشخصي · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1804,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,es-PE,1366,configuracion.html?lang=es-PE,200,200,es-PE,ltr,true,Configuración · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1834,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,es-PE,390,configuracion.html?lang=es-PE,200,200,es-PE,ltr,true,Configuración · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1829,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,en-US,1366,configuracion.html?lang=en-US,200,200,en-US,ltr,true,Settings · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1852,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,en-US,390,configuracion.html?lang=en-US,200,200,en-US,ltr,true,Settings · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1899,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,ar-EG,1366,configuracion.html?lang=ar-EG,200,200,ar-EG,rtl,true,الإعدادات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1927,PRUEBA_TECNICA_BOT
+configuracion.html,profesor,ar-EG,390,configuracion.html?lang=ar-EG,200,200,ar-EG,rtl,true,الإعدادات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1921,PRUEBA_TECNICA_BOT
+configuracion.html,real,es-PE,1366,configuracion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Configuración · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1828,PRUEBA_TECNICA_BOT
+configuracion.html,real,es-PE,390,configuracion.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Configuración · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1862,PRUEBA_TECNICA_BOT
+configuracion.html,real,en-US,1366,configuracion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Settings · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1944,PRUEBA_TECNICA_BOT
+configuracion.html,real,en-US,390,configuracion.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Settings · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1916,PRUEBA_TECNICA_BOT
+configuracion.html,real,ar-EG,1366,configuracion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الإعدادات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1936,PRUEBA_TECNICA_BOT
+configuracion.html,real,ar-EG,390,configuracion.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,الإعدادات · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1933,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,es-PE,1366,ayuda.html?lang=es-PE,200,200,es-PE,ltr,true,Ayuda · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1717,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,es-PE,390,ayuda.html?lang=es-PE,200,200,es-PE,ltr,true,Ayuda · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1840,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,en-US,1366,ayuda.html?lang=en-US,200,200,en-US,ltr,true,Help · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1784,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,en-US,390,ayuda.html?lang=en-US,200,200,en-US,ltr,true,Help · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1738,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,ar-EG,1366,ayuda.html?lang=ar-EG,200,200,ar-EG,rtl,true,المساعدة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1824,PRUEBA_TECNICA_BOT
+ayuda.html,profesor,ar-EG,390,ayuda.html?lang=ar-EG,200,200,ar-EG,rtl,true,المساعدة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1819,PRUEBA_TECNICA_BOT
+ayuda.html,real,es-PE,1366,ayuda.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Ayuda · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1758,PRUEBA_TECNICA_BOT
+ayuda.html,real,es-PE,390,ayuda.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Ayuda · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1722,PRUEBA_TECNICA_BOT
+ayuda.html,real,en-US,1366,ayuda.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Help · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1734,PRUEBA_TECNICA_BOT
+ayuda.html,real,en-US,390,ayuda.html?lang=en-US&modo=real,200,200,en-US,ltr,true,Help · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1726,PRUEBA_TECNICA_BOT
+ayuda.html,real,ar-EG,1366,ayuda.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,المساعدة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1825,PRUEBA_TECNICA_BOT
+ayuda.html,real,ar-EG,390,ayuda.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,المساعدة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1826,PRUEBA_TECNICA_BOT
+acerca.html,profesor,es-PE,1366,acerca.html?lang=es-PE,200,200,es-PE,ltr,true,Acerca de · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1810,PRUEBA_TECNICA_BOT
+acerca.html,profesor,es-PE,390,acerca.html?lang=es-PE,200,200,es-PE,ltr,true,Acerca de · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1670,PRUEBA_TECNICA_BOT
+acerca.html,profesor,en-US,1366,acerca.html?lang=en-US,200,200,en-US,ltr,true,About · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1927,PRUEBA_TECNICA_BOT
+acerca.html,profesor,en-US,390,acerca.html?lang=en-US,200,200,en-US,ltr,true,About · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1786,PRUEBA_TECNICA_BOT
+acerca.html,profesor,ar-EG,1366,acerca.html?lang=ar-EG,200,200,ar-EG,rtl,true,حول النظام · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1788,PRUEBA_TECNICA_BOT
+acerca.html,profesor,ar-EG,390,acerca.html?lang=ar-EG,200,200,ar-EG,rtl,true,حول النظام · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1727,PRUEBA_TECNICA_BOT
+acerca.html,real,es-PE,1366,acerca.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Acerca de · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1778,PRUEBA_TECNICA_BOT
+acerca.html,real,es-PE,390,acerca.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Acerca de · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1941,PRUEBA_TECNICA_BOT
+acerca.html,real,en-US,1366,acerca.html?lang=en-US&modo=real,200,200,en-US,ltr,true,About · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1727,PRUEBA_TECNICA_BOT
+acerca.html,real,en-US,390,acerca.html?lang=en-US&modo=real,200,200,en-US,ltr,true,About · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1735,PRUEBA_TECNICA_BOT
+acerca.html,real,ar-EG,1366,acerca.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,حول النظام · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1762,PRUEBA_TECNICA_BOT
+acerca.html,real,ar-EG,390,acerca.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,حول النظام · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1736,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,es-PE,1366,como-funciona.html?lang=es-PE,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1740,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,es-PE,390,como-funciona.html?lang=es-PE,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1740,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,en-US,1366,como-funciona.html?lang=en-US,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1786,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,en-US,390,como-funciona.html?lang=en-US,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1938,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,ar-EG,1366,como-funciona.html?lang=ar-EG,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1984,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,ar-EG,390,como-funciona.html?lang=ar-EG,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1864,PRUEBA_TECNICA_BOT
+como-funciona.html,real,es-PE,1366,como-funciona.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1822,PRUEBA_TECNICA_BOT
+como-funciona.html,real,es-PE,390,como-funciona.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,2252,PRUEBA_TECNICA_BOT
+como-funciona.html,real,en-US,1366,como-funciona.html?lang=en-US&modo=real,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1892,PRUEBA_TECNICA_BOT
+como-funciona.html,real,en-US,390,como-funciona.html?lang=en-US&modo=real,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,1800,PRUEBA_TECNICA_BOT
+como-funciona.html,real,ar-EG,1366,como-funciona.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,2013,PRUEBA_TECNICA_BOT
+como-funciona.html,real,ar-EG,390,como-funciona.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,2,0,2018,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,es-PE,1366,no/existe/ruta.html?lang=es-PE,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1677,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,es-PE,390,no/existe/ruta.html?lang=es-PE,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1688,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,en-US,1366,no/existe/ruta.html?lang=en-US,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1689,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,en-US,390,no/existe/ruta.html?lang=en-US,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1953,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,ar-EG,1366,no/existe/ruta.html?lang=ar-EG,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1705,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,ar-EG,390,no/existe/ruta.html?lang=ar-EG,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1791,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,es-PE,1366,no/existe/ruta.html?lang=es-PE&modo=real,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1726,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,es-PE,390,no/existe/ruta.html?lang=es-PE&modo=real,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1673,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,en-US,1366,no/existe/ruta.html?lang=en-US&modo=real,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1718,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,en-US,390,no/existe/ruta.html?lang=en-US&modo=real,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1686,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,ar-EG,1366,no/existe/ruta.html?lang=ar-EG&modo=real,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1750,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,ar-EG,390,no/existe/ruta.html?lang=ar-EG&modo=real,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1754,PRUEBA_TECNICA_BOT

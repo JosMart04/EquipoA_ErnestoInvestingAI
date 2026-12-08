@@ -58,7 +58,7 @@ comprobó el 8-dic-2026 con la API de GitHub (`gh`).
 | `videos_url` | Las URL de los videos son de YouTube | Pendiente | Equipo |
 | `duracion` | 45 a 60 min, o cada video de 15 a 25 min | Pendiente | Equipo |
 | `resolucion` | 720p o más (recomendado 1080p) | Pendiente | Equipo |
-| `pagesact` | Pages activo y el sitio abre sin errores | Cumple | Pages construido desde `main` (raíz); la [evaluación](../evaluacion/S15_evaluacion_heuristica_WCAG.md) no encontró errores de JavaScript ni recursos fallidos |
+| `pagesact` | Pages activo y el sitio abre sin errores | Cumple | Pages construido desde `main` (raíz); la [auditoría del sitio publicado](../web/S15_auditoria_sitio_publicado.md) recorre la URL pública en todas las páginas, modos, idiomas y anchos, sin errores de JavaScript ni de consola ni recursos fallidos |
 | `actions` | Actions habilitadas; «Actualizar datos reales» ejecutado al menos una vez | Cumple | Corre de lunes a viernes y los domingos; la última ejecución programada terminó bien el 8-dic-2026 |
 | `qa` | QA en verde en la rama principal | Cumple | QA en verde en `main` después de cada fusión; ningún PR se fusionó con QA en rojo |
 | `readme` | README con las URL del equipo, no las de la línea base | Cumple | [README](../../README.md#proyecto-final-semana-15) |
@@ -74,7 +74,7 @@ Qué evidencia hay para cada criterio. El nivel lo decide el docente; aquí solo
 
 | Criterio | Peso | Qué pide «excelente» | Evidencia |
 |---|---|---|---|
-| Demo desplegada | 20 % | Sitio público estable; todos los módulos funcionan de punta a punta | [Sitio](https://josmart04.github.io/EquipoA_ErnestoInvestingAI/); barrido de la evaluación en todas las páginas, modos, idiomas y anchos; E2E de cada módulo en la CI |
+| Demo desplegada | 20 % | Sitio público estable; todos los módulos funcionan de punta a punta | [Sitio](https://josmart04.github.io/EquipoA_ErnestoInvestingAI/); [auditoría del sitio publicado](../web/S15_auditoria_sitio_publicado.md) en todas las páginas, modos, idiomas y anchos, con las rutas del P04; E2E de cada módulo en la CI |
 | Repositorio y Actions | 15 % | Público, historial claro, Pages y Actions funcionando, QA en verde, README propio | Un PR por bloque con sus ID de tarea; [workflows explicados](../../README.md#automatización-con-github-actions); QA en verde |
 | Arquitectura y código | 20 % | Módulos nuevos propios, explicados en el IDE, con pruebas | Módulo [Cómo funciona](../prototipos/S15_como_funciona/README.md) con análisis de tareas, prototipo y pruebas; [cómo extender el sistema](../../README.md#cómo-extender-el-sistema). La explicación en el IDE va en el video |
 | Aplicación de los temas del curso | 20 % | Temas T03–T14 visibles y con evidencia | [Mapa de temas](../curso/S15_temas_T03_T14.md) |

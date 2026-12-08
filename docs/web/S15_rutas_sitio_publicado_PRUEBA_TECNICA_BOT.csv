@@ -1,0 +1,12 @@
+﻿caso,ruta,esperado,resultado,detalle,errores_js,rotulo
+recurso,index.html?t=NVDA,Cambiar de activo escribe ?t= y crea historial; el título nombra el activo,ok,,0,PRUEBA_TECNICA_BOT
+filtro,index.html?t=NVDA&rango=3m,Cambiar el rango escribe ?rango= sin crear historial,ok,,0,PRUEBA_TECNICA_BOT
+atras,index.html?t=AAPL,Atrás vuelve al activo anterior y lleva el foco al h1,ok,,0,PRUEBA_TECNICA_BOT
+adelante,index.html?t=NVDA&rango=3m,Adelante vuelve con el filtro de esa entrada,ok,,0,PRUEBA_TECNICA_BOT
+recarga,index.html?t=NVDA&rango=3m,Recargar conserva el activo y el filtro,ok,,0,PRUEBA_TECNICA_BOT
+enlace_compartido,index.html?t=NVDA&rango=3m,El enlace abre la misma vista en un perfil sin nada guardado,ok,,0,PRUEBA_TECNICA_BOT
+recurso_inexistente,index.html?t=NVDA,?t= inexistente muestra un aviso con salida y deja un activo válido en la URL,ok,,0,PRUEBA_TECNICA_BOT
+ruta_desconocida,no/existe/ruta.html,Una ruta inexistente a cualquier profundidad responde 404 con salidas que funcionan,ok,,0,PRUEBA_TECNICA_BOT
+modo_real,index.html?t=NVDA,?modo=real activa el Modo real y el parámetro se quita de la URL,ok,,0,PRUEBA_TECNICA_BOT
+service_worker,index.html?t=NVDA,El service worker se registra y controla la página tras recargar,ok,,0,PRUEBA_TECNICA_BOT
+version_publicada,index.html?t=NVDA,La versión del service worker publicado es la del repositorio,ok,,0,PRUEBA_TECNICA_BOT

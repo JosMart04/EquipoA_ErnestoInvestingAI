@@ -52,3 +52,22 @@ así que no desplaza el contenido (Spec W14 G.5.3).
   Regresión, Órdenes, Portafolios, Backtesting, Ayuda, «Copiar enlace» y 404, a 1280 y 390 px.
 - **Resultado**: `S14_rutas_probadas_PRUEBA_TECNICA_BOT.csv` (una fila por caso y ancho). Es una prueba automática,
   no una prueba con personas.
+
+## Sitio publicado (proyecto final, T-137)
+
+Las pruebas de arriba corren contra el sitio servido en local. Antes de la entrega se repitieron contra la URL pública
+de GitHub Pages, con su red, su service worker y la hora real:
+[`S15_auditoria_sitio_publicado.md`](S15_auditoria_sitio_publicado.md) (lo escribe
+[`tools/evaluacion/auditar_publicado.mjs`](../../tools/evaluacion/auditar_publicado.mjs) con las cifras medidas).
+
+- **Barrido:** cada página de la barra lateral y una ruta inexistente, en DataLab y Reales, en es-PE, en-US y ar-EG, a
+  1366 y 390 px: estado HTTP, errores de JavaScript y de consola, recursos fallidos, axe, desborde, `lang` y `dir`.
+- **Rutas:** los casos del P04 en el Dashboard publicado, más la 404 a cualquier profundidad, `?modo=real` de un solo
+  uso, el service worker y la versión publicada.
+- **API de GitHub en «Cómo funciona»:** en el barrido completo respondió 403 (límite de consultas sin token por hora y
+  dirección IP, agotado por las pruebas del día) y la página siguió completa, con el enlace a Actions. Con consultas
+  disponibles, las 12 combinaciones de la página la obtuvieron: [S15_auditoria_como_funciona_api.md](S15_auditoria_como_funciona_api.md).
+- **Lo que encontró:** en una ruta inexistente profunda (`/repo/a/b.html`), el analizador previo del navegador pedía
+  `css/` y `js/` relativos a la carpeta inexistente antes de que el script fijara la base: cuatro 404 de más en la
+  consola ([evidencia antes del arreglo](S15_auditoria_404_antes.md), sobre el sitio publicado). `404.html` ahora escribe
+  estilos y scripts después de la base, y `tests/unit/ruta.test.mjs` lo comprueba.

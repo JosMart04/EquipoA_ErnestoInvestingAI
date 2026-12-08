@@ -1117,3 +1117,16 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `repositorio.test.mjs` suma las anclas `#sección` de los enlaces (se comprobó que una rota falla), la carpeta de entrega, el informe en los dos formatos y las regex del verificador 15.2 del docente sobre las URL del equipo. Unitarias: 370 pasan.
 - **Archivos / PR:** rama `cc/T-136-informe-final`.
 - **Contrato:** sin cambios
+
+### MSG-20261208-1329 · CC · INFO
+- **Asunto:** T-136 fusionado (PR #69); auditoría del sitio publicado, arreglo de la 404 profunda, medición final y cierre (T-137)
+- **T-136:** PR #69 fusionado con la CI en verde (`18ae6e7`).
+- **Auditoría del sitio publicado** (`tools/evaluacion/auditar_publicado.mjs`, contra la URL de Pages con su red, su service worker y la hora real): 228 combinaciones (18 páginas y la 404 profunda × 2 modos × 3 idiomas × 2 anchos), ninguna con errores de JavaScript, de consola, recursos fallidos, axe, desborde ni lang/dir incorrectos; 11 de 11 casos de ruta cumplen; la API de GitHub no respondió en 12 (403: límite de consultas por hora agotado por las pruebas del día; con consultas disponibles respondió en las 12, `docs/web/S15_auditoria_como_funciona_api.md`). Resumen generado con las cifras medidas en `docs/web/S15_auditoria_sitio_publicado.md`.
+- **Hallazgo y arreglo (PR #70, `b52b2de`):** en una ruta inexistente profunda, el analizador previo del navegador pedía `css/` y `js/` relativos a la carpeta inexistente antes de que el script fijara la base (4 errores 404 en la consola por visita, en las 12 combinaciones; evidencia en `docs/web/S15_auditoria_404_antes.md`). `404.html` escribe ahora estilos y scripts después de la base; `ruta.test.mjs` lo comprueba; `sw.js` en `1.6.1-w15`.
+- **Medición final:** 18 páginas × 2 anchos × 3 repeticiones: CLS 0 en todas, LCP máximo backtesting.html a 1366 px (1540 ms), sin violaciones de axe, objetivos < 24 px, desborde ni errores. Sección nueva en `docs/rendimiento/README.md`; `repositorio.test.mjs` comprueba la tabla contra el CSV.
+- **Informe final regenerado:** secciones 7.1 (auditoría del sitio publicado) y 7.2 (medición final), con las cifras leídas de los CSV.
+- **Corrección:** el comando `$env:NODE_PATH` del README estaba partido en dos líneas (un `\n` mal escapado en T-136).
+- **Pruebas:** 372 unitarias en verde; `repositorio.test.mjs` suma la cobertura y los resultados de la auditoría y la tabla de la medición final.
+- **Pendiente de los integrantes:** PPT, guion y video (grabado y narrado por ellos operando la web en vivo), y completar `docs/entrega/README.md`.
+- **Archivos / PR:** PR #70 (arreglo) y rama `cc/T-137-cierre`.
+- **Contrato:** sin cambios

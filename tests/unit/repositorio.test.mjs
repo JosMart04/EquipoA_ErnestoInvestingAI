@@ -147,3 +147,53 @@ test("entrega: los 7 entregables de la Spec, el informe final en .docx y .pdf, y
   assert.ok(leer("js", "common.js").includes(`EIA.REPO = "${repo}"`));
   assert.ok(README.includes(`<${pages}>`) && README.includes(`<${repo}>`));
 });
+
+/** Filas de un CSV del repositorio (con BOM y comillas), como objetos por columna. */
+function filasCSV(...p) {
+  const [cab, ...resto] = leer(...p).replace(/^﻿/, "").trim().split(/\r?\n/);
+  const partir = l => { const o = []; let a = "", q = false; for (const c of l) { if (c === '"') q = !q; else if (c === "," && !q) { o.push(a); a = ""; } else a += c; } o.push(a); return o; };
+  const col = partir(cab);
+  return resto.map(l => Object.fromEntries(partir(l).map((v, i) => [col[i], v])));
+}
+
+test("auditoría del sitio publicado (T-137): cubre cada página, modo, idioma y ancho, sin errores, y las rutas cumplen", () => {
+  const filas = filasCSV("docs", "web", "S15_auditoria_sitio_publicado_PRUEBA_TECNICA_BOT.csv");
+  // Las páginas del sitio (las de la barra lateral) y la ruta inexistente que Pages responde con la 404
+  const paginas = [...PAGINAS_SITIO, "no/existe/ruta.html"];
+  const esperadas = paginas.flatMap(p => ["profesor", "real"].flatMap(m => ["es-PE", "en-US", "ar-EG"].flatMap(i => [1366, 390].map(a => [p, m, i, a].join("|")))));
+  assert.deepEqual(filas.map(f => [f.pagina, f.modo, f.idioma, f.ancho].join("|")).sort(), esperadas.sort());
+  for (const f of filas) {
+    const id = `${f.pagina} ${f.modo} ${f.idioma} ${f.ancho}`;
+    assert.equal(f.estado_http, f.estado_esperado, id + ": HTTP");
+    for (const c of ["errores_js", "errores_consola", "recursos_propios", "recursos_externos", "axe_reglas", "desborde"]) assert.equal(f[c], "0", `${id}: ${c}`);
+    assert.equal(f.dir_ok, "true", id + ": lang/dir");
+    assert.equal(f.h1, "1", id + ": h1");
+    assert.equal(f.saltar, "true", id + ": saltar al contenido");
+    assert.ok(f.titulo, id + ": título");
+  }
+  const rutas = filasCSV("docs", "web", "S15_rutas_sitio_publicado_PRUEBA_TECNICA_BOT.csv");
+  assert.ok(rutas.length >= 10);
+  for (const r of rutas) assert.equal(r.resultado, "ok", r.caso + ": " + r.detalle);
+  // El resumen nombra la URL pública, que sale de la del repositorio (EIA.REPO)
+  assert.ok(leer("docs", "web", "S15_auditoria_sitio_publicado.md").includes(`**${SITIO}**`));
+  assert.match(leer("docs", "entrega", "README.md"), /\]\(\.\.\/web\/S15_auditoria_sitio_publicado\.md\)/);
+});
+
+test("medición final (T-137): la tabla del README de rendimiento sale de las repeticiones medidas", () => {
+  const md = leer("docs", "rendimiento", "README.md").split(/^### Medición final/m)[1];
+  assert.ok(md, "falta la sección «Medición final»");
+  const filas = filasCSV("docs", "rendimiento", "S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv").filter(f => f.version === "final");
+  const mediana = a => { const o = a.slice().sort((x, y) => x - y), m = o.length >> 1; return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2; };
+  const numero = s => Number(s.trim().replace(",", "."));
+  const tabla = md.split(/\r?\n/).filter(l => /^\| [a-z-]+\.html \|/.test(l)).map(l => l.split("|").slice(1, -1).map(c => c.trim()));
+  // Una fila por página medida, en el orden de la barra lateral
+  assert.deepEqual(tabla.map(c => c[0]), [...new Set(filas.map(f => f.pagina))]);
+  for (const [pagina, lcp1366, lcp390, cls1366, cls390] of tabla) {
+    const g = a => filas.filter(f => f.pagina === pagina && f.ancho === String(a));
+    assert.equal(g(1366).length, 3, pagina);
+    assert.equal(numero(lcp1366), mediana(g(1366).map(f => Number(f.lcp_ms))), pagina + " LCP 1366");
+    assert.equal(numero(lcp390), mediana(g(390).map(f => Number(f.lcp_ms))), pagina + " LCP 390");
+    assert.ok(Math.abs(numero(cls1366) - mediana(g(1366).map(f => Number(f.cls)))) < 5e-4, pagina + " CLS 1366");
+    assert.ok(Math.abs(numero(cls390) - mediana(g(390).map(f => Number(f.cls)))) < 5e-4, pagina + " CLS 390");
+  }
+});

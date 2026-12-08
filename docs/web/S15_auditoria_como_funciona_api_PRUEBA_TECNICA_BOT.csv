@@ -1,0 +1,13 @@
+﻿pagina,modo,idioma,ancho,url,estado_http,estado_esperado,lang,dir,dir_ok,titulo,h1,saltar,desborde,axe_reglas,axe_nodos,axe_ids,errores_js,errores_consola,recursos_propios,recursos_externos,api_github,cancelados,ms_listo,rotulo
+como-funciona.html,profesor,es-PE,1366,como-funciona.html?lang=es-PE,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,3428,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,es-PE,390,como-funciona.html?lang=es-PE,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1881,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,en-US,1366,como-funciona.html?lang=en-US,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1775,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,en-US,390,como-funciona.html?lang=en-US,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1786,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,ar-EG,1366,como-funciona.html?lang=ar-EG,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2073,PRUEBA_TECNICA_BOT
+como-funciona.html,profesor,ar-EG,390,como-funciona.html?lang=ar-EG,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1866,PRUEBA_TECNICA_BOT
+como-funciona.html,real,es-PE,1366,como-funciona.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1896,PRUEBA_TECNICA_BOT
+como-funciona.html,real,es-PE,390,como-funciona.html?lang=es-PE&modo=real,200,200,es-PE,ltr,true,Cómo funciona · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1843,PRUEBA_TECNICA_BOT
+como-funciona.html,real,en-US,1366,como-funciona.html?lang=en-US&modo=real,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1807,PRUEBA_TECNICA_BOT
+como-funciona.html,real,en-US,390,como-funciona.html?lang=en-US&modo=real,200,200,en-US,ltr,true,How it works · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2453,PRUEBA_TECNICA_BOT
+como-funciona.html,real,ar-EG,1366,como-funciona.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,1809,PRUEBA_TECNICA_BOT
+como-funciona.html,real,ar-EG,390,como-funciona.html?lang=ar-EG&modo=real,200,200,ar-EG,rtl,true,كيف يعمل · Ernesto Investing AI,1,true,0,0,0,,0,0,0,0,0,0,2541,PRUEBA_TECNICA_BOT

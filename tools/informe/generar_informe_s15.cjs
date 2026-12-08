@@ -14,7 +14,7 @@ const { Document, Packer, Paragraph, AlignmentType, TableOfContents, PageBreak }
 const RAIZ = path.resolve(__dirname, "..", "..");
 const SALIDA = process.argv[2];
 if (!SALIDA) { console.error("Uso: node tools/informe/generar_informe_s15.cjs <cuerpo.docx>"); process.exit(1); }
-const { leerTxt, leer, csv, mediana, n, ent, lista, GRANATE, run, p, h1, h2, vineta, enlace, codigo, figura, figuras, tabla,
+const { leerTxt, leer, existe, csv, mediana, n, ent, lista, GRANATE, run, p, h1, h2, vineta, enlace, codigo, figura, figuras, tabla,
   numeracion, estilos, pagina, contadores } = require("./docx_comun.cjs")(RAIZ);
 
 /* ── Fuentes ── */
@@ -104,7 +104,9 @@ function cambio(m) {
   if (dif === 0) return "sin cambio";
   if (m.unidad === "sí/no") return `de «${val(m.a, m.unidad)}» a «${val(m.d, m.unidad)}»`;
   const signo = dif > 0 ? "+" : "−";
-  return `${signo}${val(Math.abs(dif), m.unidad)}` + (m.a !== 0 ? ` (${signo}${n(Math.abs(100 * dif / m.a), 1)} %)` : "");
+  // Porcentaje con un decimal solo si hace falta (−100 %, −1,3 %) y espacio duro antes de «%», para que no se parta
+  const pct = Math.abs(100 * dif / m.a).toLocaleString("es", { maximumFractionDigits: 1 });
+  return `${signo}${val(Math.abs(dif), m.unidad)}` + (m.a !== 0 ? ` (${signo}${pct} %)` : "");
 }
 const filasHallazgos = MED_H.map(m => {
   const partes = m.metrica.split(" · ");
@@ -174,7 +176,31 @@ const contarPy = dir => fs.readdirSync(path.join(RAIZ, dir)).filter(f => f.endsW
   .reduce((s, f) => s + (leerTxt(path.join(dir, f)).match(/^\s*def test_/gm) || []).length, 0);
 const PY_TESTS = contarPy("tests/datos") + contarPy("pipeline/tests");
 const SPECS = ["tests/e2e", "tests/a11y"].flatMap(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => f.endsWith(".spec.mjs")));
-const PROMPTS = (leerTxt("PROMPTS_USADOS.md").split("## Prompts en orden cronológico")[1].match(/^### /gm) || []).length;
+// Solo los encabezados de entrada (### AAAA-MM-DD …): el texto de un prompt puede traer sus propios «###»
+const PROMPTS = (leerTxt("PROMPTS_USADOS.md").split("## Prompts en orden cronológico")[1].match(/^### \d{4}-\d{2}-\d{2}/gm) || []).length;
+
+// Auditoría del sitio publicado y medición final de todas las páginas (T-137); si aún no existen, la sección se omite
+const ARCH_AUD = "docs/web/S15_auditoria_sitio_publicado_PRUEBA_TECNICA_BOT.csv", ARCH_RUTAS = "docs/web/S15_rutas_sitio_publicado_PRUEBA_TECNICA_BOT.csv";
+const AUD = existe(ARCH_AUD) ? csv(ARCH_AUD) : [], AUD_RUTAS = existe(ARCH_RUTAS) ? csv(ARCH_RUTAS) : [];
+const AUD_META = existe(ARCH_AUD.replace(/\.csv$/, ".json")) ? leer(ARCH_AUD.replace(/\.csv$/, ".json")).meta : {};
+const audCon = c => AUD.filter(f => Number(f[c]) > 0).length;
+// Nombres legibles de los casos de ruta de auditar_publicado.mjs (los identificadores van sin tildes)
+const NOMBRE_CASO = { recurso: "cambio de activo", filtro: "filtro", atras: "Atrás", adelante: "Adelante", recarga: "recarga",
+  enlace_compartido: "enlace compartido", recurso_inexistente: "activo inexistente", ruta_desconocida: "ruta desconocida",
+  modo_real: "«?modo=real»", service_worker: "service worker", version_publicada: "versión publicada" };
+const AUD_FILAS = [["Estado HTTP distinto del esperado (200; 404 en la ruta inexistente)", AUD.filter(f => f.estado_http !== f.estado_esperado).length],
+  ["Errores de JavaScript", audCon("errores_js")], ["Errores en la consola", audCon("errores_consola")],
+  ["Recursos propios o de la CDN fallidos", AUD.filter(f => Number(f.recursos_propios) + Number(f.recursos_externos) > 0).length],
+  ["Violaciones de axe (WCAG 2.2 A y AA)", audCon("axe_reglas")], ["Desborde horizontal", audCon("desborde")],
+  ["lang o dir distintos del idioma pedido", AUD.filter(f => f.dir_ok !== "true").length],
+  ["Sin título, sin «Saltar al contenido» primero o con más o menos de un h1", AUD.filter(f => !f.titulo || f.saltar !== "true" || f.h1 !== "1").length]];
+const FINAL = csv("docs/rendimiento/S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv").filter(f => f.version === "final" && (f.perfil || "local") === "local");
+const FINAL_MED = [...new Set(FINAL.map(f => f.pagina + "|" + f.ancho))].map(k => { const [pag, ancho] = k.split("|"), g = FINAL.filter(f => f.pagina === pag && f.ancho === ancho);
+  return { pag, ancho, lcp: mediana(g.map(f => +f.lcp_ms)), cls: mediana(g.map(f => +f.cls)), axe: Math.max(...g.map(f => +f.axe_nodos || 0)),
+    obj: Math.max(...g.map(f => +f.obj_menor24 || 0)), des: Math.max(...g.map(f => Math.max(+f.desborde || 0, +f.desborde_360 || 0, +f.desborde_768 || 0))),
+    err: Math.max(...g.map(f => (+f.errores_js || 0) + (+f.recursos_error || 0))) }; });
+const FINAL_PEOR = FINAL_MED.slice().sort((a, b) => b.lcp - a.lcp)[0];
+const nombrePag = arch => { const x = NAV.find(q => q[0] === arch); return x ? ES.nav[x[1].split(".")[1]] || ES.shell[x[1].split(".")[1]] || arch : arch; };
 
 /* ── Documento ── */
 const URL_EVAL = URL_REPO + "/blob/main/docs/evaluacion/S15_evaluacion_heuristica_WCAG.md";
@@ -263,6 +289,16 @@ const cuerpo = [
   vineta(["Pruebas al generar este informe: ", { bold: true }], `${ent(UNIT_OK)} de ${ent(UNIT)} unitarias de JavaScript en verde (también validan los ${ent(IDIOMAS.length)} diccionarios), ${ent(PY_TESTS)} de Python y ${ent(SPECS.length)} archivos de pruebas de navegador.`),
   vineta(["Reglas que se cumplen en el código: ", { bold: true }], "data/ no se modifica; data_real/ solo lo escribe el bot; ninguna cifra escrita a mano; clasificación solo SUBE ▲ o BAJA ▼, con palabra y símbolo; sin secretos; licencia CC BY 4.0 y atribución; aviso educativo visible; comentarios en español."),
 
+  ...(AUD.length ? [
+    h2("7.1 Auditoría del sitio publicado"),
+    p(`La CI prueba el sitio servido en local. Antes de la entrega se recorrió la URL pública (${URL_SITIO}) con tools/evaluacion/auditar_publicado.mjs, con su red, su service worker y la hora real: ${ent(new Set(AUD.map(f => f.pagina)).size - 1)} páginas y una ruta inexistente × ${ent(new Set(AUD.map(f => f.modo)).size)} modos × ${ent(new Set(AUD.map(f => f.idioma)).size)} idiomas × ${ent(new Set(AUD.map(f => f.ancho)).size)} anchos (${ent(AUD.length)} combinaciones), cada una en un perfil limpio${AUD_META.inicio ? `, el ${fechaLarga(AUD_META.inicio.slice(0, 10))}` : ""}.`),
+    ...tabla("Auditoría del sitio publicado: combinaciones con problema", ["Comprobación", "Combinaciones"], AUD_FILAS.map(([q, k]) => [q, k ? `${ent(k)} de ${ent(AUD.length)}` : "Ninguna"]), [7, 2.4]),
+    p(`${AUD_RUTAS.length ? `Además, ${AUD_RUTAS.filter(r => r.resultado === "ok").length === AUD_RUTAS.length ? `los ${ent(AUD_RUTAS.length)} casos de ruta se cumplen en el Dashboard publicado` : `${ent(AUD_RUTAS.filter(r => r.resultado === "ok").length)} de ${ent(AUD_RUTAS.length)} casos de ruta se cumplen en el Dashboard publicado`}: ${lista(AUD_RUTAS.map(r => NOMBRE_CASO[r.caso] || r.caso.replace(/_/g, " ")))}. ` : ""}La auditoría encontró un detalle que la CI no veía: en una ruta inexistente profunda (/repo/a/b.html), el navegador pedía los estilos y los scripts desde la carpeta inexistente antes de que la página fijara su base; se corrigió en 404.html y una prueba unitaria lo vigila.`),
+  ] : []),
+  ...(FINAL_MED.length ? [
+    h2("7.2 Medición final de todas las páginas"),
+    p(`Con el mismo método de la sección 4 (${ent(new Set(FINAL.map(f => f.repeticion)).size)} repeticiones y la mediana, sitio servido en local), sobre las ${ent(new Set(FINAL_MED.map(m => m.pag)).size)} páginas a ${lista([...new Set(FINAL_MED.map(m => m.ancho))].map(a => a + " px"))}: ${FINAL_MED.every(m => m.cls === 0) ? "CLS 0 en todas" : `CLS máximo ${n(Math.max(...FINAL_MED.map(m => m.cls)), 3)}`}; LCP ${FINAL_MED.every(m => m.lcp <= 2500) ? "por debajo de 2,5 s en todas" : "por encima de 2,5 s en alguna"}, el más alto en ${nombrePag(FINAL_PEOR.pag)} a ${FINAL_PEOR.ancho} px (${ent(FINAL_PEOR.lcp)} ms); ${FINAL_MED.every(m => !m.axe && !m.obj && !m.des && !m.err) ? "sin violaciones de axe, objetivos menores de 24 px, desborde ni errores." : "ver la tabla del README de rendimiento para las páginas con observaciones."} La tabla por página está en docs/rendimiento/README.md (sección «Medición final»).`),
+  ] : []),
   h1("8. Limitaciones"),
   vineta("No hubo pruebas con personas. La evaluación es experta y asistida por IA; el modelo mental de Norman figura «sin evidencia» y H-12 (si «DataLab» se entiende) queda por confirmar."),
   vineta("Las mediciones son de laboratorio, en un solo equipo y una sola red local, con Microsoft Edge. No se midió INP ni datos de campo, ni se probó en Safari o Firefox, ni con lectores de pantalla reales."),
@@ -274,7 +310,8 @@ const cuerpo = [
   p("Claude Code (Claude Opus 5.5) desarrolló el sitio y la documentación bajo la coordinación del equipo, que aprobó los planes, decidió y revisó cada PR. En la Semana 15 la IA hizo:"),
   vineta("la evaluación heurística y WCAG, y las correcciones con sus mediciones;"),
   vineta("el análisis de tareas, el prototipo (sin Figma Make) y el módulo «Cómo funciona»;"),
-  vineta("el README, el mapa de temas y este informe, generado desde el repositorio con tools/informe/generar_informe_s15.cjs."),
+  vineta("el README, el mapa de temas y este informe, generado desde el repositorio con tools/informe/generar_informe_s15.cjs;"),
+  vineta("la auditoría del sitio publicado y la medición final de todas las páginas (sección 7)."),
   p(`La PPT y el video los preparan los integrantes. El video lo graban y narran ellos mismos, operando la web en vivo; no se genera con IA. Los prompts literales (${ent(PROMPTS)} entradas) están en PROMPTS_USADOS.md y la declaración completa en docs/ia/DECLARACION_USO_IA.md.`),
   p(["Créditos: ", { bold: true }], "material base y datos sintéticos del docente (CC BY 4.0); datos reales de Yahoo Finance obtenidos con yfinance (proyecto no afiliado a Yahoo), con fines educativos. No es asesoría de inversión.")
 ];
