@@ -100,11 +100,17 @@
     });
   }
 
-  function mostrarErrores(err) {
+  /** H-07 (Nielsen 9): si falta efectivo o acciones, el error dice cuántas sí alcanzan (o cuántas tiene la persona). */
+  function textoError(codigo, orden, p) {
+    const max = orden && (codigo === "efectivo" || codigo === "insuficiente") ? EIA.cartera.maximo(cartera(), orden, p) : 0;
+    return max > 0 ? t("trading.error_" + codigo + "_max", { n: max }) : t("trading.error_" + codigo);
+  }
+
+  function mostrarErrores(err, orden, p) {
     const campos = [["cantidad", "#orden-cantidad", "#orden-cantidad-error"], ["ticker", "#orden-activo", "#orden-activo-error"]];
     let primero = null;
     for (const [campo, input, msj] of campos) {
-      if (err[campo]) { $(input).setAttribute("aria-invalid", "true"); $(msj).textContent = t("trading.error_" + err[campo]); primero = primero || $(input); }
+      if (err[campo]) { $(input).setAttribute("aria-invalid", "true"); $(msj).textContent = textoError(err[campo], orden, p); primero = primero || $(input); }
       else { $(input).removeAttribute("aria-invalid"); $(msj).textContent = ""; }
     }
     const hay = Object.keys(err).length;
@@ -115,7 +121,7 @@
   function enviar() {
     const o = leerOrden(), p = precio(o.ticker), c = cartera();
     const err = EIA.cartera.validar(c, o, p);
-    mostrarErrores(err);
+    mostrarErrores(err, o, p);
     if (Object.keys(err).length) return;
     // Confirmación con el resumen de la orden (Spec W13 G.4, Operación: «orden simulada, confirmación»)
     const n = Number(o.cantidad), total = n * p, despues = o.lado === "C" ? c.efectivo - total : c.efectivo + total;

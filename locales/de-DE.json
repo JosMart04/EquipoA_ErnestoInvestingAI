@@ -63,7 +63,10 @@
     "ayuda": "Hilfe",
     "acerca": "Über",
     "recomendaciones": "Empfehlungen",
-    "bloque_recomendaciones": "Empfehlungen"
+    "bloque_recomendaciones": "Empfehlungen",
+    "insignia_ia": "KI",
+    "insignia_ia_sr": "{modulo}, nutzt KI-Modelle",
+    "insignia_ia_desc": "nutzt KI-Modelle"
   },
   "shell": {
     "datos": "Daten:",
@@ -162,7 +165,10 @@
     "atajos_cambiar": "In den Einstellungen ändern",
     "instalar_app": "App installieren",
     "instalar_titulo": "Ernesto Investing AI auf diesem Gerät installieren: öffnet sich im eigenen Fenster und funktioniert offline",
-    "menu_instalar": "App installieren"
+    "menu_instalar": "App installieren",
+    "cinta_ventana": "Kurse: mit den Pfeiltasten blättern",
+    "modo_profesor_desc": "Synthetische Übungsdaten des Kurses: ein festes Szenario, keine echten Preise",
+    "modo_real_desc": "Echte Kurse von Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -197,7 +203,14 @@
     "que_tan_bien": "Wie gut es das tut",
     "por_que": "Warum es sagt, was es sagt",
     "controlas": "Was Sie steuern",
-    "ignorar": "Wie Sie es ignorieren"
+    "ignorar": "Wie Sie es ignorieren",
+    "pauta_que_hace": "klarstellen, was das System kann",
+    "pauta_que_tan_bien": "klarstellen, wie gut es das kann",
+    "pauta_por_que": "erklären, warum das System getan hat, was es getan hat",
+    "pauta_controlas": "globale Kontrolle darüber geben, was das System beobachtet",
+    "pauta_ignorar": "Verwerfen oder Ignorieren ermöglichen",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "Die Codes sind Richtlinien für die Mensch-KI-Interaktion von Amershi et al. ({anio}): {lista}."
   },
   "tabla": {
     "ordenada_asc": "Tabelle nach {columna} sortiert, kleinster Wert zuerst.",
@@ -295,7 +308,11 @@
     "serie_cierre": "Schlusskurs von {ticker}",
     "rango_vacio_titulo": "Keine Handelstage in diesem Zeitraum",
     "col_detalle": "Details",
-    "ver_detalle": "Details zu {ticker} ansehen"
+    "ver_detalle": "Details zu {ticker} ansehen",
+    "col_ir": "Gehe zu",
+    "nota_riesgo_profesor": "In DataLab sind die jährliche Volatilität und das Beta Parameter des Szenarios der Lehrveranstaltung (Datendatei): Sie werden nicht aus den Preisen berechnet. Deshalb kann der Vergleich, der sie berechnet, andere Werte zeigen.",
+    "nota_riesgo_real": "Die jährliche Volatilität und das Beta werden aus den Schlusskursen des letzten Jahres berechnet; der Vergleich berechnet sie für den Zeitraum, den Sie wählen.",
+    "enlace_de": "{texto} von {ticker}"
   },
   "a11y": {
     "titulo": "Barrierefreiheitszentrum",
@@ -577,7 +594,9 @@
     "confirmar_venta": "Verkauf bestätigen",
     "efectivo_despues": "Bargeld nach der Order",
     "orden_cancelada": "Order abgebrochen; nichts wurde gesendet.",
-    "ver_historial": "Vollständige Historie ansehen"
+    "ver_historial": "Vollständige Historie ansehen",
+    "error_efectivo_max": "Sie haben nicht genug Bargeld für diese Order: Sie können höchstens {n} kaufen.",
+    "error_insuficiente_max": "Sie haben nicht so viele Aktien dieses Wertpapiers zum Verkaufen: Sie haben {n}."
   },
   "leaderboard": {
     "titulo_pagina": "Rangliste · Ernesto Investing AI",
@@ -1422,7 +1441,9 @@
     "corr_caption": "Korrelation der täglichen Renditen zwischen den gewählten Wertpapieren",
     "corr_minimo": "Wählen Sie mindestens zwei Wertpapiere, um ihre Korrelation zu sehen.",
     "anuncio_agregado": "{ticker} zum Vergleich hinzugefügt.",
-    "anuncio_quitado": "{ticker} aus dem Vergleich entfernt."
+    "anuncio_quitado": "{ticker} aus dem Vergleich entfernt.",
+    "nota_difiere_profesor": "In DataLab können sie von denen im Dashboard und in den Wertpapierdetails abweichen, die die Parameter des Szenarios der Lehrveranstaltung zeigen.",
+    "nota_difiere_real": "Das Dashboard und die Wertpapierdetails berechnen sie immer aus den Schlusskursen des letzten Jahres."
   },
   "ordenes": {
     "titulo_pagina": "Orderhistorie · Ernesto Investing AI",
@@ -1679,7 +1700,15 @@
     "vacio_titulo_aceptadas": "Noch keine angenommen",
     "vacio_aceptadas": "Wenn Sie eine Empfehlung annehmen, kommt das Wertpapier auf Ihre Watchlist und Sie können es ins Trading übernehmen.",
     "vacio_titulo_descartadas": "Keine verworfen",
-    "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen."
+    "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen.",
+    "filtro_senal": "Signal",
+    "senal_todas": "Alle",
+    "conteo": {
+      "one": "{n} von {total} Empfehlungen wird angezeigt.",
+      "other": "{n} von {total} Empfehlungen werden angezeigt."
+    },
+    "vacio_filtros_titulo": "Keine Empfehlungen für diese Filter",
+    "vacio_filtros": "Ändern Sie das Signal oder deaktivieren Sie „Nur meine Beobachtungsliste“."
   },
   "menu": {
     "titulo": "Aktionen für {ticker}",

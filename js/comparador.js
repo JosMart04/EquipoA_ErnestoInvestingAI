@@ -62,6 +62,8 @@
   }
 
   function pintarResultados() {
+    // H-05 (Nielsen 4): por qué la volatilidad y la beta pueden no coincidir con las del Dashboard y Detalle de activo
+    $("#nota-difiere").textContent = t(EIA.modo() === "real" ? "comparador.nota_difiere_real" : "comparador.nota_difiere_profesor");
     if (!sel.length) {
       $("#grafico").innerHTML = EIA.ui.vacio({ icono: "comparar", titulo: t("comparador.vacio_titulo"), texto: t("comparador.vacio_texto") });
       $("#metricas").innerHTML = ""; $("#correlacion").innerHTML = "";

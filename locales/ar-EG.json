@@ -63,7 +63,10 @@
     "ayuda": "المساعدة",
     "acerca": "حول النظام",
     "recomendaciones": "التوصيات",
-    "bloque_recomendaciones": "التوصيات"
+    "bloque_recomendaciones": "التوصيات",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}، يستخدم نماذج ذكاء اصطناعي",
+    "insignia_ia_desc": "يستخدم نماذج ذكاء اصطناعي"
   },
   "shell": {
     "datos": "البيانات:",
@@ -170,7 +173,10 @@
     "atajos_cambiar": "التغيير من الإعدادات",
     "instalar_app": "تثبيت التطبيق",
     "instalar_titulo": "ثبّت Ernesto Investing AI على هذا الجهاز: يفتح في نافذته الخاصة ويعمل دون اتصال",
-    "menu_instalar": "تثبيت التطبيق"
+    "menu_instalar": "تثبيت التطبيق",
+    "cinta_ventana": "الأسعار: مرّر بمفاتيح الأسهم",
+    "modo_profesor_desc": "بيانات اصطناعية للمقرر: سيناريو ثابت، وليست أسعارًا حقيقية",
+    "modo_real_desc": "أسعار حقيقية من Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -209,7 +215,14 @@
     "que_tan_bien": "ما مدى جودته",
     "por_que": "لماذا يقول ما يقوله",
     "controlas": "ما الذي تتحكم فيه",
-    "ignorar": "كيف تتجاهله"
+    "ignorar": "كيف تتجاهله",
+    "pauta_que_hace": "توضيح ما يستطيع النظام فعله",
+    "pauta_que_tan_bien": "توضيح مدى جودة أدائه",
+    "pauta_por_que": "شرح سبب ما فعله النظام",
+    "pauta_controlas": "منح تحكم شامل فيما يراقبه النظام",
+    "pauta_ignorar": "إتاحة الرفض أو التجاهل",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "الرموز إرشادات للتفاعل بين الإنسان والذكاء الاصطناعي من Amershi وآخرين ({anio}): {lista}."
   },
   "tabla": {
     "ordenada_asc": "الجدول مرتّب حسب {columna}، من الأصغر إلى الأكبر.",
@@ -323,7 +336,11 @@
     "serie_cierre": "إغلاق {ticker}",
     "rango_vacio_titulo": "لا توجد جلسات في هذا النطاق",
     "col_detalle": "التفاصيل",
-    "ver_detalle": "عرض تفاصيل {ticker}"
+    "ver_detalle": "عرض تفاصيل {ticker}",
+    "col_ir": "انتقل إلى",
+    "nota_riesgo_profesor": "في DataLab، التقلب السنوي وبيتا هما معاملا سيناريو المقرر (ملف البيانات): لا يُحسبان من الأسعار. لذلك قد تعرض المقارنة، التي تحسبهما، قيمًا أخرى.",
+    "nota_riesgo_real": "يُحسب التقلب السنوي وبيتا من أسعار إغلاق السنة الأخيرة؛ أما المقارنة فتحسبهما للفترة التي تختارها.",
+    "enlace_de": "{texto}: {ticker}"
   },
   "a11y": {
     "titulo": "مركز إمكانية الوصول",
@@ -629,7 +646,9 @@
     "confirmar_venta": "تأكيد البيع",
     "efectivo_despues": "النقد بعد الأمر",
     "orden_cancelada": "أُلغي الأمر؛ لم يُرسل شيء.",
-    "ver_historial": "عرض السجل الكامل"
+    "ver_historial": "عرض السجل الكامل",
+    "error_efectivo_max": "لا يكفي نقدك لهذا الأمر: يمكنك شراء {n} على الأكثر.",
+    "error_insuficiente_max": "لا تملك هذا العدد من أسهم هذا الأصل لبيعه: لديك {n}."
   },
   "leaderboard": {
     "titulo_pagina": "لوحة الصدارة · Ernesto Investing AI",
@@ -1534,7 +1553,9 @@
     "corr_caption": "ارتباط العوائد اليومية بين الأصول المختارة",
     "corr_minimo": "اختر أصلين على الأقل لرؤية ارتباطهما.",
     "anuncio_agregado": "أُضيف {ticker} إلى المقارنة.",
-    "anuncio_quitado": "أُزيل {ticker} من المقارنة."
+    "anuncio_quitado": "أُزيل {ticker} من المقارنة.",
+    "nota_difiere_profesor": "في DataLab قد لا تتطابق مع قيم لوحة المعلومات وتفاصيل الأصل، اللتين تعرضان معاملات سيناريو المقرر.",
+    "nota_difiere_real": "تحسبهما لوحة المعلومات وتفاصيل الأصل دائمًا من أسعار إغلاق السنة الأخيرة."
   },
   "ordenes": {
     "titulo_pagina": "سجل الأوامر · Ernesto Investing AI",
@@ -1807,7 +1828,19 @@
     "vacio_titulo_aceptadas": "لم تقبل أي توصية بعد",
     "vacio_aceptadas": "عند قبول توصية ينتقل الأصل إلى قائمة المتابعة ويمكنك نقله إلى التداول.",
     "vacio_titulo_descartadas": "لم تستبعد أي توصية",
-    "vacio_descartadas": "ما تستبعده يبقى هنا ويمكن استعادته."
+    "vacio_descartadas": "ما تستبعده يبقى هنا ويمكن استعادته.",
+    "filtro_senal": "الإشارة",
+    "senal_todas": "الكل",
+    "conteo": {
+      "zero": "لا تظهر أي توصية من {total}.",
+      "one": "تظهر توصية واحدة من {total}.",
+      "two": "تظهر توصيتان من {total}.",
+      "few": "تظهر {n} توصيات من {total}.",
+      "many": "تظهر {n} توصية من {total}.",
+      "other": "تظهر {n} توصية من {total}."
+    },
+    "vacio_filtros_titulo": "لا توجد توصيات تطابق هذه المرشحات",
+    "vacio_filtros": "غيّر الإشارة أو ألغِ تحديد «قائمة مراقبتي فقط»."
   },
   "menu": {
     "titulo": "إجراءات {ticker}",

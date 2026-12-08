@@ -276,11 +276,13 @@
   function pintarVerificacion() {
     const v = V.verificacion, g = verificacionGlobal(D.c06);
     const estado = ok => `<span class="${ok ? "up" : "dn"}"><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(t(ok ? "regresion.cumple" : "regresion.no_cumple"))}</span>`;
+    // H-13 (WCAG 1.4.10 y 1.4.12): dentro del contenedor desplazable del sitio, como las demás tablas; con texto
+    // espaciado a 320 px se desplaza la tabla y no la página
     $("#verificacion").innerHTML = `<h2>${esc(t("regresion.verif_titulo"))}</h2>
-<table><caption>${esc(t("regresion.verif_caption", { ticker: V.ticker }))}</caption>
+<div class="tw" role="region" tabindex="0" aria-label="${esc(t("regresion.verif_caption", { ticker: V.ticker }))}"><table><caption>${esc(t("regresion.verif_caption", { ticker: V.ticker }))}</caption>
 <thead><tr><th scope="col" class="l">${esc(t("regresion.verif_col_regla"))}</th><th scope="col">${esc(t("regresion.verif_col_valor"))}</th><th scope="col" class="l">${esc(t("regresion.verif_col_resultado"))}</th></tr></thead>
 <tbody><tr><th scope="row" class="l">${esc(t("regresion.verif_literal", { tol: usd(TOLERANCIA_GUIA) }))}</th><td>${esc(t("regresion.verif_diferencia", { dif: EIA.fmt.usd(v.literal.diferencia, 4) }))}</td><td class="l">${estado(v.literal.cumple)}</td></tr>
-<tr><th scope="row" class="l">${esc(t("regresion.verif_inversa", { d: DECIMALES_RETORNO }))}</th><td>${esc(t("regresion.verif_calculado", { calc: EIA.fmt.pct(v.inversa.calculado), r: EIA.fmt.pct(V.retorno) }))}</td><td class="l">${estado(v.inversa.cumple)}</td></tr></tbody></table>
+<tr><th scope="row" class="l">${esc(t("regresion.verif_inversa", { d: DECIMALES_RETORNO }))}</th><td>${esc(t("regresion.verif_calculado", { calc: EIA.fmt.pct(v.inversa.calculado), r: EIA.fmt.pct(V.retorno) }))}</td><td class="l">${estado(v.inversa.cumple)}</td></tr></tbody></table></div>
 <p>${esc(t("regresion.verif_global", { literal: g.literal, inversa: g.inversa, total: g.total, lista: g.fallanLiteral.join(", ") }))}</p>
 <p class="mut">${esc(t("regresion.verif_explica", { d: DECIMALES_RETORNO }))}</p>`;
   }

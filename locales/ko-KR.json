@@ -63,7 +63,10 @@
     "ayuda": "도움말",
     "acerca": "정보",
     "recomendaciones": "추천",
-    "bloque_recomendaciones": "추천"
+    "bloque_recomendaciones": "추천",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}(AI 모델 사용)",
+    "insignia_ia_desc": "AI 모델 사용"
   },
   "shell": {
     "datos": "데이터:",
@@ -160,7 +163,10 @@
     "atajos_cambiar": "설정에서 변경",
     "instalar_app": "앱 설치",
     "instalar_titulo": "이 기기에 Ernesto Investing AI 설치: 별도 창에서 열리고 오프라인에서도 작동합니다",
-    "menu_instalar": "앱 설치"
+    "menu_instalar": "앱 설치",
+    "cinta_ventana": "시세: 화살표 키로 스크롤",
+    "modo_profesor_desc": "수업용 합성 데이터: 고정된 시나리오이며 실제 가격이 아닙니다",
+    "modo_real_desc": "Yahoo Finance의 실제 가격"
   },
   "aviso": {
     "profesor": {
@@ -194,7 +200,14 @@
     "que_tan_bien": "얼마나 잘하는지",
     "por_que": "왜 그렇게 말하는지",
     "controlas": "내가 조정할 수 있는 것",
-    "ignorar": "무시하는 방법"
+    "ignorar": "무시하는 방법",
+    "pauta_que_hace": "시스템이 무엇을 할 수 있는지 명확히 하기",
+    "pauta_que_tan_bien": "얼마나 잘하는지 명확히 하기",
+    "pauta_por_que": "시스템이 왜 그렇게 했는지 설명하기",
+    "pauta_controlas": "시스템이 살피는 대상을 전체적으로 제어하게 하기",
+    "pauta_ignorar": "거절하거나 무시할 수 있게 하기",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "코드는 Amershi 외({anio})의 사람-AI 상호작용 지침입니다: {lista}."
   },
   "tabla": {
     "ordenada_asc": "표를 {columna} 기준으로 작은 값부터 정렬했습니다.",
@@ -288,7 +301,11 @@
     "serie_cierre": "{ticker} 종가",
     "rango_vacio_titulo": "이 범위에는 거래일이 없습니다",
     "col_detalle": "상세",
-    "ver_detalle": "{ticker} 상세 보기"
+    "ver_detalle": "{ticker} 상세 보기",
+    "col_ir": "이동",
+    "nota_riesgo_profesor": "DataLab에서 연간 변동성과 베타는 수업 시나리오의 매개변수(데이터 파일)이며 가격으로 계산하지 않습니다. 그래서 이를 계산하는 비교 화면에서는 다른 값이 나올 수 있습니다.",
+    "nota_riesgo_real": "연간 변동성과 베타는 최근 일 년의 종가로 계산합니다. 비교 화면에서는 선택한 기간으로 계산합니다.",
+    "enlace_de": "{ticker} {texto}"
   },
   "a11y": {
     "titulo": "접근성 센터",
@@ -564,7 +581,9 @@
     "confirmar_venta": "매도 확인",
     "efectivo_despues": "주문 후 현금",
     "orden_cancelada": "주문을 취소했습니다. 아무것도 보내지 않았습니다.",
-    "ver_historial": "전체 내역 보기"
+    "ver_historial": "전체 내역 보기",
+    "error_efectivo_max": "이 주문에 필요한 현금이 부족합니다. 최대 {n}주까지 살 수 있습니다.",
+    "error_insuficiente_max": "매도할 이 자산의 주식이 그만큼 없습니다. 보유 수량은 {n}주입니다."
   },
   "leaderboard": {
     "titulo_pagina": "순위표 · Ernesto Investing AI",
@@ -1394,7 +1413,9 @@
     "corr_caption": "선택한 자산 간 일간 수익률의 상관관계",
     "corr_minimo": "상관관계를 보려면 자산을 두 개 이상 선택하세요.",
     "anuncio_agregado": "{ticker}을(를) 비교에 추가했습니다.",
-    "anuncio_quitado": "{ticker}을(를) 비교에서 제거했습니다."
+    "anuncio_quitado": "{ticker}을(를) 비교에서 제거했습니다.",
+    "nota_difiere_profesor": "DataLab에서는 수업 시나리오의 매개변수를 보여 주는 대시보드와 자산 상세의 값과 다를 수 있습니다.",
+    "nota_difiere_real": "대시보드와 자산 상세는 항상 최근 일 년의 종가로 계산합니다."
   },
   "ordenes": {
     "titulo_pagina": "주문 내역 · Ernesto Investing AI",
@@ -1647,7 +1668,14 @@
     "vacio_titulo_aceptadas": "아직 수락한 추천이 없습니다",
     "vacio_aceptadas": "추천을 수락하면 자산이 관심 목록에 들어가고 트레이딩으로 옮길 수 있습니다.",
     "vacio_titulo_descartadas": "넘긴 추천이 없습니다",
-    "vacio_descartadas": "넘긴 추천은 여기 남고 되살릴 수 있습니다."
+    "vacio_descartadas": "넘긴 추천은 여기 남고 되살릴 수 있습니다.",
+    "filtro_senal": "신호",
+    "senal_todas": "전체",
+    "conteo": {
+      "other": "추천 {total}개 중 {n}개를 표시합니다."
+    },
+    "vacio_filtros_titulo": "이 필터에 맞는 추천이 없습니다",
+    "vacio_filtros": "신호를 바꾸거나 ‘내 관심 목록만’ 선택을 해제하세요."
   },
   "menu": {
     "titulo": "{ticker} 작업",

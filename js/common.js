@@ -37,7 +37,8 @@
     ["optimizador.html", "nav.optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", 1],
     ["backtesting.html", "nav.backtesting", "backtesting", 1]
   ];
-  /* Barra lateral (Spec W13 G.4): las páginas agrupadas por bloque. [archivo, clave i18n, id, icono, es módulo nuevo].
+  /* Barra lateral (Spec W13 G.4): las páginas agrupadas por bloque. [archivo, clave i18n, id, icono, usa modelos de IA]:
+     los módulos con «Ficha de la IA» llevan la insignia «IA» (H-04; antes una ★ sin leyenda que chocaba con la watchlist).
      PAGES se conserva tal cual por compatibilidad con la base; esta tabla agrega las páginas de soporte. */
   const NAVEGACION = [
     ["mercado", [["index.html", "nav.dashboard", "dashboard", "dashboard"], ["activo.html", "nav.activo", "activo", "activo"], ["comparador.html", "nav.comparador", "comparador", "comparar"]]],
@@ -51,7 +52,7 @@
     ["cuenta", [["perfil.html", "nav.perfil", "perfil", "usuario"], ["configuracion.html", "shell.configuracion", "configuracion", "ajustes"],
       ["ayuda.html", "nav.ayuda", "ayuda", "ayuda"], ["acerca.html", "nav.acerca", "acerca", "info"]]]
   ];
-  /** Todas las páginas de la barra lateral, en orden: [archivo, clave, id, icono, nuevo, bloque]. */
+  /** Todas las páginas de la barra lateral, en orden: [archivo, clave, id, icono, usa IA, bloque]. */
   const PAGINAS_NAV = NAVEGACION.flatMap(([bloque, l]) => l.map(p => [p[0], p[1], p[2], p[3], p[4] || 0, bloque]));
 
   /* ───────────── Utilidades ───────────── */
@@ -214,7 +215,7 @@
     _modo = m; _parcial = false;
     EIA.estado.set("eia_modo", m);
     quitarParametro("modo");
-    if (hayDOM) pintarShell();
+    if (hayDOM) { pintarShell(); EIA.traducir(); } // data-i18n-modo cambia con el modo
     EIA.emit("eia:modo", { modo: m });
     if (hayDOM) EIA.meta().then(mt => {
       pintarShell();
@@ -606,9 +607,16 @@
     const respaldo = base === fuente ? null : await leerDiccionario(fuente).catch(() => null);
     EIA.usarDiccionario(pseudo ? calidad().pseudoDiccionario(dic) : dic, idioma, respaldo);
   };
-  /** Aplica data-i18n (texto) y data-i18n-attr="aria-label=clave,title=clave" (atributos). */
+  /** Aplica data-i18n (texto), data-i18n-modo="prefijo" (texto que depende solo del modo de datos: prefijo_profesor o
+      prefijo_real) y data-i18n-attr="aria-label=clave,title=clave" (atributos). */
   EIA.traducir = function (raiz) {
     $$("[data-i18n]", raiz).forEach(el => { el.textContent = EIA.t(el.dataset.i18n); });
+    /* El texto que depende del modo y no de los JSON (la nota de volatilidad y beta de H-05, en el Dashboard y en
+       Detalle de activo) se escribe aquí, en un solo lugar, con el resto del texto fijo, y cambia con el modo sin
+       esperar a los datos. Se ve al terminar la carga inicial, como el resto de main (html.carga-inicial). */
+    $$("[data-i18n-modo]", raiz).forEach(el => {
+      el.textContent = EIA.t(el.dataset.i18nModo + (EIA.modo() === "real" ? "_real" : "_profesor"));
+    });
     $$("[data-i18n-attr]", raiz).forEach(el => el.dataset.i18nAttr.split(",").forEach(par => {
       const [atributo, clave] = par.split("=");
       if (atributo && clave) el.setAttribute(atributo.trim(), EIA.t(clave.trim()));
@@ -816,6 +824,12 @@
       }
       return e;
     },
+    /** Cuántas acciones permite la orden: al comprar, las que paga el efectivo; al vender, las que se tienen (H-07). */
+    maximo(c, orden, precio) {
+      if (orden.lado === "C") return precio > 0 ? Math.floor((c.efectivo + 1e-9) / precio) : 0;
+      const pos = c.posiciones.find(p => p.ticker === orden.ticker);
+      return pos ? pos.cantidad : 0;
+    },
     /** Ejecuta una orden válida y devuelve una cartera NUEVA (no modifica la recibida). */
     ejecutar(c, orden, precio) {
       const err = EIA.cartera.validar(c, orden, precio);
@@ -941,6 +955,7 @@
     poner("data-contraste", p.contraste ? "alto" : "");
     if (p.contraste) applyTheme(EIA.tema()); // el alto contraste necesita el tema explícito en <html>
     poner("data-movimiento", p.movimiento ? "reducido" : "");
+    ajustarCinta();
     poner("data-espaciado", p.espaciado ? "amplio" : "");
     poner("data-enlaces", p.enlaces ? "subrayados" : "");
     poner("data-fuente", p.fuente ? "legible" : "");
@@ -1014,12 +1029,19 @@
   EIA.ui.icono = (nombre, clase) => `<svg class="ico${clase ? " " + clase : ""}" aria-hidden="true" focusable="false"><use href="assets/iconos.svg?v=${EIA.version}#i-${nombre}"></use></svg>`;
   const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-fondo" width="32" height="32" rx="8"/><path class="logo-trazo" d="M7 21.5l6-6 4 4 8-9"/><path class="logo-trazo" d="M20 10.5h5v5"/></svg>';
   const marca = () => `<a class="brand" href="index.html">${LOGO}<span class="brand-txt">Ernesto <span>Investing AI</span></span></a>`;
+  /** H-04 (Nielsen 4, WCAG 1.3.1): insignia «IA» visible; para el lector de pantalla, la descripción «usa modelos de IA»
+      (aria-describedby a un texto oculto de la barra). El nombre del enlace sigue siendo su texto visible («Clasificación»,
+      WCAG 2.5.3; un aria-label con más texto lo rompía según axe). El tooltip dice «Clasificación, usa modelos de IA»: con
+      la barra plegada la insignia no se ve. */
+  const insigniaIA = () => `<span class="insignia-ia" aria-hidden="true">${esc(EIA.t("nav.insignia_ia"))}</span>`;
+  const atributosEnlace = p => { const r = EIA.t(p[1]);
+    return p[4] ? ` title="${esc(EIA.t("nav.insignia_ia_sr", { modulo: r }))}" aria-describedby="lat-ia-desc"` : ` title="${esc(r)}"`; };
   function plantillaLateral() {
     const t = EIA.t, pagina = document.body.dataset.page, I = EIA.ui.icono;
     const bloques = NAVEGACION.map(([b, l]) => `<p class="lat-bloque" id="lat-${b}">${esc(t("nav.bloque_" + b))}</p><ul aria-labelledby="lat-${b}">${l.map(p =>
-      `<li><a href="${p[0]}"${p[2] === pagina ? ' aria-current="page"' : ""} title="${esc(t(p[1]))}">${I(p[3])}<span class="lat-txt">${esc(t(p[1]))}</span>${p[4] ? '<span class="nuevo" aria-hidden="true">★</span>' : ""}</a></li>`).join("")}</ul>`).join("");
+      `<li><a href="${p[0]}"${p[2] === pagina ? ' aria-current="page"' : ""}${atributosEnlace(p)}>${I(p[3])}<span class="lat-txt">${esc(t(p[1]))}</span>${p[4] ? insigniaIA() : ""}</a></li>`).join("")}</ul>`).join("");
     return `<div class="lat-cab">${marca()}<button id="btn-cerrar-menu" type="button" class="solo-cajon" aria-label="${esc(t("comun.cerrar"))}">${I("cerrar")}</button></div>
-<div id="nav-modulos" class="lat-nav">${bloques}</div>
+<div id="nav-modulos" class="lat-nav">${bloques}<span id="lat-ia-desc" hidden>${esc(t("nav.insignia_ia_desc"))}</span></div>
 <div class="lat-pie"><button id="btn-plegar" type="button" class="solo-fijo" aria-pressed="${plegado()}" title="${esc(t("shell.menu_compacto"))}">${I("plegar")}<span class="lat-txt">${esc(t("shell.menu_compacto"))}</span></button></div>`;
   }
   function plantillaCabecera() {
@@ -1035,8 +1057,9 @@
   <div class="controles">
     <div id="ctl-modo" class="seg" role="group" aria-label="${esc(t("shell.datos_grupo"))}">
       <span class="seg-rot" aria-hidden="true">${esc(t("shell.datos"))}</span>
-      <button type="button" data-modo="profesor" aria-pressed="${modo === "profesor"}">${esc(rotuloProfesor)}</button>
-      <button type="button" data-modo="real" aria-pressed="${modo === "real"}">${esc(rotuloReal)}</button>
+      <button type="button" data-modo="profesor" aria-pressed="${modo === "profesor"}" title="${esc(t("shell.modo_profesor_desc"))}" aria-describedby="desc-modo-profesor">${esc(rotuloProfesor)}</button>
+      <button type="button" data-modo="real" aria-pressed="${modo === "real"}" title="${esc(t("shell.modo_real_desc"))}" aria-describedby="desc-modo-real">${esc(rotuloReal)}</button>
+      <span id="desc-modo-profesor" class="sr">${esc(t("shell.modo_profesor_desc"))}</span><span id="desc-modo-real" class="sr">${esc(t("shell.modo_real_desc"))}</span>
     </div>
     <span class="ctl-idioma">${I("idioma")}<label class="sr" for="ctl-idioma">${esc(t("shell.idioma"))}</label><select id="ctl-idioma">${opcionesIdioma()}</select></span>
     <button id="tema" type="button" class="ctl-ico" aria-pressed="${EIA.tema() === "dark"}" title="${esc(t("shell.tema_titulo"))}">${I("tema")}<span class="ctl-txt">${esc(t("shell.tema"))}</span></button>
@@ -1312,6 +1335,15 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     caja.setAttribute("aria-label", t("shell.cinta"));
     caja.innerHTML = `<button type="button" id="cinta-pausa" class="cinta-pausa" aria-pressed="${pausada}" title="${esc(t("shell.cinta_pausar"))}">${EIA.ui.icono(pausada ? "reproducir" : "pausa")}<span class="sr">${esc(t("shell.cinta_pausar"))}</span></button>
 <div class="cinta-ventana" data-marquesina><ul class="cinta-pista">${items}</ul><ul class="cinta-pista cinta-copia" aria-hidden="true">${items}</ul></div>`;
+    ajustarCinta();
+  }
+  /** H-01 (WCAG 2.1.1 y 4.1.2): con «reducir movimiento» la cinta queda quieta y se desplaza a mano; entonces su ventana
+      entra en el orden de tabulación con un nombre que dice cómo usarla (Safari no enfoca solo los contenedores
+      desplazables). Con la animación no se desplaza (se pausa con su botón) y no agrega una parada de tabulación. */
+  function ajustarCinta() {
+    const v = $(".cinta-ventana"); if (!v) return;
+    if (EIA.movimientoReducido()) { v.tabIndex = 0; v.setAttribute("role", "region"); v.setAttribute("aria-label", EIA.t("shell.cinta_ventana")); }
+    else { v.removeAttribute("tabindex"); v.removeAttribute("role"); v.removeAttribute("aria-label"); }
   }
   /* ───────────── Buscador global (tecla B o el botón de la barra): activos, páginas y acciones — patrón combobox con listbox (WAI-ARIA) ───────────── */
   /** Minúsculas, sin tildes ni marcas combinantes, en cualquier escritura (la misma idea que la voz). Pura. */
@@ -1404,7 +1436,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     activo: false,
     iniciar() {
       EIA.estado.set("eia_tour", "visto");
-      const franja = $(".franja-tour"); if (franja) franja.remove();
+      const franja = $(".franja-tour"); if (franja) { franja.remove(); reservarAbajo(); }
       if (menuAbierto) alternarMenu(false);
       EIA.tour.activo = true;
       EIA.tour._previo = document.activeElement;
@@ -1472,6 +1504,27 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       EIA.ui.anunciar(EIA.t("shell.tour_fin"));
     }
   };
+  /** H-02 y H-03 (WCAG 2.4.11): alto que tapan las capas fijas de abajo, dado el alto de la ventana y el borde superior
+      de cada capa, más un margen. Pura. */
+  EIA.reservaAbajo = (alto, topes, margen = 8) => topes.length ? Math.max(0, Math.ceil(alto - Math.min(...topes))) + margen : 0;
+  /* El documento reserva ese alto con scroll-padding-bottom (--reserva-abajo en css/styles.css): al enfocar con Tab, el
+     navegador deja el control por encima de «SIMULACIÓN» (fija abajo en el celular) y de «¿Primera vez aquí?». */
+  const CAPAS_ABAJO = ".franja-sim, .franja-tour";
+  let _obsReserva = null;
+  function reservarAbajo() {
+    const alto = global.innerHeight;
+    const topes = $$(CAPAS_ABAJO).filter(e => e.getClientRects().length && getComputedStyle(e).position === "fixed")
+      .map(e => e.getBoundingClientRect().top).filter(t => t > alto / 2);
+    document.documentElement.style.setProperty("--reserva-abajo", EIA.reservaAbajo(alto, topes) + "px");
+  }
+  /** Vuelve a medir cuando una capa cambia de alto (texto que se parte, idioma, fuente) o aparece. */
+  function vigilarReserva() {
+    if (global.ResizeObserver) {
+      if (_obsReserva) _obsReserva.disconnect(); else _obsReserva = new global.ResizeObserver(() => reservarAbajo());
+      $$(CAPAS_ABAJO).forEach(e => _obsReserva.observe(e));
+    }
+    reservarAbajo();
+  }
   /** Franja «¿Primera vez?» en el Dashboard mientras no se haya hecho ni descartado el recorrido. */
   function ofrecerTour() {
     if (document.body.dataset.page !== "dashboard" || EIA.estado.get("eia_tour") || $(".franja-tour")) return;
@@ -1482,9 +1535,10 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     f.innerHTML = `${EIA.ui.icono("ayuda")}<span>${esc(t("shell.tour_franja"))}</span><button type="button" class="primary" data-franja="si">${esc(t("shell.tour_iniciar"))}</button><button type="button" data-franja="no">${esc(t("shell.tour_descartar"))}</button>`;
     f.addEventListener("click", e => {
       const b = e.target.closest("button[data-franja]"); if (!b) return;
-      if (b.dataset.franja === "si") EIA.tour.iniciar(); else { EIA.estado.set("eia_tour", "descartado"); f.remove(); const m = $("main"); if (m) m.focus(); }
+      if (b.dataset.franja === "si") EIA.tour.iniciar(); else { EIA.estado.set("eia_tour", "descartado"); f.remove(); reservarAbajo(); const m = $("main"); if (m) m.focus(); }
     });
     if (cinta) cinta.after(f); else { const cab = $("header.top"); if (cab) cab.after(f); }
+    vigilarReserva();
   }
   /** Iniciales del alias del Perfil para el avatar («Ana María» → «AM»); vacío si no hay alias. Pura. */
   EIA.iniciales = alias => String(alias || "").trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => Array.from(p)[0].toUpperCase()).join("");
@@ -1501,6 +1555,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     const salto = $("a.skip"); if (salto) salto.textContent = EIA.t("comun.saltar");
     pintarMigas();
     pintarMercado(); // y ajusta la barra superior a su ancho
+    vigilarReserva(); // «SIMULACIÓN» se vuelve a pintar con la cabecera
     if (selectorFoco) { const n = $(selectorFoco, zona); if (n) n.focus(); }
   }
   /** Página del sitio por id, en la barra lateral o en la lista de la base. */
@@ -2006,12 +2061,17 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     });
   };
 
+  // Año del artículo de Amershi et al., «Guidelines for Human-AI Interaction» (CHI): una cita bibliográfica, no un dato
+  const ANIO_AMERSHI = "2019";
   /** Ficha de la IA (Amershi G1, G2, G11, G17, G10). filas = {que_hace, que_tan_bien, por_que, controlas, ignorar} ya traducidas. */
   EIA.ui.fichaIA = function (destino, filas) {
     const t = EIA.t, abierta = EIA.estado.get("eia_ficha") !== false;
     const pautas = [["G1", "que_hace"], ["G2", "que_tan_bien"], ["G11", "por_que"], ["G17", "controlas"], ["G10", "ignorar"]];
+    // H-11 (Nielsen 2): cada código dice su pauta (title) y el pie las nombra todas, con la definición de la guía del curso
+    const pauta = k => t("ficha.pauta_" + k);
+    const fuente = t("ficha.fuente", { anio: ANIO_AMERSHI, lista: EIA.fmt.lista(pautas.map(([g, k]) => t("ficha.pauta_item", { codigo: g, pauta: pauta(k) }))) });
     destino.innerHTML = `<details class="ficha-ia"${abierta ? " open" : ""}><summary><span aria-hidden="true">ⓘ</span> ${esc(t("ficha.titulo"))}</summary><dl>${
-      pautas.map(([g, k]) => `<div><dt><span class="pauta">${g}</span> ${esc(t("ficha." + k))}</dt><dd>${esc(filas[k])}</dd></div>`).join("")}</dl></details>`;
+      pautas.map(([g, k]) => `<div><dt><abbr class="pauta" title="${esc(pauta(k))}">${g}</abbr> ${esc(t("ficha." + k))}</dt><dd>${esc(filas[k])}</dd></div>`).join("")}</dl><p class="ficha-fuente">${esc(fuente)}</p></details>`;
     $("details", destino).addEventListener("toggle", ev => EIA.estado.set("eia_ficha", ev.target.open));
   };
 
@@ -2686,7 +2746,9 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     EIA.on("eia:idioma", () => { if (_modulo) correr(false); else global.location.reload(); });
     EIA.on("eia:zona", () => { if (_modulo) correr(false); });
     EIA.on("eia:modo", () => { pintarCinta(); revisarAlertas().then(pintarCampana); });
-    EIA.on("eia:idioma", () => { pintarCinta(); const f = $(".franja-tour"); if (f) { f.remove(); ofrecerTour(); } });
+    EIA.on("eia:idioma", () => { pintarCinta(); const f = $(".franja-tour"); if (f) { f.remove(); ofrecerTour(); } reservarAbajo(); });
+    global.addEventListener("resize", reservarAbajo);
+    if (global.matchMedia) { const mq = global.matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", ajustarCinta); }
     // El alias cambia el avatar y el interruptor de atajos cambia la pista «B» del buscador
     EIA.on("eia:estado", d => { if (d.clave === "eia_perfil" || d.clave === "eia_atajos") pintarShell(); });
     // Atrás/Adelante (Spec W14 G.5.2, P04): el módulo se vuelve a pintar desde la URL, sin recargar la página; después

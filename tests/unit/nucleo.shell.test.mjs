@@ -20,11 +20,11 @@ test("la barra lateral enlaza todas las páginas del sitio, cada una una sola ve
   assert.equal(new Set(archivos).size, archivos.length, "páginas repetidas");
   assert.deepEqual([...archivos].sort(), [...PAGINAS_SITIO].sort());
   for (const a of archivos) assert.ok(existsSync(ruta(a)), a);
-  // Los 9 módulos de la base siguen marcados igual: los 5 nuevos con ★
+  // Los módulos de la base siguen marcados igual: los que usan modelos de IA llevan la insignia «IA» (H-04; antes una ★)
   for (const p of PAGES) {
     const n = PAGINAS_NAV.find(x => x[0] === p[0]);
     assert.ok(n, p[0]);
-    assert.equal(!!n[4], !!p[3], "★ de " + p[0]);
+    assert.equal(!!n[4], !!p[3], "insignia «IA» de " + p[0]);
   }
 });
 

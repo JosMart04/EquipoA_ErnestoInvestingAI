@@ -11,7 +11,8 @@ tiene su captura. Lo que solo pueden confirmar personas reales está separado al
   (columnas `id,modulo,metodo,heuristica_o_criterio,descripcion,severidad_0_4,evidencia,correccion,verificado`).
 - **Barrido automático:** [`datos/S15_barrido_wcag_PRUEBA_TECNICA_BOT.csv`](datos/S15_barrido_wcag_PRUEBA_TECNICA_BOT.csv)
   (una fila por combinación) y el detalle en `.json`. Rotulado `PRUEBA_TECNICA_BOT`: es una prueba técnica de laboratorio.
-- **Capturas:** [`capturas/`](capturas/) (`H-xx_antes.png`; las `H-xx_despues.png` se agregan al corregir, en T-133).
+- **Capturas:** [`capturas/`](capturas/): `H-xx_antes.png` (al evaluar) y `H-xx_despues.png` (al corregir, en T-133).
+- **Estado:** los 13 hallazgos están corregidos, cada uno con su prueba y su medición antes/después (T-133). Si el nombre «DataLab» (H-12) se entiende, solo lo confirma una prueba con personas. Ver [Correcciones](#correcciones-t-133).
 
 ## Resumen
 
@@ -86,7 +87,7 @@ La descripción completa, la evidencia y la corrección están en el CSV; aquí,
 | H-07 | 1 | Trading | Nielsen 9 | El error «No te alcanza el efectivo» no dice cuántas acciones sí alcanzan | Agregar la cantidad máxima al mensaje | [H-07](capturas/H-07_antes.png) |
 | H-08 | 1 | Dashboard a 1366 px | Nielsen 8 | La tabla del universo no cabe y los enlaces «Ver el detalle de…» quedan cortados en el borde | Enlace corto «Detalle» con el nombre accesible completo | [H-08](capturas/H-08_antes.png) |
 | H-09 | 1 | Watchlist (alertas) y Trading | Nielsen 8 | En los formularios en fila, una ayuda o un error debajo de un campo desalinea los rótulos | Alinear los campos por arriba | [H-09](capturas/H-09_antes.png) |
-| H-10 | 1 | Historial de órdenes (y fechas del Dashboard) | WCAG 2.4.7 | Los campos de fecha no muestran el anillo de foco del sitio | `:focus-within` con el mismo contorno | [H-10](capturas/H-10_antes.png) |
+| H-10 | 1 | Historial de órdenes (y fechas del Dashboard) | WCAG 2.4.7 | Al pasar con Tab del día al mes, el campo de fecha pierde el anillo de foco del sitio (en el día sí se ve) | `:focus-within` con el mismo contorno | [H-10](capturas/H-10_antes.png) |
 | H-11 | 1 | Fichas de la IA | Nielsen 2 | Los códigos G1, G2, G11, G17 y G10 no se explican | `abbr` con la pauta y una nota: pautas de Amershi et al. (2019) | [H-11](capturas/H-11_antes.png) |
 | H-13 | 1 | Regresión | WCAG 1.4.10 y 1.4.12 | A 320 px con el espaciado C36, la tabla de comprobaciones desplaza la página 50 px a lo ancho | Envolverla en el contenedor desplazable del sitio, como las demás tablas | [H-13](capturas/H-13_antes.png) |
 
@@ -163,7 +164,69 @@ node tools/evaluacion/hallazgos_s15.mjs
 - Para evaluar otra versión del sitio (por ejemplo, la etiqueta `w15-antes`), agrega `--raiz <carpeta>` a las dos primeras.
 - Los hallazgos viven en `tools/evaluacion/hallazgos_s15.mjs`; el CSV se regenera desde ahí.
 
-## Siguiente paso
+## Correcciones (T-133)
 
-En **T-133** se corrigen los 13 hallazgos, cada uno con una prueba. Después se toman las capturas `H-xx_despues.png`, se
-llena la columna `verificado` y se miden las páginas afectadas antes y después.
+Los 13 hallazgos están corregidos. Cada corrección tiene una prueba que falla si el problema vuelve:
+
+- un caso por hallazgo en [`tests/e2e/evaluacion.spec.mjs`](../../tests/e2e/evaluacion.spec.mjs) (Playwright, con el sitio servido en local, en escritorio y en el celular, en claro y en oscuro);
+- los invariantes en [`tests/unit/evaluacion_s15.test.mjs`](../../tests/unit/evaluacion_s15.test.mjs), más los filtros de H-06 en `tests/unit/recomendaciones.test.mjs`.
+
+La captura «después» se tomó con la misma herramienta, el mismo perfil y la misma hora fija que la de «antes». La columna
+`verificado` del CSV dice, por hallazgo, qué prueba lo cubre y qué cambió en su métrica.
+
+| ID | Corrección aplicada | Métrica del hallazgo (mediana de 3, antes → después) | Capturas |
+|---|---|---|---|
+| H-01 | Con «reducir movimiento», la cinta es una región con nombre que se enfoca y se desplaza con las flechas | Nodos con la regla de axe scrollable-region-focusable, con «reducir movimiento» (index.html, 1366 px): **1 → 0** nodos | [antes](capturas/H-01_antes.png), [después](capturas/H-01_despues.png) |
+| H-02 | El documento reserva el alto de las capas fijas de abajo (`scroll-padding-bottom`); el control enfocado queda por encima de la franja | Alto de la pestaña «Gráfico» enfocada que tapa la franja «¿Primera vez aquí?» (index.html, 1366 px): **40 → 0** px | [antes](capturas/H-02_antes.png), [después](capturas/H-02_despues.png) |
+| H-03 | La misma reserva cubre la franja «SIMULACIÓN» en el celular | Alto de «Enviar orden» enfocado que tapa la franja «SIMULACIÓN» (trading.html, 390 px): **14 → 0** px | [antes](capturas/H-03_antes.png), [después](capturas/H-03_despues.png) |
+| H-04 | Insignia de texto «IA» en lugar de la ★; el lector oye «usa modelos de IA» como descripción | Enlaces de la barra lateral que le dicen al lector de pantalla que el módulo usa modelos de IA (index.html, 1366 px): **0 → 6** enlaces | [antes](capturas/H-04_antes.png), [después](capturas/H-04_despues.png) |
+| H-05 | Nota de origen de la volatilidad y la beta según el modo (Dashboard y Detalle de activo) y aviso en el Comparador | Si la nota se entiende, solo lo confirman personas. Control de que la nota no retrasa la página:<br>Tiempo hasta que Detalle de activo muestra su contenido (fin de la carga inicial) (activo.html, 1366 px): **1418 → 1399** ms<br>LCP de Detalle de activo (activo.html, 1366 px): **932 → 1404** ms | [antes](capturas/H-05a_antes.png), [después](capturas/H-05a_despues.png) · [antes](capturas/H-05b_antes.png), [después](capturas/H-05b_despues.png) |
+| H-06 | Filtros por señal (▲ SUBE, ▼ BAJA) y «Solo mi watchlist», con conteo, estado en la URL y vacío propio | Tarjetas que se recorren para revisar solo las recomendaciones BAJA (recomendaciones.html, 1366 px): **26 → 14** tarjetas | [antes](capturas/H-06_antes.png), [después](capturas/H-06_despues.png) |
+| H-07 | El error dice cuántas acciones sí alcanzan (o cuántas tienes al vender) | El error de efectivo insuficiente dice cuántas acciones sí alcanzan (1 = sí, 0 = no) (trading.html, 1366 px): **0 → 1** sí/no | [antes](capturas/H-07_antes.png), [después](capturas/H-07_despues.png) |
+| H-08 | Una sola columna «Ir a» con enlaces cortos apilados y una tabla más compacta | Desborde horizontal de la tabla del universo (index.html, 1366 px): **247 → 0** px | [antes](capturas/H-08_antes.png), [después](capturas/H-08_despues.png) |
+| H-09 | Campos alineados por arriba y limitados al ancho de su control | Desnivel entre los rótulos de «Nueva alerta» (Activo, Condición y Umbral) (watchlist.html, 1366 px): **59 → 0** px<br>Desnivel entre los rótulos de la orden con el error de cantidad a la vista (trading.html, 1366 px): **43 → 0** px | [antes](capturas/H-09_antes.png), [después](capturas/H-09_despues.png) |
+| H-10 | `input[type=date]:focus-within` con el mismo contorno que `:focus-visible` | Grosor del contorno de foco en «Desde» con el foco en su segundo segmento (el mes) (ordenes.html, 1366 px): **0 → 3** px | [antes](capturas/H-10_antes.png), [después](capturas/H-10_despues.png) |
+| H-11 | Cada código es un `<abbr>` con su pauta, y la ficha cita la fuente (Amershi et al., 2019) | Códigos de pauta de la ficha de la IA con su explicación en la página (clasificacion.html, 1366 px): **0 → 5** códigos | [antes](capturas/H-11_antes.png), [después](capturas/H-11_despues.png) |
+| H-12 | Descripción en los botones «DataLab» y «Reales · Yahoo» | Botones de datos (DataLab y Reales Yahoo) con descripción accesible (index.html, 1366 px): **0 → 2** botones | [antes](capturas/H-12_antes.png), [después](capturas/H-12_despues.png) |
+| H-13 | La tabla va en el contenedor desplazable del sitio, como las demás | Desborde horizontal del documento a 320 px con el espaciado de texto de la técnica C36 (regresion.html, 320 px): **50 → 0** px | [antes](capturas/H-13_antes.png), [después](capturas/H-13_despues.png) |
+
+### Cómo se midió (línea B)
+
+- **Métrica propia de cada hallazgo:** [`tools/evaluacion/medir_hallazgos_s15.mjs`](../../tools/evaluacion/medir_hallazgos_s15.mjs)
+  mide lo mismo sobre el sitio evaluado y sobre el corregido, tres veces cada uno y en un contexto limpio cada vez. Salida
+  en el formato de la plantilla del docente: [`S15_mediciones_hallazgos_PRUEBA_TECNICA_BOT.csv`](../rendimiento/S15_mediciones_hallazgos_PRUEBA_TECNICA_BOT.csv).
+- **Rendimiento de las páginas afectadas:** `tools/medir_web.mjs --serie S15 --plantilla-docente` (CLS, LCP, transferido,
+  objetivos menores de 24 px, axe y desborde, a 1366 y 390 px, tres veces). Salida:
+  [`S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv`](../rendimiento/S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv);
+  el resumen está en [`docs/rendimiento/README.md`](../rendimiento/README.md#proyecto-final-semana-15-correcciones-de-la-evaluación-t-133).
+- **Medianas, diferencias y porcentajes:** [`tools/evaluacion/resumen_mediciones_s15.py`](../../tools/evaluacion/resumen_mediciones_s15.py)
+  los recalcula desde los dos CSV (prompt P06) y escribe
+  [`S15_resumen_medianas_PRUEBA_TECNICA_BOT.csv`](../rendimiento/S15_resumen_medianas_PRUEBA_TECNICA_BOT.csv).
+- **«Antes»** es `main` en `e614035`, que sirve el mismo sitio que el commit evaluado (`3225bfb`; T-132 solo agregó
+  documentos y herramientas). **«Después»** es la rama de T-133. Mismo equipo, misma red local y mismo navegador.
+- Son pruebas técnicas de laboratorio (`PRUEBA_TECNICA_BOT`): miden el sitio, no a personas.
+
+### Lo que cambió respecto de la corrección propuesta
+
+- **H-01:** `role="region"` (no `group`), y solo con «reducir movimiento». Con la animación la cinta no se desplaza a mano,
+  así que no se agrega una parada de tabulación.
+- **H-04:** se probó primero un `aria-label` con «Clasificación, usa modelos de IA». axe lo marcó
+  (`label-content-name-mismatch`, WCAG 2.5.3): el nombre no contenía el texto visible «Clasificación IA». Quedó así: el
+  nombre es el texto visible, «usa modelos de IA» llega como descripción y el tooltip dice la frase completa.
+- **H-05:** la nota solo depende del modo, así que la escribe el núcleo en un solo lugar (`data-i18n-modo`) y cambia con
+  el modo sin recargar. Al medir, el LCP de Detalle de activo subió. La página no se volvió más lenta: mientras dura la
+  carga inicial, el CSS oculta `main` salvo el título y el subtítulo. Antes, el LCP marcaba ese subtítulo; ahora marca la
+  nota, el bloque de texto más grande, que se ve junto con el resto del contenido. Por eso H-05 mide también cuándo se
+  muestra el contenido: casi lo mismo antes y después (ver la fila de H-05).
+- **H-08:** además de los enlaces cortos, los dos van apilados en una sola columna «Ir a» y la tabla es más compacta. Con
+  Segoe UI ya cabía, pero con Verdana o DejaVu Sans (la fuente de Linux) seguía sobrando 109 px.
+- **H-09:** además de alinear por arriba, cada campo mide como mucho lo que su control. A 1280 px, la ayuda de «Umbral»
+  ensanchaba el campo y lo mandaba a otra fila.
+- **H-10:** al medir se precisó el hallazgo. Al llegar con Tab, el anillo sí se ve en el día. Se pierde en el siguiente Tab,
+  que pasa al mes dentro del mismo campo. La captura y la prueba usan ahora ese segundo segmento.
+
+### Sigue abierto
+
+- **H-12:** la descripción del botón está y se prueba, pero si el nombre «DataLab» confunde solo lo confirma una prueba con
+  personas.
+- **H-01 en Safari y Firefox**, lectores de pantalla reales y zoom del navegador: no verificables en esta evaluación (ver arriba).

@@ -55,7 +55,10 @@
     "ayuda": "Help",
     "acerca": "About",
     "recomendaciones": "Recommendations",
-    "bloque_recomendaciones": "Recommendations"
+    "bloque_recomendaciones": "Recommendations",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}, uses AI models",
+    "insignia_ia_desc": "uses AI models"
   },
   "shell": {
     "datos": "Data:",
@@ -154,7 +157,10 @@
     "atajos_cambiar": "Change in Settings",
     "instalar_app": "Install app",
     "instalar_titulo": "Install Ernesto Investing AI on this device: it opens in its own window and works offline",
-    "menu_instalar": "Install the app"
+    "menu_instalar": "Install the app",
+    "cinta_ventana": "Quotes: scroll with the arrow keys",
+    "modo_profesor_desc": "Synthetic course data: a fixed scenario, not real prices",
+    "modo_real_desc": "Real prices from Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -189,7 +195,14 @@
     "que_tan_bien": "How well it does it",
     "por_que": "Why it says what it says",
     "controlas": "What you control",
-    "ignorar": "How to dismiss it"
+    "ignorar": "How to dismiss it",
+    "pauta_que_hace": "make clear what the system can do",
+    "pauta_que_tan_bien": "make clear how well the system can do it",
+    "pauta_por_que": "make clear why the system did what it did",
+    "pauta_controlas": "provide global controls over what the system monitors",
+    "pauta_ignorar": "support dismissing or ignoring it",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "The codes are human-AI interaction guidelines from Amershi et al. ({anio}): {lista}."
   },
   "tabla": {
     "ordenada_asc": "Table sorted by {columna}, lowest first.",
@@ -287,7 +300,11 @@
     "serie_cierre": "{ticker} close",
     "rango_vacio_titulo": "No sessions in that range",
     "col_detalle": "Detail",
-    "ver_detalle": "See {ticker} detail"
+    "ver_detalle": "See {ticker} detail",
+    "col_ir": "Go to",
+    "nota_riesgo_profesor": "In DataLab, annual volatility and beta are the course scenario’s parameters (data file): they are not computed from prices. That is why the Comparison, which does compute them, may show other values.",
+    "nota_riesgo_real": "Annual volatility and beta are computed from the last year of closes; the Comparison computes them for the period you choose.",
+    "enlace_de": "{texto} for {ticker}"
   },
   "a11y": {
     "titulo": "Accessibility center",
@@ -569,7 +586,9 @@
     "confirmar_venta": "Confirm sale",
     "efectivo_despues": "Cash after the order",
     "orden_cancelada": "Order cancelled; nothing was sent.",
-    "ver_historial": "See the full history"
+    "ver_historial": "See the full history",
+    "error_efectivo_max": "You do not have enough cash for that order: you can buy at most {n}.",
+    "error_insuficiente_max": "You do not have that many shares of this asset to sell: you have {n}."
   },
   "leaderboard": {
     "titulo_pagina": "Leaderboard · Ernesto Investing AI",
@@ -1414,7 +1433,9 @@
     "corr_caption": "Correlation of daily returns between the chosen assets",
     "corr_minimo": "Pick at least two assets to see their correlation.",
     "anuncio_agregado": "{ticker} added to the comparison.",
-    "anuncio_quitado": "{ticker} removed from the comparison."
+    "anuncio_quitado": "{ticker} removed from the comparison.",
+    "nota_difiere_profesor": "In DataLab they may not match the ones on the Dashboard and Asset detail, which show the course scenario’s parameters.",
+    "nota_difiere_real": "The Dashboard and Asset detail always compute them from the last year of closes."
   },
   "ordenes": {
     "titulo_pagina": "Order history · Ernesto Investing AI",
@@ -1671,7 +1692,15 @@
     "vacio_titulo_aceptadas": "You haven’t accepted any yet",
     "vacio_aceptadas": "When you accept a recommendation, the asset goes to your watchlist and you can take it to Trading.",
     "vacio_titulo_descartadas": "You haven’t dismissed any",
-    "vacio_descartadas": "Whatever you dismiss stays here and can be restored."
+    "vacio_descartadas": "Whatever you dismiss stays here and can be restored.",
+    "filtro_senal": "Signal",
+    "senal_todas": "All",
+    "conteo": {
+      "one": "Showing {n} recommendation of {total}.",
+      "other": "Showing {n} recommendations of {total}."
+    },
+    "vacio_filtros_titulo": "No recommendations match these filters",
+    "vacio_filtros": "Change the signal or clear “My watchlist only”."
   },
   "menu": {
     "titulo": "Actions for {ticker}",

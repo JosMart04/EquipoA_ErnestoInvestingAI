@@ -63,7 +63,10 @@
     "ayuda": "Aide",
     "acerca": "À propos",
     "recomendaciones": "Recommandations",
-    "bloque_recomendaciones": "Recommandations"
+    "bloque_recomendaciones": "Recommandations",
+    "insignia_ia": "IA",
+    "insignia_ia_sr": "{modulo}, utilise des modèles d’IA",
+    "insignia_ia_desc": "utilise des modèles d’IA"
   },
   "shell": {
     "datos": "Données :",
@@ -162,7 +165,10 @@
     "atajos_cambiar": "Modifier dans les Paramètres",
     "instalar_app": "Installer l’app",
     "instalar_titulo": "Installer Ernesto Investing AI sur cet appareil : elle s’ouvre dans sa propre fenêtre et fonctionne hors ligne",
-    "menu_instalar": "Installer l’application"
+    "menu_instalar": "Installer l’application",
+    "cinta_ventana": "Cotations : faites défiler avec les flèches",
+    "modo_profesor_desc": "Données synthétiques du cours : un scénario fixe, pas des prix réels",
+    "modo_real_desc": "Prix réels de Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -197,7 +203,14 @@
     "que_tan_bien": "À quel point elle est fiable",
     "por_que": "Pourquoi elle dit ce qu’elle dit",
     "controlas": "Ce que vous contrôlez",
-    "ignorar": "Comment l’ignorer"
+    "ignorar": "Comment l’ignorer",
+    "pauta_que_hace": "indiquer clairement ce que le système peut faire",
+    "pauta_que_tan_bien": "indiquer clairement à quel point il le fait bien",
+    "pauta_por_que": "expliquer pourquoi le système a fait ce qu’il a fait",
+    "pauta_controlas": "donner un contrôle global sur ce que le système surveille",
+    "pauta_ignorar": "permettre d’écarter ou d’ignorer",
+    "pauta_item": "{codigo} : {pauta}",
+    "fuente": "Les codes sont des lignes directrices d’interaction humain-IA d’Amershi et al. ({anio}) : {lista}."
   },
   "tabla": {
     "ordenada_asc": "Tableau trié par {columna}, du plus petit au plus grand.",
@@ -295,7 +308,11 @@
     "serie_cierre": "Clôture de {ticker}",
     "rango_vacio_titulo": "Aucune séance sur cette période",
     "col_detalle": "Fiche",
-    "ver_detalle": "Voir la fiche de {ticker}"
+    "ver_detalle": "Voir la fiche de {ticker}",
+    "col_ir": "Aller à",
+    "nota_riesgo_profesor": "Dans DataLab, la volatilité annuelle et le bêta sont les paramètres du scénario du cours (fichier de données) : ils ne sont pas calculés à partir des prix. C’est pourquoi le Comparateur, qui les calcule, peut afficher d’autres valeurs.",
+    "nota_riesgo_real": "La volatilité annuelle et le bêta sont calculés à partir des clôtures de la dernière année ; le Comparateur les calcule sur la période que vous choisissez.",
+    "enlace_de": "{texto} : {ticker}"
   },
   "a11y": {
     "titulo": "Centre d’accessibilité",
@@ -577,7 +594,9 @@
     "confirmar_venta": "Confirmer la vente",
     "efectivo_despues": "Liquidités après l’ordre",
     "orden_cancelada": "Ordre annulé ; rien n’a été envoyé.",
-    "ver_historial": "Voir l’historique complet"
+    "ver_historial": "Voir l’historique complet",
+    "error_efectivo_max": "Vos liquidités ne suffisent pas pour cet ordre : vous pouvez en acheter {n} au maximum.",
+    "error_insuficiente_max": "Vous n’avez pas autant d’actions de cet actif à vendre : vous en avez {n}."
   },
   "leaderboard": {
     "titulo_pagina": "Classement · Ernesto Investing AI",
@@ -1422,7 +1441,9 @@
     "corr_caption": "Corrélation des rendements quotidiens entre les actifs choisis",
     "corr_minimo": "Choisissez au moins deux actifs pour voir leur corrélation.",
     "anuncio_agregado": "{ticker} ajouté à la comparaison.",
-    "anuncio_quitado": "{ticker} retiré de la comparaison."
+    "anuncio_quitado": "{ticker} retiré de la comparaison.",
+    "nota_difiere_profesor": "Dans DataLab, ils peuvent différer de ceux du Tableau de bord et de la Fiche de l’actif, qui affichent les paramètres du scénario du cours.",
+    "nota_difiere_real": "Le Tableau de bord et la Fiche de l’actif les calculent toujours à partir des clôtures de la dernière année."
   },
   "ordenes": {
     "titulo_pagina": "Historique des ordres · Ernesto Investing AI",
@@ -1679,7 +1700,15 @@
     "vacio_titulo_aceptadas": "Vous n’en avez encore accepté aucune",
     "vacio_aceptadas": "Quand vous acceptez une recommandation, l’actif rejoint votre watchlist et vous pouvez le passer au Trading.",
     "vacio_titulo_descartadas": "Vous n’en avez écarté aucune",
-    "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré."
+    "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré.",
+    "filtro_senal": "Signal",
+    "senal_todas": "Toutes",
+    "conteo": {
+      "one": "{n} recommandation affichée sur {total}.",
+      "other": "{n} recommandations affichées sur {total}."
+    },
+    "vacio_filtros_titulo": "Aucune recommandation avec ces filtres",
+    "vacio_filtros": "Changez le signal ou décochez « Seulement ma liste de suivi »."
   },
   "menu": {
     "titulo": "Actions pour {ticker}",

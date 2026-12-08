@@ -65,21 +65,27 @@
     if (!decision || decision.corte !== corte) return "pendientes";
     return decision.estado === "aceptada" ? "aceptadas" : decision.estado === "descartada" ? "descartadas" : "pendientes";
   }
-  /** Tarjetas y cuentas. D = {c10, c05, c06}; decisiones = {ticker: {estado, corte, fecha, direccion}}; filtro = estado. */
-  function modeloVista(D, decisiones, corte, filtro, nivel) {
+  /** Tarjetas y cuentas. D = {c10, c05, c06}; decisiones = {ticker: {estado, corte, fecha, direccion}}; filtro = estado.
+      extra = {senal: "todas" | "SUBE" | "BAJA", soloWatch, watch: [tickers]} (H-06): las cuentas de cada estado ya
+      aplican la señal y la watchlist (dicen lo que se verá); total = recomendaciones del estado sin esos dos filtros. */
+  function modeloVista(D, decisiones, corte, filtro, nivel, extra) {
+    const x0 = Object.assign({ senal: "todas", soloWatch: false, watch: [] }, extra);
+    const pasa = x => (x0.senal === "todas" || x.rec.direccion === x0.senal) && (!x0.soloWatch || x0.watch.includes(x.ticker));
     const umbrales = umbralesPerfil(D.c10), dec = decisiones || {};
     const todas = D.c10.map(a => {
       const s = senales(a.ticker, D.c05, D.c06, D.c10), rec = recomendar(s);
       return { ticker: a.ticker, nombre: a.nombre, grupo: a.grupo, vol: a.volatilidad_anual_pct, senales: s, rec,
         estado: estadoDe(dec[a.ticker], corte), decision: dec[a.ticker] || null, fueraPerfil: fueraDePerfil(a.volatilidad_anual_pct, nivel, umbrales) };
     }).filter(x => x.rec.direccion);
-    const cuentas = Object.fromEntries(ESTADOS.map(e => [e, todas.filter(x => x.estado === e).length]));
+    const vistas = todas.filter(pasa);
+    const cuentas = Object.fromEntries(ESTADOS.map(e => [e, vistas.filter(x => x.estado === e).length]));
     const orden = x => FUERZAS.indexOf(x.rec.fuerza);
-    const tarjetas = todas.filter(x => x.estado === filtro).sort((a, b) => orden(a) - orden(b) || (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
-    return { tarjetas, cuentas, umbrales, sinRecomendacion: D.c10.length - todas.length };
+    const tarjetas = vistas.filter(x => x.estado === filtro).sort((a, b) => orden(a) - orden(b) || (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
+    return { tarjetas, cuentas, umbrales, sinRecomendacion: D.c10.length - todas.length, total: todas.filter(x => x.estado === filtro).length };
   }
 
-  const Recomendaciones = { senales, recomendar, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, ARCHIVOS };
+  const FILTROS_SENAL = ["todas", "SUBE", "BAJA"];
+  const Recomendaciones = { senales, recomendar, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, FILTROS_SENAL, ARCHIVOS };
   if (typeof module !== "undefined" && module.exports) module.exports = Recomendaciones;
   if (typeof document === "undefined") return;
   global.Recomendaciones = Recomendaciones;
@@ -88,8 +94,9 @@
   const { $, $$ } = comun, esc = EIA.esc, t = (k, p) => EIA.t(k, p), I = (n, c) => EIA.ui.icono(n, c);
   let D = null, enlazado = false;
   const CLAVE = "eia_reco";
-  // Estado de la vista en la URL (Spec W14 G.5.2): ?estado= refina la lista (replaceState); ?t= señala una tarjeta
-  const ruta = EIA.ruta.vista("recomendaciones", { estado: "pendientes" });
+  // Estado de la vista en la URL (Spec W14 G.5.2): ?estado=, ?senal= y ?watch= refinan la lista (replaceState); ?t=
+  // señala una tarjeta
+  const ruta = EIA.ruta.vista("recomendaciones", { estado: "pendientes", senal: "", watch: "" });
   const decisiones = () => (EIA.estado.get(CLAVE) || {})[EIA.modo()] || {};
   function guardarDecision(tk, valor) {
     const todo = EIA.estado.get(CLAVE) || {}, m = Object.assign({}, todo[EIA.modo()]);
@@ -99,6 +106,9 @@
   }
   const nivelPerfil = () => { const r = (EIA.estado.get("eia_perfil") || {}).riesgo; return r && r.nivel ? r.nivel : null; };
   const filtro = () => { const e = ruta.leer().estado; return ESTADOS.includes(e) ? e : "pendientes"; };
+  /** H-06: señal y «Solo mi watchlist» desde la URL; un valor desconocido vuelve a «todas». */
+  const filtrosExtra = () => { const r = ruta.leer(); return { senal: FILTROS_SENAL.includes(r.senal) ? r.senal : "todas", soloWatch: r.watch === "1", watch: EIA.watch.lista() }; };
+  const textoConteo = mv => t("recomendaciones.conteo", { n: mv.tarjetas.length, total: mv.total });
   const pct = (v, d) => EIA.fmt.pct(v, d == null ? 1 : d, { signo: false });
 
   /** Texto de una señal con su cifra (palabra + símbolo, nunca solo color). */
@@ -148,7 +158,7 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
   }
 
   function pintarLista() {
-    const f = filtro(), mv = modeloVista(D, decisiones(), D.corte, f, nivelPerfil());
+    const f = filtro(), x = filtrosExtra(), mv = modeloVista(D, decisiones(), D.corte, f, nivelPerfil(), x);
     D.mv = mv;
     pintarRegla(mv);
     EIA.ui.segmentado($("#filtro-estado"), {
@@ -156,8 +166,17 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
       opciones: ESTADOS.map(e => [e, t("recomendaciones.estado_" + e, { n: mv.cuentas[e] })]),
       alCambiar(v) { ruta.escribir({ estado: v }); pintarLista(); EIA.ui.anunciar(t("recomendaciones.anuncio_filtro", { estado: t("recomendaciones.estado_" + v, { n: D.mv.cuentas[v] }) })); }
     });
+    // H-06 (Nielsen 7): filtrar por señal (palabra + símbolo) y por la watchlist, con el conteo a la vista
+    EIA.ui.segmentado($("#filtro-senal"), {
+      etiqueta: t("recomendaciones.filtro_senal"), valor: x.senal,
+      opciones: FILTROS_SENAL.map(s => [s, s === "todas" ? t("recomendaciones.senal_todas") : (s === "SUBE" ? "▲ " : "▼ ") + EIA.nombre("senal", s)]),
+      alCambiar(v) { ruta.escribir({ senal: v === "todas" ? "" : v }); pintarLista(); EIA.ui.anunciar(textoConteo(D.mv)); }
+    });
+    $("#reco-solo-watch").checked = x.soloWatch;
+    $("#reco-conteo").textContent = textoConteo(mv);
     const pedido = EIA.ruta.get("t");
-    $("#tarjetas").innerHTML = mv.tarjetas.length ? `<ul class="reco-lista">${mv.tarjetas.map(x => tarjeta(x, x.ticker === pedido)).join("")}</ul>`
+    $("#tarjetas").innerHTML = mv.tarjetas.length ? `<ul class="reco-lista">${mv.tarjetas.map(y => tarjeta(y, y.ticker === pedido)).join("")}</ul>`
+      : mv.total ? EIA.ui.vacio({ icono: "recomendacion", titulo: t("recomendaciones.vacio_filtros_titulo"), texto: t("recomendaciones.vacio_filtros") })
       : EIA.ui.vacio({ icono: "recomendacion", titulo: t("recomendaciones.vacio_titulo_" + f), texto: t("recomendaciones.vacio_" + f) });
   }
 
@@ -188,12 +207,20 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
       else if (d) decidir(d.dataset.descartar, "descartada");
       else if (p) decidir(p.dataset.pendiente, null);
     });
+    $("main").addEventListener("change", e => {
+      if (e.target.id !== "reco-solo-watch") return;
+      ruta.escribir({ watch: e.target.checked ? "1" : "" });
+      pintarLista();
+      EIA.ui.anunciar(textoConteo(D.mv));
+    });
   }
 
   function pintar(datos) {
     D = datos;
-    // La vista sale de la URL en cada pintado: ?estado= se asienta; ?t= solo señala una tarjeta y, si no existe, avisa
-    ruta.escribir({ estado: filtro() });
+    // La vista sale de la URL en cada pintado: ?estado=, ?senal= y ?watch= se asientan; ?t= solo señala una tarjeta y,
+    // si no existe, avisa
+    const x = filtrosExtra();
+    ruta.escribir({ estado: filtro(), senal: x.senal === "todas" ? "" : x.senal, watch: x.soloWatch ? "1" : "" });
     const pedido = EIA.ruta.get("t");
     if (pedido) EIA.ruta.recurso("t", D.c10.map(a => a.ticker), "", (p) => t("ruta.reco_invalida", { pedido: p }));
     EIA.ruta.titulo(EIA.ruta.get("t") || null);
