@@ -1,0 +1,18 @@
+# Dependencias de Python de Ernesto Investing AI (Equipo A, IHC 2026-II).
+#
+# El sitio NO necesita Python: es HTML, CSS y JavaScript estáticos que GitHub Pages sirve tal cual.
+# Python se usa para generar los datos reales (pipeline/), validar el contrato de datos
+# (tools/validar_contrato.py) y en las pruebas de datos (tests/datos/ y pipeline/tests/).
+#
+# Este archivo apunta a pipeline/requirements.txt, que fija las mismas versiones que instala
+# GitHub Actions (.github/workflows/qa.yml y actualizar-datos.yml). Con Python 3.12, en este orden:
+#
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements.txt
+#
+# El primer paso instala PyTorch para CPU, que es la versión que usa el entrenamiento; sin él, pip
+# descargaría la versión con CUDA, mucho más pesada.
+#
+# Para volver a ejecutar el notebook de mediciones (notebooks/) hacen falta además matplotlib y
+# nbclient:  python -m pip install matplotlib nbclient ipykernel
+-r pipeline/requirements.txt

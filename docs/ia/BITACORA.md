@@ -1088,3 +1088,16 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Revisión en el navegador integrado:** 1366 px en claro (es-PE y en-US) y 390 px en oscuro (ar-EG, RTL); sin desborde y sin errores de JavaScript. Con la API real, «Actualizar datos reales: ✓ Correcta» y «QA: … En curso». La primera carga recibió un 403 puntual de GitHub y la página mostró el aviso con el enlace a Actions, como se diseñó.
 - **Archivos / PR:** rama `cc/T-134-como-funciona`.
 - **Contrato:** sin cambios
+
+### MSG-20261208-1530 · CC · INFO
+- **Asunto:** T-134 fusionado (PR #67); README del proyecto final, `requirements.txt` y mapa de temas T03–T14 (T-135)
+- **T-134:** PR #67 fusionado con la CI en verde (`c08b8eb`).
+- **T-135, README** (rúbrica: «README propio», «temas del curso visibles con evidencia»):
+  - «Proyecto final (Semana 15)»: sitio, repositorio y Actions; commit de partida `6c74945` (`w15-antes`); relación con la línea base del docente; tabla de las líneas A/B/C con enlaces a la evidencia; enlace al mapa de temas, y 12 «vistas listas para presentar» (el estado vive en la URL, así que cada enlace abre la vista exacta). Lo de la Semana 14 queda debajo, como antecedente.
+  - Secciones nuevas: «Cómo funciona de punta a punta» (diagrama mermaid y 4 pasos), «Qué se ejecuta dónde», «Automatización con GitHub Actions» (QA y Actualizar datos reales: eventos, permisos, trabajos, modos y límites), «Tu propia copia, desplegada y actualizada», «Cómo extender el sistema» (receta en 7 pasos, con Cómo funciona de ejemplo) y «Limitaciones declaradas».
+  - Al día: «Reales · Yahoo», 18 páginas (10 módulos y 8 de apoyo), árbol del repositorio, teclas A y V, entregables y créditos de IA (el video de W15 lo graban y narran los integrantes).
+- **`requirements.txt` en la raíz:** apunta a `pipeline/requirements.txt` (las mismas versiones que instala Actions) y explica el orden de instalación (PyTorch para CPU primero) y los extras del notebook.
+- **`docs/curso/S15_temas_T03_T14.md`:** los 8 temas de la guía (T03–T04, T05–T06, T07, T09, T10–T11, T12, T13 y T14), cada uno con qué se ve en el sitio, dónde está en el código, con qué se comprueba y qué no está comprobado. Sirve al informe (T-136) y a quien prepara la PPT y el video.
+- **Pruebas:** `tests/unit/repositorio.test.mjs` (6 casos): los enlaces relativos del README, del mapa y del prototipo existen; las vistas apuntan a páginas del sitio; el número de páginas sale de `PAGINAS_SITIO`; lo que el README dice de cada workflow coincide con su YAML (eventos, permisos, horarios en UTC y en Lima, límites); `requirements.txt` coincide con lo que instala Actions, y el mapa tiene sus 8 temas con sus cuatro apartados. Unitarias: 368 pasan.
+- **Archivos / PR:** rama `cc/T-135-readme-w15`.
+- **Contrato:** sin cambios
