@@ -4,29 +4,20 @@
 // Uso: NODE_PATH=<carpeta>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>
 // Después: powershell -File tools/informe/unir_final.ps1 (carátula del curso + cuerpo, DOCX y PDF con Word).
 const fs = require("fs"), path = require("path");
-const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType, ShadingType,
-  ImageRun, TableOfContents, LevelFormat, BorderStyle, ExternalHyperlink, PageBreak } = require("docx");
+const { Document, Packer, Paragraph, AlignmentType, TableOfContents, PageBreak } = require("docx");
 
 const RAIZ = path.resolve(__dirname, "..", "..");
 const [SALIDA, SALIDA_CHECK] = [process.argv[2], process.argv[3]];
-const leerTxt = p => fs.readFileSync(path.join(RAIZ, p), "utf8");
-const leer = p => JSON.parse(leerTxt(p));
-const existe = p => fs.existsSync(path.join(RAIZ, p));
+// Piezas comunes (estilo del informe de la Semana 13): ver tools/informe/docx_comun.cjs
+const { leerTxt, leer, csv, mediana, n, ent, lista, GRANATE, run, p, op, h1, h2, vineta, enlace, figura, figuras, tabla,
+  numeracion, estilos, pagina, reiniciarTablas, contadores } = require("./docx_comun.cjs")(RAIZ);
 
 /* ── Datos ── */
-function csv(p) {
-  const [cab, ...filas] = leerTxt(p).replace(/^﻿/, "").trim().split(/\r?\n/);
-  const col = cab.split(","), partir = l => { const out = []; let a = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(a); a = ""; } else a += ch; } out.push(a); return out; };
-  return filas.map(l => Object.fromEntries(partir(l).map((v, i) => [col[i], v])));
-}
 const RES = csv("docs/rendimiento/S14_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv").map(f => Object.assign(f, { perfil: f.perfil || "local", cls: +f.cls, lcp: +f.lcp_ms, o24: +f.obj_menor24, ancho: +f.ancho }));
 const RUTAS = csv("docs/web/S14_rutas_probadas_PRUEBA_TECNICA_BOT.csv");
 const VERSIONES = ["antes", "despues", "final"].filter(v => RES.some(f => f.version === v));
 const ULTIMA = VERSIONES[VERSIONES.length - 1];
-const mediana = a => { const o = a.slice().sort((x, y) => x - y), m = o.length >> 1; return o.length ? (o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2) : NaN; };
 const sel = (v, perfil, ancho) => RES.filter(f => f.version === v && f.perfil === perfil && (!ancho || f.ancho === ancho));
-const n = (x, d = 3) => Number(x).toLocaleString("es-PE", { minimumFractionDigits: d, maximumFractionDigits: d });
-const ent = x => Number(x).toLocaleString("es-PE");
 const NAV = require(path.join(RAIZ, "js", "common.js")).PAGINAS_NAV;
 const ES = leer("locales/es-PE.json"), MANIF = leer("locales/index.json"), MANIFIESTO = leer("manifest.webmanifest");
 const SW = leerTxt("sw.js"), PUML = leerTxt("docs/modelo-conceptual/S14_UML_clases.puml");
@@ -39,61 +30,6 @@ const C10 = leer("data/10_dashboard_mercado.json"), R = require(path.join(RAIZ, 
 const MV = R.modeloVista({ c10: C10, c05: leer("data/05_clasificadores_binarios.json"), c06: leer("data/06_regresores_precio_30d.json") }, {}, "x", "pendientes", null);
 const RECO = { n: MV.tarjetas.length, sube: MV.tarjetas.filter(x => x.rec.direccion === "SUBE").length, baja: MV.tarjetas.filter(x => x.rec.direccion === "BAJA").length,
   f: Object.fromEntries(R.FUERZAS.map(k => [k, MV.tarjetas.filter(x => x.rec.fuerza === k).length])) };
-
-/* ── Estilo (el mismo del informe de la Semana 13) ── */
-const GRANATE = "771A23", FUENTE = "Times New Roman", ANCHO = 9461;
-const run = (t, o = {}) => new TextRun(Object.assign({ text: t, font: FUENTE, size: 22 }, o));
-function p(...partes) {
-  const op = partes.length && partes[partes.length - 1] && partes[partes.length - 1].__op ? partes.pop() : {};
-  return new Paragraph({ alignment: op.centro ? AlignmentType.CENTER : AlignmentType.JUSTIFIED, spacing: { after: op.after ?? 100, line: 264 },
-    keepNext: !!op.keepNext, children: partes.map(x => (Array.isArray(x) ? run(x[0], x[1]) : typeof x === "string" ? run(x) : x)) });
-}
-const op = o => Object.assign({ __op: true }, o);
-const h1 = t => new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, spacing: { before: 280, after: 120 }, children: [run(t, { size: 30, bold: true, color: GRANATE })] });
-const h2 = t => new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 180, after: 80 }, children: [run(t, { size: 24, bold: true, color: GRANATE })] });
-const vineta = (...partes) => new Paragraph({ numbering: { reference: "vinetas", level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 50, line: 252 },
-  // Igual que p(): una lista es texto con formato, una cadena es texto y lo demás (un enlace) pasa tal cual
-  children: partes.map(x => (Array.isArray(x) ? run(x[0], x[1]) : typeof x === "string" ? run(x) : x)) });
-const enlace = (t, url, o = {}) => new ExternalHyperlink({ link: url, children: [run(t, Object.assign({ color: "0B4F9C", underline: {} }, o))] });
-const pngDims = b => ({ w: b.readUInt32BE(16), h: b.readUInt32BE(20) });
-let nFig = 0;
-function figura(rel, anchoPx, pie) {
-  if (!existe(rel)) return [p([`[Falta la figura ${rel}]`, { italics: true }])];
-  const datos = fs.readFileSync(path.join(RAIZ, rel)), d = pngDims(datos);
-  const ancho = Math.min(anchoPx, 620), alto = Math.round(ancho * d.h / d.w), maxAlto = 820, f = alto > maxAlto ? maxAlto / alto : 1;
-  nFig++;
-  return [new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 60, after: 40 },
-      children: [new ImageRun({ type: "png", data: datos, transformation: { width: Math.round(ancho * f), height: Math.round(alto * f) } })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 140 }, children: [run(`Figura ${nFig}. `, { bold: true, size: 18 }), run(pie, { italics: true, size: 18 })] })];
-}
-function figuras(lista, pie) {
-  const presentes = lista.filter(([rel]) => existe(rel));
-  if (!presentes.length) return [];
-  nFig++;
-  const anchoCelda = Math.floor(ANCHO / presentes.length), sinBorde = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
-  const celdas = presentes.map(([rel, anchoPx, rotulo]) => {
-    const datos = fs.readFileSync(path.join(RAIZ, rel)), d = pngDims(datos);
-    return new TableCell({ width: { size: anchoCelda, type: WidthType.DXA }, borders: { top: sinBorde, bottom: sinBorde, left: sinBorde, right: sinBorde },
-      children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: datos, transformation: { width: anchoPx, height: Math.round(anchoPx * d.h / d.w) } })] }),
-        new Paragraph({ alignment: AlignmentType.CENTER, children: [run(rotulo, { size: 18, bold: true })] })] });
-  });
-  return [new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: presentes.map(() => anchoCelda), rows: [new TableRow({ children: celdas })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 40, after: 140 }, children: [run(`Figura ${nFig}. `, { bold: true, size: 18 }), run(pie, { italics: true, size: 18 })] })];
-}
-let nTab = 0;
-function tabla(titulo, cab, filas, anchos) {
-  nTab++;
-  const total = anchos.reduce((a, b) => a + b, 0), w = anchos.map(a => Math.floor(ANCHO * a / total));
-  const borde = { style: BorderStyle.SINGLE, size: 4, color: "999999" }, bordes = { top: borde, bottom: borde, left: borde, right: borde };
-  const celda = (t, i, cabecera) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: bordes,
-    shading: cabecera ? { type: ShadingType.CLEAR, color: "auto", fill: "F2E6E7" } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 },
-    // Una celda puede ser texto o una lista de partes (texto y enlaces)
-    children: [new Paragraph({ children: Array.isArray(t) ? t.map(x => (typeof x === "string" ? run(x, { size: 18 }) : x)) : [run(String(t), { size: 18, bold: !!cabecera })] })] });
-  return [new Paragraph({ keepNext: true, spacing: { before: 100, after: 60 }, children: [run(`Tabla ${nTab}. `, { bold: true, size: 18 }), run(titulo, { italics: true, size: 18 })] }),
-    new Table({ width: { size: ANCHO, type: WidthType.DXA }, columnWidths: w, rows: [new TableRow({ tableHeader: true, children: cab.map((c, i) => celda(c, i, true)) }),
-      ...filas.map(f => new TableRow({ children: f.map((c, i) => celda(c, i, false)) }))] }),
-    new Paragraph({ spacing: { after: 120 }, children: [] })];
-}
 
 /* ── Rendimiento: filas de la tabla antes/después ── */
 const filasRend = [];
@@ -200,14 +136,7 @@ const cuerpo = [
   vineta(["Uso de IA: ", { bold: true }], "Claude Code (Claude Opus 5.5) desarrolló la versión final bajo la coordinación del equipo; los prompts literales están en PROMPTS_USADOS.md y la declaración en docs/ia/DECLARACION_USO_IA.md."),
   vineta(["Créditos: ", { bold: true }], "material base y datos sintéticos del docente (CC BY 4.0); datos reales de Yahoo Finance con fines educativos. No es asesoría de inversión.")
 ];
-function lista(xs) { return new Intl.ListFormat("es", { type: "conjunction" }).format(xs); }
 
-const numeracion = { config: [{ reference: "vinetas", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 260 } } } }] }] };
-const estilos = { default: { document: { run: { font: FUENTE, size: 22 } } },
-  paragraphStyles: [
-    { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FUENTE, size: 30, bold: true, color: GRANATE }, paragraph: { spacing: { before: 280, after: 120 }, keepNext: true, outlineLevel: 0 } },
-    { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FUENTE, size: 24, bold: true, color: GRANATE }, paragraph: { spacing: { before: 180, after: 80 }, keepNext: true, outlineLevel: 1 } }] };
-const pagina = { size: { width: 11906, height: 16838 }, margin: { top: 1417, bottom: 1417, left: 1701, right: 1134 } };
 const doc = new Document({ styles: estilos, numbering: numeracion, sections: [{ properties: { page: pagina }, children: [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run("Contenido", { size: 30, bold: true, color: GRANATE })] }),
   new TableOfContents("Contenido", { hyperlink: true, headingStyleRange: "1-2" }),
@@ -239,7 +168,7 @@ const filasCheck = [
   ["Entregables", "UML (5 tipos), notebook, CSV, documento, checklist, declaración de IA", si, "docs/uml, notebooks, docs/rendimiento, docs/informe, docs/ia"],
   ["Entregables", "Video de 3 minutos", si, ["Video de 2:51 con voz y sin voz (con subtítulos): ", enlace("Google Drive", URL_VIDEO, { size: 18 })]]
 ];
-nTab = 0; // la checklist es otro documento: su tabla empieza en 1
+reiniciarTablas(); // la checklist es otro documento: su tabla empieza en 1
 const docCheck = new Document({ styles: estilos, sections: [{ properties: { page: pagina }, children: [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Checklist de ajuste final — Ernesto Investing AI (Semana 14)", { size: 30, bold: true, color: GRANATE })] }),
   p("Lista integradora del prompt P07 (errores, evaluación, heurística, accesibilidad, i18n y modelo conceptual) con la evidencia de cada punto. «Declarado» significa que no se hizo y se dice; «Equipo», que lo hace el equipo humano. Generada desde el repositorio (tools/informe/generar_final.cjs).", op({ after: 160 })),
@@ -247,5 +176,6 @@ const docCheck = new Document({ styles: estilos, sections: [{ properties: { page
 
 Promise.all([Packer.toBuffer(doc), Packer.toBuffer(docCheck)]).then(([a, b]) => {
   fs.writeFileSync(SALIDA, a); fs.writeFileSync(SALIDA_CHECK, b);
+  const { figuras: nFig, tablas: nTab } = contadores();
   console.log("cuerpo:", SALIDA, "· checklist:", SALIDA_CHECK, "· figuras:", nFig, "· tablas:", nTab);
 });

@@ -1101,3 +1101,19 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Pruebas:** `tests/unit/repositorio.test.mjs` (6 casos): los enlaces relativos del README, del mapa y del prototipo existen; las vistas apuntan a páginas del sitio; el número de páginas sale de `PAGINAS_SITIO`; lo que el README dice de cada workflow coincide con su YAML (eventos, permisos, horarios en UTC y en Lima, límites); `requirements.txt` coincide con lo que instala Actions, y el mapa tiene sus 8 temas con sus cuatro apartados. Unitarias: 368 pasan.
 - **Archivos / PR:** rama `cc/T-135-readme-w15`.
 - **Contrato:** sin cambios
+
+### MSG-20261208-1900 · CC · INFO
+- **Asunto:** T-135 fusionado (PR #68); informe final, declaración de IA y carpeta de entrega (T-136)
+- **T-135:** PR #68 fusionado con la CI en verde (`460f611`).
+- **T-136, informe final** (`docs/informe/S15_EquipoA_Informe_Final.docx` y `.pdf`, 13 páginas, carátula del informe de S13 con el subtítulo «Informe final del proyecto – Semana 15»):
+  - Contenido: resumen; arquitectura (recorrido de los datos, contrato, «qué se ejecuta dónde» con el modelo de vista de «Cómo funciona», workflows leídos del YAML); cambios propios por etapa (PR contados con git entre `i18n-antes`, `w14-antes` y `w15-antes`); evaluación (13 hallazgos y 3 pares de capturas); correcciones y mediciones (métrica por hallazgo, tabla de las 9 páginas, figura de LCP, la función de Python del P06 y el antecedente W14); módulo nuevo (HTA, prototipo y capturas); temas T03–T14; despliegue y calidad; limitaciones; uso de IA y créditos.
+  - `tools/informe/generar_informe_s15.cjs`: ninguna cifra a mano. Corre las pruebas unitarias para contarlas y **recalcula las 123 medianas** y se detiene si alguna no coincide con `S15_resumen_medianas_PRUEBA_TECNICA_BOT.csv` (P06: «recalcule una cifra de cada tabla»).
+  - `tools/informe/figuras_s15.py`: gráfico de pesas del LCP antes/después por página y ancho, con la paleta validada (rampa ordinal de un tono) y el umbral de 2,5 s.
+  - `tools/evaluacion/capturas_s15.mjs --vistas`: capturas de «Cómo funciona» con los datos reales (1366 y 390 px, y el recorrido como figura de arquitectura) y del prototipo, en `docs/informe/figuras/`.
+  - `tools/informe/docx_comun.cjs`: piezas de Word comunes; `generar_final.cjs` (W14) las usa y produce el mismo `document.xml` (comparado salvo los identificadores aleatorios). `unir_final.ps1` recibe `-Titulo` y `-Semana`, y `-Checklist` pasa a ser opcional.
+- **Declaración de IA:** sección «Qué hizo la IA en la Semana 15», decisiones del 7-dic y límites (evaluación asistida por IA, prototipo sin Figma Make, HTA sin observar a personas). El video lo graban y narran los integrantes.
+- **`docs/entrega/README.md`:** los 7 entregables de la Spec (3 y 4 pendientes del equipo), autoevaluación con las claves del verificador 15.2, la rúbrica 15.3 con su evidencia y la lista corta W14 con qué mostrar en vivo. Comprobado el 8-dic con `gh`: repositorio público con CC-BY-4.0, Pages construido desde `main`, QA en verde en `main` y la última ejecución de «Actualizar datos reales» correcta.
+- **Corrección:** el análisis de tareas decía que el buscador se abre con Ctrl+K; desde W14 es la tecla B.
+- **Pruebas:** `repositorio.test.mjs` suma las anclas `#sección` de los enlaces (se comprobó que una rota falla), la carpeta de entrega, el informe en los dos formatos y las regex del verificador 15.2 del docente sobre las URL del equipo. Unitarias: 370 pasan.
+- **Archivos / PR:** rama `cc/T-136-informe-final`.
+- **Contrato:** sin cambios
