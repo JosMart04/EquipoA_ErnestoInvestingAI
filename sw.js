@@ -6,7 +6,7 @@
    · MediaPipe (cámara, bajo demanda) y los datos reales históricos pesados: solo red, no se guardan por adelantado.
    Rutas relativas al alcance del service worker: funciona igual en GitHub Pages (/<repositorio>/) y en local. */
 "use strict";
-const VERSION = "1.4.0-w14";
+const VERSION = "1.5.0-w15";
 const CASCARON = "eia-cascaron-" + VERSION, DINAMICA = "eia-dinamica-" + VERSION;
 const PAGINAS = ["index.html", "activo.html", "comparador.html", "watchlist.html", "ordenes.html", "clasificacion.html", "regresion.html",
   "recomendaciones.html", "optimizador.html", "portafolios.html", "backtesting.html", "trading.html", "leaderboard.html", "perfil.html",
@@ -20,7 +20,7 @@ const CODIGO = ["css/styles.css", "js/common.js", "js/dashboard.js", "js/activo.
 const RECURSOS = ["manifest.webmanifest", "assets/iconos.svg", "assets/app/icono-192.png", "assets/app/icono-512.png",
   "assets/app/icono-maskable-192.png", "assets/app/icono-maskable-512.png", "assets/app/apple-touch-icon.png",
   "locales/index.json", "locales/es-PE.json", "locales/en-US.json"];
-/** Datos del Modo profesor (el modo por defecto): pocos KB y así la app abre con datos aunque no haya red. */
+/** Datos del Modo DataLab (el modo por defecto): pocos KB y así la app abre con datos aunque no haya red. */
 const DATOS = ["01_universo_tickers.json", "02_precios_sinteticos_504d.json", "03_ohlcv_sintetico_120d.json", "04_matriz_correlacion_covarianza.json",
   "05_clasificadores_binarios.json", "06_regresores_precio_30d.json", "07_optimizador_markowitz_nsga.json", "08_portafolios_3_niveles_riesgo.json",
   "09_backtesting_portafolios.json", "10_dashboard_mercado.json", "11_watchlist_alertas_portafolio_demo.json", "12_leaderboard_liga.json",

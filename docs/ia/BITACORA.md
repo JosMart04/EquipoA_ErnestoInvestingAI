@@ -1015,3 +1015,20 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Fallo aparte del bot (3-dic):** Yahoo entregó OHLC incoherente de EPU; la corrida del 4-dic se recuperó sola.
 - **Archivos / PR:** rama `cc/T-130-corte-mensual`.
 - **Contrato:** sin cambios de esquema; el validador aplica en todos los modos la regla que ya exigía `tests/datos/test_cortes.py`.
+
+### MSG-20261207-2300 · CC · INFO
+- **Asunto:** T-130 y PR #62 cerrados; empieza el proyecto final W15 con «Modo DataLab» (T-131)
+- **Cierre del 4-dic (no se había registrado):**
+  - PR #63 (T-130) fusionado (`de246df`) con `test_cortes` en rojo por autorización de Josué, porque el corte solo lo podía publicar el bot desde `main`.
+  - El bot manual (ejecución 47399823827, modo `diario`, 10 min) reutilizó 11 cortes y entrenó el del 2026-11-30 (`6c4184a`). `main` volvió a verde.
+  - PR #62 (video de Rony) fusionado con la CI en verde (`e1f6f37`), después de reabrirlo dos veces: la primera, GitHub probó un `refs/pull/62/merge` viejo.
+- **Lab 15 (7-dic):** el docente publicó `mbaernestocr-tech/ihc-proyecto-final-investing-ai-lab15`. Entrega el miércoles 9-dic a las 23:59. Su línea base es una copia de nuestro `9961b4b` con el modo renombrado a «DataLab». Plan T-131 a T-137 aprobado (D-31). La PPT, el guion y el video los hace otro integrante.
+- **T-131:**
+  - Etiqueta `w15-antes` en `6c74945`: el commit de partida del proyecto final.
+  - «Modo profesor» → «Modo DataLab» en las 18 claves que nombran el modo, en los 13 idiomas (el docente solo había cambiado la etiqueta en 11 de ellos). La etiqueta queda «DataLab · fecha».
+  - La voz entiende «modo DataLab» y conserva los nombres anteriores.
+  - No cambian las claves, el valor interno `profesor`, `?modo=profesor` ni `eia_*` (D-30).
+  - Pruebas: el glosario prohíbe el rótulo viejo en es-PE, en-US y el HTML; una prueba nueva fija «DataLab» en los 13 idiomas. `sw.js` sube a `1.5.0-w15`.
+  - Registro: prompts del 4 y 7-dic, D-30, D-31, tablero y handoff.
+- **Archivos / PR:** rama `cc/T-131-datalab`.
+- **Contrato:** sin cambios

@@ -41,7 +41,7 @@ hi-IN, ru-RU, he-IL, zh-CN y ko-KR ya decían «sesiones» o «días de mercado�
 | Cartera simulada | **Cartera simulada** | **Simulated portfolio** | portafolio de Trading, tu portafolio | Efectivo y posiciones de Trading, en este navegador. |
 | Orden simulada | **Orden** (con «SIMULACIÓN» visible) | **Order** | operación real, transacción | Compra o venta a mercado al último precio, con confirmación. |
 | Perfil de riesgo | **Perfil de riesgo** (Conservador, Moderado, Agresivo) | **Risk profile** | tipo de inversor | Resultado orientativo del cuestionario de Perfil. |
-| Modo de datos | **Datos: Profesor / Reales** | **Data: Course / Real** | demo, en vivo | Origen de los datos: sintéticos del curso o reales de Yahoo Finance al cierre. |
+| Modo de datos | **Datos: DataLab / Reales** | **Data: DataLab / Real** | demo, en vivo | Origen de los datos: sintéticos del curso o reales de Yahoo Finance al cierre. |
 | Simulación | **SIMULACIÓN** | **SIMULATION** | demo, prueba | Insignia de Operación: nada mueve dinero real. |
 | Dónde se guardan tus datos | **Este navegador (localStorage)** | **This browser (localStorage)** | la nube, tu cuenta | Lugar de todo lo que el sitio recuerda; se exporta e importa en JSON. |
 
