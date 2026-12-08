@@ -3,12 +3,12 @@
 // horario o de permisos, estas pruebas fallan en lugar de dejar el README desactualizado.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { leer, ruta, PAGINAS, PAGINAS_SITIO } from "./_util.mjs";
 
 const README = leer("README.md");
-const DOCS = ["README.md", "docs/curso/S15_temas_T03_T14.md", "docs/prototipos/S15_como_funciona/README.md"];
+const DOCS = ["README.md", "docs/curso/S15_temas_T03_T14.md", "docs/prototipos/S15_como_funciona/README.md", "docs/entrega/README.md"];
 const SITIO = "https://josmart04.github.io/EquipoA_ErnestoInvestingAI/";
 
 /** Enlaces relativos de un Markdown (sin http, mailto ni anclas internas), resueltos desde la carpeta del archivo. */
@@ -19,12 +19,34 @@ function enlacesRelativos(archivo) {
     .map(u => ({ u, destino: join(dirname(ruta(archivo)), decodeURIComponent(u.split("#")[0])) }));
 }
 
-test("los enlaces relativos del README, del mapa de temas y del prototipo apuntan a archivos que existen", () => {
+/** Anclas que GitHub genera para los títulos de un Markdown (minúsculas, sin puntuación, espacios → guiones). */
+function anclas(md) {
+  return new Set(md.replace(/```[\s\S]*?```/g, "").split("\n").filter(l => /^#{1,6} /.test(l))
+    .map(l => l.replace(/^#+ /, "").trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, "").replace(/ /g, "-")));
+}
+
+test("los enlaces relativos del README, del mapa de temas, del prototipo y de la entrega apuntan a archivos que existen", () => {
   for (const archivo of DOCS) {
     const enlaces = enlacesRelativos(archivo);
     assert.ok(enlaces.length > 0, archivo + " sin enlaces relativos");
     for (const { u, destino } of enlaces) assert.ok(existsSync(destino), `${archivo}: ${u}`);
   }
+});
+
+test("las anclas de esos enlaces (#sección) existen en el Markdown de destino", () => {
+  let revisadas = 0;
+  for (const archivo of DOCS) {
+    const md = leer(archivo).replace(/```[\s\S]*?```/g, "");
+    for (const [, u] of md.matchAll(/\]\(([^)\s]*#[^)\s]+)\)/g)) {
+      if (/^(https?:|mailto:)/.test(u)) continue;
+      const [rutaDestino, ancla] = u.split("#");
+      const destino = rutaDestino ? relative(ruta(), join(dirname(ruta(archivo)), rutaDestino)) : archivo;
+      if (!destino.endsWith(".md")) continue;
+      assert.ok(anclas(leer(destino)).has(decodeURIComponent(ancla)), `${archivo}: ${u}`);
+      revisadas++;
+    }
+  }
+  assert.ok(revisadas > 0, "no se revisó ninguna ancla");
 });
 
 test("las vistas listas para presentar abren páginas del sitio (o la 404 a propósito)", () => {
@@ -98,4 +120,30 @@ test("el mapa de temas cubre cada tema de la guía del Lab 15 con sus tres pregu
     }
   }
   assert.match(README, /\]\(docs\/curso\/S15_temas_T03_T14\.md\)/);
+});
+
+test("entrega: los 7 entregables de la Spec, el informe final en .docx y .pdf, y el verificador 15.2 del docente", () => {
+  const md = leer("docs", "entrega", "README.md");
+  const seccion = md.split(/^## Los 7 entregables/m)[1].split(/^## /m)[0];
+  assert.deepEqual([...seccion.matchAll(/^\| (\d) \|/gm)].map(m => +m[1]), [1, 2, 3, 4, 5, 6, 7]);
+  // El informe existe en los dos formatos y no está vacío (PDF y ZIP de Word)
+  for (const [ext, firma] of [["pdf", "%PDF"], ["docx", "PK"]]) {
+    const f = ruta("docs", "informe", "S15_EquipoA_Informe_Final." + ext);
+    assert.ok(existsSync(f), f);
+    assert.equal(readFileSync(f).subarray(0, firma.length).toString("latin1"), firma, ext);
+  }
+  assert.match(README, /\]\(docs\/informe\/S15_EquipoA_Informe_Final\.pdf\)/);
+  assert.match(README, /\]\(docs\/entrega\/README\.md\)/);
+  // Las mismas expresiones regulares del verificador de entrega del docente (html/ejercicio_15_2_verificador_entrega_final.html)
+  const BASE_P = "mbaernestocr-tech.github.io/w14-investing-ai-linea-base", BASE_R = "mbaernestocr-tech/w14-investing-ai-linea-base";
+  const RE_P = /^https:\/\/([a-z0-9-]+)\.github\.io\/([A-Za-z0-9._-]+)\/?$/i, RE_R = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)(?:\.git)?\/?$/;
+  const pages = md.match(/\*\*Sitio:\*\* <([^>]+)>/)[1], repo = md.match(/\*\*Repositorio:\*\* <([^>]+)>/)[1];
+  const mp = RE_P.exec(pages), mr = RE_R.exec(repo);
+  assert.ok(mp, "pages_formato");
+  assert.ok(mr, "repo_formato");
+  assert.ok(mp[1].toLowerCase() === mr[1].toLowerCase() && mp[2].toLowerCase() === mr[2].toLowerCase(), "coincide");
+  assert.ok((mp[1] + ".github.io/" + mp[2]).toLowerCase() !== BASE_P && (mr[1] + "/" + mr[2]).toLowerCase() !== BASE_R, "no_base");
+  // Las mismas URL que usa el sitio (EIA.REPO) y el README
+  assert.ok(leer("js", "common.js").includes(`EIA.REPO = "${repo}"`));
+  assert.ok(README.includes(`<${pages}>`) && README.includes(`<${repo}>`));
 });

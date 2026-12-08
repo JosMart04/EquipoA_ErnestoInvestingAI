@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-08 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-135-readme-w15` (README del proyecto final, `requirements.txt` y mapa de temas T03–T14)
+- Rama / último commit: `cc/T-136-informe-final` (informe final W15, declaración de IA y carpeta de entrega)
 
 ## Hecho (con evidencia)
 
@@ -101,16 +101,21 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
     - Análisis de tareas y prototipo (4 estados, generado por CC sin Figma Make y declarado) en `docs/prototipos/S15_como_funciona/`.
     - `como-funciona.html` + `js/como-funciona.js`: recorrido en 4 pasos, frescura de los dos modos, qué se ejecuta dónde, cortes (botón a Clasificación en Reales) y fuente, todo leído de los JSON; la última ejecución de cada workflow viene de la API pública de GitHub, una vez por visita, con enlace a Actions si no responde.
     - Pruebas: `tests/unit/como-funciona.test.mjs` y `tests/e2e/como-funciona.spec.mjs` (API simulada en la fixture `page` de `soporte.mjs`). `sw.js` sube a `1.6.0-w15`.
-  - **En revisión: T-135** (`cc/T-135-readme-w15`): documentación para el evaluador y para el video.
+  - **T-135** (PR #68, `460f611`): documentación para el evaluador y para el video.
     - `README.md`: sección «Proyecto final (Semana 15)» (commit de partida, relación con la línea base, líneas A/B/C con evidencia y 12 vistas listas para presentar), «Cómo funciona de punta a punta», «Qué se ejecuta dónde», «Automatización con GitHub Actions», árbol del repositorio, «Tu propia copia», «Cómo extender el sistema» y «Limitaciones declaradas».
     - `requirements.txt` en la raíz (apunta a `pipeline/requirements.txt`, con PyTorch para CPU primero).
     - `docs/curso/S15_temas_T03_T14.md`: por tema, qué se ve, dónde está en el código, con qué se comprueba y qué no está comprobado. Sirve al informe y a quien prepara la PPT.
     - `tests/unit/repositorio.test.mjs`: enlaces relativos de los tres documentos, páginas de las vistas, número de páginas, workflows (eventos, permisos, horarios y límites) contra su YAML, `requirements.txt` y las secciones del mapa de temas.
-  - **Pendientes:** T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
+  - **En revisión: T-136** (`cc/T-136-informe-final`): informe final y entrega.
+    - `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (13 páginas, carátula de S13): arquitectura, cambios propios por etapa (de git), evaluación, correcciones y mediciones (tabla por hallazgo, tabla por página, figura de LCP, código Python del P06 y antecedente W14), módulo «Cómo funciona» (HTA, prototipo, capturas), temas T03–T14, despliegue, limitaciones y uso de IA.
+    - Generadores: `tools/informe/generar_informe_s15.cjs` (corre las unitarias para contarlas y se detiene si una mediana no coincide con la de `resumen_mediciones_s15.py`), `tools/informe/figuras_s15.py` (matplotlib), `capturas_s15.mjs --vistas` y `unir_final.ps1 -Titulo … -Semana 15 -Salida …`. `docx_comun.cjs` reúne las piezas de Word; `generar_final.cjs` (W14) lo usa y da el mismo documento.
+    - `docs/ia/DECLARACION_USO_IA.md`: sección W15. `docs/entrega/README.md`: los 7 entregables, el verificador 15.2 (sus regex los aplica `repositorio.test.mjs`), la rúbrica y la lista corta W14.
+  - **Pendiente:** T-137 (auditoría del sitio publicado, medición final y cierre).
   - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar T-135 con la CI en verde y seguir con T-136: informe final `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (con `tools/informe/`, a partir de `generar_final.cjs` y `unir_final.ps1`), sección W15 de `docs/ia/DECLARACION_USO_IA.md` y `docs/entrega/README.md`. El mapa `docs/curso/S15_temas_T03_T14.md` ya tiene el contenido de los temas. El plan está en D-31 y en las filas T-131…T-137 del tablero.
+0. **Proyecto final W15:** fusionar T-136 con la CI en verde y seguir con T-137: recorrido automatizado del sitio publicado (18 páginas × 2 modos × 3 idiomas × 2 anchos; consola, recursos, axe y desborde) en `docs/web/S15_auditoria_sitio_publicado_PRUEBA_TECNICA_BOT.csv`, medición final (`node tools/medir_web.mjs --version final-s15 …`), QA en verde en `main` y cierre (HANDOFF, TABLERO, BITACORA y memoria). El plan está en D-31 y en las filas T-131…T-137 del tablero.
+   - **Regenerar el informe final** (si cambian las mediciones, las capturas o el sitio): ver el bloque de comandos de «Entregables» en el README. `docx` y matplotlib van fuera del repo (por ejemplo, `npm install docx@9` y un venv en una carpeta temporal); Word exporta el PDF. Revisar el PDF página por página.
    - **Si cambia el README:** `tests/unit/repositorio.test.mjs` comprueba sus enlaces, las páginas de las vistas y lo que dice de cada workflow; el número de pruebas unitarias y de Python del apartado «Pruebas y calidad» se actualiza a mano con su fecha.
    - **Repetir la medición de T-133:** `git worktree add --detach ../EquipoA_T133_antes e614035`; luego `node tools/evaluacion/medir_hallazgos_s15.mjs --antes ../EquipoA_T133_antes` y `node tools/medir_web.mjs --serie S15 --version antes|despues …` (ver `docs/rendimiento/README.md`), y `python tools/evaluacion/resumen_mediciones_s15.py`.
    - **Para regenerar los entregables de W14, si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).

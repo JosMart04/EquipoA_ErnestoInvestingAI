@@ -80,6 +80,8 @@ Lo hicimos sobre nuestro propio repositorio, que el docente usó como línea bas
 | **C. Extender** (T03–T04, T14) | Módulo nuevo **«Cómo funciona»**: primero el análisis de tareas y un prototipo con cuatro estados; después, la página programada y probada. Explica de dónde salen los datos, qué tan recientes son, qué corre en Python y qué en el navegador, y cuál fue la última ejecución de cada workflow. | [Página](https://josmart04.github.io/EquipoA_ErnestoInvestingAI/como-funciona.html) · [tareas y prototipo](docs/prototipos/S15_como_funciona/README.md) · [`js/como-funciona.js`](js/como-funciona.js) · [pruebas unitarias](tests/unit/como-funciona.test.mjs) y [E2E](tests/e2e/como-funciona.spec.mjs) |
 
 - **Temas del curso T03–T14:** [qué se ve de cada tema en el sitio, dónde está en el código y con qué se comprueba](docs/curso/S15_temas_T03_T14.md).
+- **Informe final:** [PDF](docs/informe/S15_EquipoA_Informe_Final.pdf) y [.docx](docs/informe/S15_EquipoA_Informe_Final.docx), con arquitectura, cambios propios, evaluación, mediciones antes y después y la declaración de uso de IA.
+- **Entrega:** [los 7 entregables, la autoevaluación con el verificador 15.2 y la rúbrica, y la lista corta W14](docs/entrega/README.md).
 - **Vistas listas para presentar:** el estado de cada vista vive en la URL, así que estos enlaces abren exactamente lo que se quiere mostrar.
 
 | Vista | URL |
@@ -368,7 +370,7 @@ python tools/validar_contrato.py data --modo profesor
 ```
 
 Al 8-dic-2026 hay:
-- **368 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
+- **370 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
 - **37 de Python** (`tests/datos/` y `pipeline/tests/`);
 - la suite de navegador: Playwright + axe sin violaciones *serious* o *critical* en las 18 páginas, en ambos temas, modos y anchos.
 
@@ -457,7 +459,9 @@ Más detalle en la [guía técnica](docs/i18n/guia_tecnica.md) y el [glosario](d
 
 | Entregable | Dónde |
 |---|---|
-| Proyecto final (Semana 15): evaluación heurística y WCAG, hallazgos y correcciones | [docs/evaluacion/](docs/evaluacion/S15_evaluacion_heuristica_WCAG.md) · [CSV de hallazgos](docs/evaluacion/S15_hallazgos_evaluacion_IA.csv) |
+| Proyecto final (Semana 15): informe final | [PDF](docs/informe/S15_EquipoA_Informe_Final.pdf) · editable en [.docx](docs/informe/S15_EquipoA_Informe_Final.docx) |
+| Proyecto final: entregables y autoevaluación | [docs/entrega/](docs/entrega/README.md) |
+| Proyecto final: evaluación heurística y WCAG, hallazgos y correcciones | [docs/evaluacion/](docs/evaluacion/S15_evaluacion_heuristica_WCAG.md) · [CSV de hallazgos](docs/evaluacion/S15_hallazgos_evaluacion_IA.csv) |
 | Proyecto final: mediciones antes y después | [docs/rendimiento/](docs/rendimiento/README.md) · [CSV en el formato de la plantilla del docente](docs/rendimiento/S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv) |
 | Proyecto final: análisis de tareas y prototipo del módulo nuevo | [docs/prototipos/S15_como_funciona/](docs/prototipos/S15_como_funciona/README.md) |
 | Proyecto final: temas del curso T03–T14 con su evidencia | [docs/curso/S15_temas_T03_T14.md](docs/curso/S15_temas_T03_T14.md) |
@@ -472,7 +476,16 @@ Más detalle en la [guía técnica](docs/i18n/guia_tecnica.md) y el [glosario](d
 | Capturas del sitio y de Figma | [docs/capturas/](docs/capturas/) |
 | Internacionalización (Lab 13): medición antes y después, guía técnica y glosario | [docs/i18n/](docs/i18n/README.md) · capturas en [docs/capturas/i18n/](docs/capturas/i18n/) |
 
-El informe se regenera con los scripts de [`tools/informe/`](tools/informe/): las cifras se leen de los JSON, no se escriben a mano.
+Los informes se regeneran con los scripts de [`tools/informe/`](tools/informe/): las cifras se leen de los JSON, los CSV, los workflows y git, no se escriben a mano. El del proyecto final:
+
+```powershell
+python tools/evaluacion/resumen_mediciones_s15.py     # medianas antes/después (solo biblioteca estándar)
+python tools/informe/figuras_s15.py                   # figura de LCP (requiere matplotlib)
+node tools/evaluacion/capturas_s15.mjs --vistas       # capturas de «Cómo funciona» y su prototipo
+$env:NODE_PATH = "<carpeta con el paquete docx>
+ode_modules"; node tools/informe/generar_informe_s15.cjs cuerpo.docx
+powershell -File tools/informe/unir_final.ps1 -Cuerpo cuerpo.docx -Titulo "Informe final del proyecto" -Semana 15 -Salida docs/informe/S15_EquipoA_Informe_Final
+```
 
 ## Créditos y uso de IA
 

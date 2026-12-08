@@ -3,6 +3,8 @@
 // Perfil limpio, «reducir movimiento» solo donde el hallazgo lo necesita, es-PE y hora fija (viernes 20-nov-2026, 10:30
 // en Nueva York), para que las capturas se puedan repetir. Salida: docs/evaluacion/capturas/H-xx_<version>.png.
 // Uso: node tools/evaluacion/capturas_s15.mjs --version antes|despues [--raiz <carpeta del sitio>] [H-01 H-02 …]
+// Con --vistas fotografía en cambio las vistas del informe final (T-136): el módulo «Cómo funciona» con los datos reales
+// y su prototipo, con la hora real (la frescura se calcula contra hoy). Salida: docs/informe/figuras/S15_<vista>.png.
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { mkdirSync, existsSync } from "node:fs";
@@ -13,7 +15,8 @@ import net from "node:net";
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const require = createRequire(join(REPO, "tests", "package.json"));
 const { chromium } = require("@playwright/test");
-const SALIDA = join(REPO, "docs", "evaluacion", "capturas");
+const VISTAS_INFORME = process.argv.includes("--vistas");
+const SALIDA = join(REPO, "docs", ...(VISTAS_INFORME ? ["informe", "figuras"] : ["evaluacion", "capturas"]));
 const HORA = new Date("2026-11-20T15:30:00Z").getTime();
 const args = process.argv.slice(2);
 const arg = (n, def) => { const i = args.indexOf("--" + n); return i >= 0 && args[i + 1] ? args[i + 1] : def; };
@@ -79,6 +82,18 @@ const CAPTURAS = [
   }]
 ];
 
+/** Vistas del informe final: [id, ruta, ancho, alto, opciones, acción]; opciones.pagina = página completa, opciones.elemento = solo ese elemento */
+const VISTAS = [
+  // La última ejecución de cada workflow viene de la API pública de GitHub, sin simular: se espera a que responda
+  ["como_funciona_real_1366", "como-funciona.html?modo=real", 1366, 900, {}, async p => {
+    await p.waitForFunction(() => document.querySelector("#ejecuciones dl, #ejecuciones p"), null, { timeout: 15000 }).catch(() => {});
+  }],
+  // El recorrido de los datos, como figura de arquitectura del informe
+  ["flujo_real_1366", "como-funciona.html?modo=real", 1366, 900, { elemento: 'section[aria-labelledby="h-flujo"]' }, async () => {}],
+  ["como_funciona_real_390", "como-funciona.html?modo=real", 390, 844, {}, async p => { await p.locator("#h-frescura").evaluate(e => e.scrollIntoView({ block: "start" })); await esperar(300); }],
+  ["prototipo_como_funciona_1366", "docs/prototipos/S15_como_funciona/prototipo.html", 1366, 900, {}, async () => {}]
+];
+
 const puertoLibre = () => new Promise(ok => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const n = s.address().port; s.close(() => ok(n)); }); });
 const puerto = await puertoLibre();
 const servidor = spawn("python", ["-m", "http.server", String(puerto), "--bind", "127.0.0.1", "--directory", RAIZ], { stdio: "ignore" });
@@ -87,22 +102,25 @@ const canal = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Prog
 const navegador = await chromium.launch({ channel: canal });
 mkdirSync(SALIDA, { recursive: true });
 try {
-  for (const [id, ruta, ancho, alto, op, accion] of CAPTURAS) {
-    if (pedidas.length && !pedidas.some(x => id.startsWith(x))) continue;
+  for (const [id, ruta, ancho, alto, op, accion] of VISTAS_INFORME ? VISTAS : CAPTURAS) {
+    if (!VISTAS_INFORME && pedidas.length && !pedidas.some(x => id.startsWith(x))) continue;
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: alto }, locale: "es-PE", timezoneId: "America/Lima",
       colorScheme: "light", reducedMotion: op.movimiento || "no-preference", serviceWorkers: "block" });
-    await ctx.addInitScript(`{ const T = ${HORA}; const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };
+    if (!VISTAS_INFORME) await ctx.addInitScript(`{ const T = ${HORA}; const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };
       ${op.tour ? "" : 'try { localStorage.setItem("eia_tour", JSON.stringify("visto")); } catch (e) {}'} }`);
+    else await ctx.addInitScript('try { localStorage.setItem("eia_tour", JSON.stringify("visto")); } catch (e) {}');
     const p = await ctx.newPage();
     await p.goto(`http://127.0.0.1:${puerto}/${ruta}${ruta.includes("?") ? "&" : "?"}lang=es-PE`);
     await listo(p);
     await accion(p);
-    await p.screenshot({ path: join(SALIDA, `${id}_${VERSION}.png`) });
+    const archivo = join(SALIDA, VISTAS_INFORME ? `S15_${id}.png` : `${id}_${VERSION}.png`);
+    if (op.elemento) await p.locator(op.elemento).screenshot({ path: archivo });
+    else await p.screenshot({ path: archivo, fullPage: !!op.pagina });
     // Evidencia textual: qué tiene el foco y si una capa fija lo tapa en su centro
     const foco = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return "";
       const r = e.getBoundingClientRect(), o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return `foco en ${e.id ? "#" + e.id : e.tagName.toLowerCase()} «${(e.textContent || "").trim().slice(0, 24)}»` + (o && o !== e && !e.contains(o) ? ` · tapado en su centro por ${o.closest("[class]") ? "." + String(o.closest("[class]").getAttribute("class")).split(" ")[0] : o.tagName}` : ""); });
-    console.log(VERSION, id, foco);
+    console.log(VISTAS_INFORME ? "vista" : VERSION, id, foco);
     await ctx.close();
   }
 } finally {

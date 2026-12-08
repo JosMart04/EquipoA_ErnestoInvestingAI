@@ -1,7 +1,7 @@
-# Declaración de uso de IA (Spec W14 G.7.9)
+# Declaración de uso de IA (Spec W14 G.7.9 y Lab 15, entregable 7)
 
 **Proyecto:** Ernesto Investing AI · IHC 2026-II · FISI-UNMSM · Equipo A.
-**Alcance:** todo el proyecto, con detalle de la versión final (Semana 14, desde el commit de partida `5619db6`).
+**Alcance:** todo el proyecto, con detalle del proyecto final (Semana 15, desde el commit de partida `6c74945`, etiqueta `w15-antes`) y de la versión final (Semana 14, desde `5619db6`).
 
 ## Qué herramientas se usaron
 
@@ -11,6 +11,20 @@
 | Claude Code | Claude Fable 5.2 | 16-nov | Plan, contrato de datos y primeros módulos |
 | Claude Code | Claude Opus 5.5 | desde el 17-nov | Sitio (HTML, CSS y JavaScript), accesibilidad, internacionalización, pruebas, documentación y, en la Semana 14, toda la versión final |
 | Codex | GPT-6 Astra | hasta el 17-nov | Pipeline de datos reales, pruebas E2E y de accesibilidad, CI y auditoría P08 (D-24: desde entonces no participa) |
+
+## Qué hizo la IA en la Semana 15 (proyecto final)
+
+Claude Code (Opus 5.5) planificó y ejecutó por bloques lo que pide el Lab 15, con un PR por bloque (T-131 a T-137), fusionado solo con QA en verde:
+
+- **«Modo DataLab» (T-131):** el nombre que usa la línea base del docente, en el texto visible de los 13 idiomas.
+- **Evaluación (T-132, línea A):** evaluación heurística (Nielsen) y WCAG 2.2 AA de todas las páginas, con barrido automático, inspección y reproducción de cada hallazgo. **Es una evaluación asistida por IA, no de un grupo de evaluadores ni de personas usuarias** ([`docs/evaluacion/`](../evaluacion/)).
+- **Correcciones (T-133, línea B):** los 13 hallazgos, cada uno con su prueba, su captura antes y después y la medición con 3 repeticiones y la mediana.
+- **Módulo nuevo «Cómo funciona» (T-134, línea C):** el análisis de tareas, el prototipo y el código. **El prototipo lo generó Claude Code como HTML estático, no con Figma Make**, por decisión de Josué. Se publicó como artefacto privado para que el equipo lo revisara antes de programar ([`docs/prototipos/S15_como_funciona/`](../prototipos/S15_como_funciona/)).
+- **Documentación (T-135):** la sección del proyecto final del README, `requirements.txt` y el mapa de temas T03–T14 ([`docs/curso/`](../curso/)).
+- **Informe final (T-136):** generado desde el repositorio con `tools/informe/generar_informe_s15.cjs`, que lee las cifras de los CSV, los JSON, los workflows, git y las pruebas. La carátula es la del informe de la Semana 13. También esta sección y la carpeta [`docs/entrega/`](../entrega/).
+- **Traducciones** de los textos nuevos a 12 idiomas, generadas por la IA.
+
+**Lo que no hizo la IA en la Semana 15:** la PPT, el guion y el video los preparan los integrantes. **El video lo graban y narran los integrantes, operando la web en vivo**, como pide la guía; no se genera con IA (ni con NotebookLM ni con Gemini).
 
 ## Qué hizo la IA en la Semana 14
 
@@ -26,6 +40,12 @@ Claude Code (Opus 5.5) planificó y ejecutó, por bloques y con un PR cada uno, 
 
 ## Qué decidió y revisó el equipo (personas)
 
+- **Josué, en la Semana 15 (7-dic, D-31):**
+  - adoptar «DataLab»;
+  - que la evaluación la haga la IA, asistida y declarada;
+  - que el prototipo pueda ser un artefacto de la IA, sin Figma Make;
+  - permitir cambios en el sitio hasta el jueves 10-dic;
+  - que la PPT, el guion y el video los haga otro integrante.
 - **Josué (coordinación):** aprobó el plan de la versión final y tomó las decisiones de D-27:
   - no hacer pruebas con personas, y declararlo;
   - cumplir la G.5.4: no secuestrar atajos del navegador;
@@ -36,14 +56,16 @@ Claude Code (Opus 5.5) planificó y ejecutó, por bloques y con un PR cada uno, 
 
 ## Cómo se verificó lo que hizo la IA
 
-- **Pruebas automáticas en cada PR:** más de 330 pruebas unitarias, y E2E con Playwright y axe a 1280 y 390 px en tema claro y oscuro.
+- **Pruebas automáticas en cada PR:** más de 360 pruebas unitarias, y E2E con Playwright y axe a 1280 y 390 px en tema claro y oscuro. Cada hallazgo corregido en la Semana 15 tiene su propia prueba.
+- **Cifras recalculadas:** el generador del informe final recalcula las medianas de las mediciones y se detiene si alguna no coincide con la que calcula `tools/evaluacion/resumen_mediciones_s15.py`.
 - **Mediciones de laboratorio** con el método del docente: 3 repeticiones, mediana, mismo equipo y red.
 - **Revisión en el navegador** de cada cambio visible, incluidos 360 px, RTL y sin conexión.
 - **Rotulado de evidencia:** todo lo que generó un robot lleva `PRUEBA_TECNICA_BOT`.
 
 ## Límites que se declaran
 
-- **No hubo pruebas con personas:** la columna del modelo mental de Norman dice «sin evidencia» ([`docs/pruebas-personas.md`](../pruebas-personas.md)).
+- **No hubo pruebas con personas:** la columna del modelo mental de Norman dice «sin evidencia» ([`docs/pruebas-personas.md`](../pruebas-personas.md)). La evaluación de la Semana 15 es experta y asistida por IA; lo que solo pueden confirmar personas está marcado aparte, como H-12 (si «DataLab» se entiende).
+- **El análisis de tareas no se hizo observando a personas:** las tareas salen de la guía y de la rúbrica.
 - **Traducciones sin revisión de hablantes nativos:** las de los 12 idiomas son de IA y no las revisó ningún hablante nativo. qu-PE es un borrador.
 - **Sin cifras inventadas:** ninguna cifra se escribió a mano. Todo se lee de los JSON del curso o de la publicación real, o se deriva y se declara.
 - **Recomendaciones:** son educativas y **no son asesoría de inversión**.
