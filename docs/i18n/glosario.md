@@ -4,21 +4,21 @@ Criterios comunes a los 13 idiomas de `locales/`. Los términos de la tabla se l
 
 ## Términos clave por idioma
 
-| Idioma | Señal SUBE | Señal BAJA | Conservador | Moderado | Agresivo | Modo profesor | Modo real | Borrador | Configuración |
+| Idioma | Señal SUBE | Señal BAJA | Conservador | Moderado | Agresivo | Modo DataLab | Modo real | Borrador | Configuración |
 |---|---|---|---|---|---|---|---|---|---|
-| es-PE | SUBE | BAJA | Conservador | Moderado | Agresivo | Profesor | Reales · Yahoo | Borrador | Configuración |
-| en-US | UP | DOWN | Conservative | Moderate | Aggressive | Course | Real · Yahoo | Draft | Settings |
-| ar-EG | صعود | هبوط | متحفظ | معتدل | جريء | الأستاذ | حقيقية · Yahoo | مسودة | الإعدادات |
-| he-IL | עולה | יורד | זהיר | מאוזן | נועז | קורס | אמיתי · Yahoo | טיוטה | הגדרות |
-| ja-JP | 上昇 | 下落 | 保守型 | 中庸型 | 積極型 | 教員 | 実データ · Yahoo | 下書き | 設定 |
-| zh-CN | 上涨 | 下跌 | 稳健 | 平衡 | 进取 | 课程 | 真实 · Yahoo | 草稿 | 设置 |
-| ko-KR | 상승 | 하락 | 안정형 | 중립형 | 적극형 | 강의 | 실제 · Yahoo | 초안 | 설정 |
-| hi-IN | बढ़त | गिरावट | सतर्क | संतुलित | आक्रामक | पाठ्यक्रम | वास्तविक · Yahoo | मसौदा | सेटिंग |
-| ru-RU | РОСТ | ПАДЕНИЕ | Осторожный | Умеренный | Динамичный | Курс | Реальные · Yahoo | Черновик | Настройки |
-| pt-BR | SOBE | DESCE | Conservador | Moderado | Agressivo | Professor | Reais · Yahoo | Rascunho | Configurações |
-| fr-FR | HAUSSE | BAISSE | Prudent | Modéré | Dynamique | Professeur | Réelles · Yahoo | Brouillon | Paramètres |
-| de-DE | STEIGT | FÄLLT | Vorsichtig | Moderat | Dynamisch | Kurs | Real · Yahoo | Entwurf | Einstellungen |
-| qu-PE | WICHAY | URAY | Waqaychaq | Chawpi | Kallpasapa | Yachachiq | Cheqaq · Yahoo | Ñawpaq qillqa | Allichana |
+| es-PE | SUBE | BAJA | Conservador | Moderado | Agresivo | DataLab | Reales · Yahoo | Borrador | Configuración |
+| en-US | UP | DOWN | Conservative | Moderate | Aggressive | DataLab | Real · Yahoo | Draft | Settings |
+| ar-EG | صعود | هبوط | متحفظ | معتدل | جريء | DataLab | حقيقية · Yahoo | مسودة | الإعدادات |
+| he-IL | עולה | יורד | זהיר | מאוזן | נועז | DataLab | אמיתי · Yahoo | טיוטה | הגדרות |
+| ja-JP | 上昇 | 下落 | 保守型 | 中庸型 | 積極型 | DataLab | 実データ · Yahoo | 下書き | 設定 |
+| zh-CN | 上涨 | 下跌 | 稳健 | 平衡 | 进取 | DataLab | 真实 · Yahoo | 草稿 | 设置 |
+| ko-KR | 상승 | 하락 | 안정형 | 중립형 | 적극형 | DataLab | 실제 · Yahoo | 초안 | 설정 |
+| hi-IN | बढ़त | गिरावट | सतर्क | संतुलित | आक्रामक | DataLab | वास्तविक · Yahoo | मसौदा | सेटिंग |
+| ru-RU | РОСТ | ПАДЕНИЕ | Осторожный | Умеренный | Динамичный | DataLab | Реальные · Yahoo | Черновик | Настройки |
+| pt-BR | SOBE | DESCE | Conservador | Moderado | Agressivo | DataLab | Reais · Yahoo | Rascunho | Configurações |
+| fr-FR | HAUSSE | BAISSE | Prudent | Modéré | Dynamique | DataLab | Réelles · Yahoo | Brouillon | Paramètres |
+| de-DE | STEIGT | FÄLLT | Vorsichtig | Moderat | Dynamisch | DataLab | Real · Yahoo | Entwurf | Einstellungen |
+| qu-PE | WICHAY | URAY | Waqaychaq | Chawpi | Kallpasapa | DataLab | Cheqaq · Yahoo | Ñawpaq qillqa | Allichana |
 
 ## Reglas
 

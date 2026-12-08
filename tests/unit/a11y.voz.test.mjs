@@ -39,6 +39,9 @@ test("comandos fijos de vista, filtros, lectura y control", () => {
   assert.deepEqual(di("light theme", EN), { accion: "tema", valor: "light" });
   assert.deepEqual(di("modo real"), { accion: "modo", valor: "real" });
   assert.deepEqual(di("course mode", EN), { accion: "modo", valor: "profesor" });
+  // «Modo DataLab» (T-131) y el nombre anterior siguen llevando al mismo modo
+  for (const frase of ["modo DataLab", "modo data lab", "modo profesor"]) assert.deepEqual(di(frase), { accion: "modo", valor: "profesor" }, frase);
+  assert.deepEqual(di("DataLab mode", EN), { accion: "modo", valor: "profesor" });
   assert.deepEqual(di("solo ML"), { accion: "familia", valor: "ML" });
   assert.deepEqual(di("leer resumen"), { accion: "leer" });
   assert.deepEqual(di("escuchar gráfico"), { accion: "escuchar" });

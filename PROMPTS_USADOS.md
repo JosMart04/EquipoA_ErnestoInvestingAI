@@ -763,3 +763,57 @@ Respuesta al botón «¿Arreglo primero el corte mensual del bot y luego fusiono
 ```text
 Sí, arréglalo primero
 ```
+
+Respuesta al botón «¿Fusiono el #63 con ese único fallo de datos, si la E2E sale en verde?»:
+
+```text
+Sí, fusiona el #63
+```
+
+```text
+Avísame cuando termine el bot y fusiona el #62
+```
+
+```text
+Qué modificaciones importantes hay con respecto a la semana pasada?
+```
+
+### 2026-12-07 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+```text
+Como sabrás el proyecto me parece que ya está terminado, el profesor creó este repositorio donde está cómo calificará el proyecto final: https://github.com/mbaernestocr-tech/ihc-proyecto-final-investing-ai-lab15.git. Analizalo, sobre todo la carpeta de guías. Esta es su página desplegada: https://mbaernestocr-tech.github.io/ihc-proyecto-final-investing-ai-lab15/.
+
+* https://mbaernestocr-tech.github.io/ihc-proyecto-final-investing-ai-lab15/html/ejercicio_15_1_tablero_revision_avances.html
+* https://mbaernestocr-tech.github.io/ihc-proyecto-final-investing-ai-lab15/html/ejercicio_15_2_verificador_entrega_final.html
+* https://mbaernestocr-tech.github.io/ihc-proyecto-final-investing-ai-lab15/html/ejercicio_15_3_rubrica_proyecto_final.html
+
+Lo de la PPT, guion y video que se piden como entregables en la guía, lo realizará otro miembro del equipo, tú encárgate de lo demás. Quizás hay algo que se pueda mejorar en el proyecto, ya la última pulida del proyecto, entrarás en modo plan, si tienes preguntas, házmelas saber antes de que generes el plan.
+```
+
+Respuestas a las cuatro preguntas previas al plan:
+
+- «¿Alineamos ese nombre [«Modo DataLab» de la línea base del docente] en nuestro sitio, en los 13 idiomas?»
+
+  ```text
+  Sí, usar DataLab (Recomendado)
+  ```
+
+- «La rúbrica pide una «evaluación documentada con método y severidad» (línea A, temas T10–T11), y el repositorio no tiene una heurística actual. ¿Quién la hace?»
+
+  ```text
+  Tú, asistida y declarada (Recomendado)
+  ```
+
+- «[…] Propongo una página «Cómo funciona» que muestre en vivo la arquitectura […]. ¿Qué hacemos?» (sobre el prototipo en Figma Make)
+
+  ```text
+  El prototipo puede ser un artefacto generado por ti. O sin figma make, haces el código, elige lo que sea conveniente
+  ```
+
+- «El integrante que graba el video necesita el sitio en su versión final para operarlo en vivo. ¿Hasta cuándo puedo cambiar el sitio publicado?»
+
+  ```text
+  No te preocupes por el tiempo, pero puedes modificar el sitio hasta el Jueves
+  ```
+
+El plan del proyecto final (bloques T-131 a T-137) se aprobó sin texto adicional.

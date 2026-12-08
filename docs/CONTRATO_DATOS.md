@@ -2,7 +2,7 @@
 
 **Versión 1.0.0** · 16-nov-2026 · dueño: Claude Code (CC) · se cambia solo con el protocolo `CAMBIO-CONTRATO` y el `ACK` de Codex (PLAN_MAESTRO §15.4).
 
-Aplica **igual** a `data/` (Modo profesor, 13 JSON intocables) y a `data_real/` (Modo real, lo genera el pipeline de CX). El sitio lee los dos con el mismo código: `EIA.datos(nombre)` en `js/common.js`.
+Aplica **igual** a `data/` (Modo DataLab, antes «Modo profesor»; 13 JSON intocables) y a `data_real/` (Modo real, lo genera el pipeline de CX). El sitio lee los dos con el mismo código: `EIA.datos(nombre)` en `js/common.js`.
 
 Todo lo que dice «medido» se comprobó el 16-nov-2026 sobre `data/` (commit base `e9d711e`, SHA-256 del Anexo B.3 del PLAN_MAESTRO).
 
@@ -201,7 +201,7 @@ Reglas adicionales: las de PLAN_MAESTRO §5.4 (liga ficticia marcada, umbrales d
 
 | Situación | Comportamiento |
 |---|---|
-| `data_real/meta.json` no existe o no es JSON | Estado «Aún no hay datos reales publicados» con botón «Volver al Modo profesor». **No cambia de modo sola** |
+| `data_real/meta.json` no existe o no es JSON | Estado «Aún no hay datos reales publicados» con botón «Volver al Modo DataLab». **No cambia de modo sola** |
 | Falta un archivo concreto | El módulo muestra el mismo estado, nombrando el archivo |
 | `meta.fecha_corte` con más de 5 días hábiles | Aviso de antigüedad en el control de modo y en el aviso del módulo |
 | Falta un campo opcional | Se deriva (sección 5) o se omite la fila; nunca error |

@@ -16,8 +16,8 @@ function textos(d, p = "", out = []) {
 const es = leerJSON("locales", "es-PE.json"), en = leerJSON("locales", "en-US.json");
 /** Rótulos prohibidos por idioma (el concepto ya tiene su rótulo en el glosario). datos.* son textos de los JSON. */
 const PROHIBIDOS = {
-  "es-PE": [/Regresión 30 días/i, /portafolio de Trading/i, /tu portafolio\b/i, /cartera \{nivel\} en Portafolios/i, /\bNEUTRO\b|\bMANTENER\b|\bHOLD\b/],
-  "en-US": [/30-day regression/i, /trading portfolio/i, /your portfolio is empty/i, /\bNEUTRAL\b|\bHOLD\b/]
+  "es-PE": [/Regresión 30 días/i, /portafolio de Trading/i, /tu portafolio\b/i, /cartera \{nivel\} en Portafolios/i, /\bNEUTRO\b|\bMANTENER\b|\bHOLD\b/, /Modo profesor/i, /^Profesor\b/],
+  "en-US": [/30-day regression/i, /trading portfolio/i, /your portfolio is empty/i, /\bNEUTRAL\b|\bHOLD\b/, /Professor mode|Course mode/i, /^Course\b/]
 };
 
 for (const [tag, d] of [["es-PE", es], ["en-US", en]]) {
@@ -35,7 +35,18 @@ test("El caso del docente: la regresión es «a 30 sesiones» en el menú de los
 });
 
 test("El HTML no trae rótulos viejos (las páginas y el texto de respaldo antes de traducir)", () => {
-  for (const p of [...PAGINAS_SITIO, "404.html"]) assert.doesNotMatch(leer(p), /Regresión 30 días|30-day regression/, p);
+  for (const p of [...PAGINAS_SITIO, "404.html"]) assert.doesNotMatch(leer(p), /Regresión 30 días|30-day regression|Modo profesor/, p);
+});
+
+test("Modo DataLab (T-131): el modo de los datos del curso se llama como en la línea base del docente, en los 13 idiomas", () => {
+  assert.equal(es.shell.accion_modo_profesor, "Cambiar al Modo DataLab");
+  assert.equal(en.shell.accion_modo_profesor, "Switch to DataLab mode");
+  for (const { tag } of manifiesto().idiomas) {
+    const d = leerJSON("locales", tag + ".json");
+    assert.equal(d.shell.modo_profesor_sin_fecha, "DataLab", tag);
+    // Los textos que nombran el modo dicen DataLab (qu-PE toma el resto de es-PE)
+    for (const k of ["accion_modo_profesor", "tour_3"]) if (d.shell[k]) assert.match(d.shell[k], /DataLab/, tag + " " + k);
+  }
 });
 
 test("Activo y cartera simulada: la tabla del universo dice «Activo» y Trading/Leaderboard hablan de la cartera simulada", () => {

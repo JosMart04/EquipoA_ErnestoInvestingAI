@@ -2,7 +2,7 @@
 // propio del Equipo A (el mismo SVG de la barra superior: js/common.js, LOGO). Reproducible: no se descarga nada.
 //   node tools/pwa/generar_iconos.mjs            → assets/app/icono-{192,512}.png, icono-maskable-{192,512}.png,
 //                                                   apple-touch-icon.png (180) y capturas ancha y angosta
-// Las capturas salen del sitio servido en local (Dashboard, Modo profesor, es-PE).
+// Las capturas salen del sitio servido en local (Dashboard, Modo DataLab, es-PE).
 import { createRequire } from "node:module";
 import { mkdirSync, existsSync } from "node:fs";
 import { spawn } from "node:child_process";

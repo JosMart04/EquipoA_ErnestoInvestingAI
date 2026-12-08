@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-12-04 (Lima)
+- Fecha y hora: 2026-12-07 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-130-corte-mensual` (corte mensual incremental del bot y enlaces del documento final)
+- Rama / último commit: `cc/T-131-datalab` (punto de partida W15, registro pendiente y «Modo DataLab»)
 
 ## Hecho (con evidencia)
 
@@ -82,19 +82,24 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso.
   - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores), T-126 (PR #58, modelo conceptual y glosario), T-127 (PR #59, PWA) y T-128 (PR #60, entregables). **W14 cerrada** salvo el video (equipo).
   - **T-129** (PR #61): el botón «Instalar app» está en la barra superior, junto a la campana (aparece cuando el navegador ofrece instalar), y el menú de la cuenta tiene siempre «Instalar la app».
-  - **Video (PR #62, de Rony Grijalva desde un fork):** dos versiones de 2:51 en Google Drive (con voz y sin voz, con subtítulos), guion y verificación de los 9 entregables en `docs/video/`; completa las líneas «Repositorio» y «Sitio publicado» del documento final y la fila del video del checklist. Revisado y con la CI aprobada; secretos y E2E en verde. **Espera a T-130** porque `test_cortes` falla con los datos de `main`.
-  - **En revisión: T-130** (`cc/T-130-corte-mensual`). Desde el 1-dic faltaba el corte del 30-nov: el modo `diario` copiaba los cortes publicados y el del domingo (`cortes`, 12 entrenamientos de 35 a 70 min cada uno) se cancelaba a las 4 h (22 y 29-nov). Ahora `pipeline/cortes.py` decide: se publican siempre los 12 cierres de mes previos, se reutilizan los publicados y se entrena solo el que falta; el validador lo exige en todos los modos. También arregla `vineta()` de `tools/informe/generar_final.cjs`, que convertía los enlaces en texto vacío, y la fila del video del checklist.
+  - **Video (PR #62, de Rony Grijalva desde un fork, fusionado el 4-dic con la CI en verde, `e1f6f37`):** dos versiones de 2:51 en Google Drive (con voz y sin voz, con subtítulos), guion y verificación de los 9 entregables en `docs/video/`; completa las líneas «Repositorio» y «Sitio publicado» del documento final y la fila del video del checklist.
+  - **T-130** (PR #63, fusionado el 4-dic, `de246df`, con `test_cortes` en rojo por autorización de Josué: el corte solo lo podía publicar el bot desde `main`). Desde el 1-dic faltaba el corte del 30-nov: el modo `diario` copiaba los cortes publicados y el del domingo (`cortes`, 12 entrenamientos de 35 a 70 min cada uno) se cancelaba a las 4 h (22 y 29-nov). Ahora `pipeline/cortes.py` decide: se publican siempre los 12 cierres de mes previos, se reutilizan los publicados y se entrena solo el que falta; el validador lo exige en todos los modos. También arregla `vineta()` de `tools/informe/generar_final.cjs`, que convertía los enlaces en texto vacío. **El bot manual** (ejecución 47399823827, modo `diario`, 10 min) reutilizó 11 cortes y entrenó el del 2026-11-30 (`6c4184a`); `main` volvió a verde.
   - **Medición final** (versión «final», 17 páginas): CLS 0 en todas, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones y PWA detectada (`docs/rendimiento/README.md`).
   - **Entregables (T-128):** UML en `docs/uml/` y `docs/modelo-conceptual/` (.puml y .png), notebook ejecutado en `notebooks/`, CSV en `docs/rendimiento/` y `docs/web/`, documento final y checklist en `docs/informe/S14_*` (.docx y .pdf), `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`. Falta el video (equipo).
   - **CI:** la E2E de `qa.yml` tiene un límite de 30 min (D-28).
   - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08).
 
+- **Proyecto final W15 (Lab 15, plan aprobado el 7-dic, D-31):**
+  - Repositorio del docente: `github.com/mbaernestocr-tech/ihc-proyecto-final-investing-ai-lab15` (Spec v3, guía v3, rúbrica de 20 puntos, plantillas CSV, ejercicios 15.1–15.3 y prompts P01–P08). **Entrega: miércoles 9-dic, 23:59.** Josué permite cambiar el sitio hasta el jueves 10.
+  - La línea base del curso (`mbaernestocr-tech/w14-investing-ai-linea-base`) es una copia de nuestro `9961b4b` (PR #61) con «Modo profesor» → «Modo DataLab» y otro aviso.
+  - **Punto de partida:** etiqueta `w15-antes` = `6c74945`.
+  - **En revisión: T-131** (`cc/T-131-datalab`): registro pendiente y «Modo DataLab» en el texto visible de los 13 idiomas (D-30). Las claves, `?modo=profesor` y `eia_*` no cambian.
+  - **Pendientes:** T-132 (evaluación heurística y WCAG 2.2), T-133 (correcciones con antes/después), T-134 (módulo «Cómo funciona»), T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
+  - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
+
 ## Siguiente paso exacto
-0. **Cerrar T-130 y el PR #62.**
-   - La CI de T-130 no puede salir en verde antes de que el bot publique el corte del 30-nov (la prueba de cortes y el validador leen `data_real/` de `main`), y el bot solo corre en `main`. Josué decide cómo cerrar ese círculo.
-   - Con T-130 en `main`: `gh workflow run actualizar-datos.yml -f modo=diario` (el modo por defecto del lanzamiento manual es `completo`, que reentrena los 12 y no cabe en 4 h). Debe imprimir `CORTES: 11 reutilizados, 1 por entrenar ['2026-11-30']`.
-   - Con los datos nuevos en `main`: cerrar y reabrir el PR #62 (o `gh pr update-branch 62`) para que la CI use el `main` actual, aprobar la ejecución del fork y fusionar con la CI en verde.
-   - **Si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
+0. **Proyecto final W15:** fusionar T-131 con la CI en verde y seguir con T-132. El plan está en D-31 y en las filas T-131…T-137 del tablero.
+   - **Para regenerar los entregables de W14, si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
    - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
    - **Regenerar los UML:** `java -jar plantuml.jar -Playout=smetana -tpng -charset UTF-8 docs/uml/*.puml docs/modelo-conceptual/S14_UML_clases.puml`.
@@ -123,6 +128,8 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - **T-00** (fila de Josué en el tablero) sigue en «pendiente» aunque el repo y Pages ya existen: no es una fila de CC.
 
 ## Trampas conocidas
+- **Reabrir un PR para que la CI tome el `main` nuevo:** GitHub puede probar un `refs/pull/N/merge` viejo (se recalcula después). Revisa «HEAD is now at» en el registro de la CI; si es el commit viejo, espera a que cambie y vuelve a reabrir.
+- **«Modo DataLab» es solo el nombre visible (D-30):** en el código, las claves i18n, la URL (`?modo=profesor`), `EIA.modo()` y `localStorage` el modo sigue llamándose `profesor`.
 - **Bot de datos reales (T-130):** el lanzamiento manual de `actualizar-datos.yml` usa `completo` por defecto, que reentrena los 12 cortes y no cabe en las 4 h del runner; para completar un corte lanza `-f modo=diario` o `-f modo=cortes`. El primer día hábil de cada mes la corrida diaria tarda más (entrena el corte del mes que cerró). La CI prueba los PR contra `data_real/` de `main`: si el bot publica algo que el validador rechaza, fallan todos los PR.
 - **Comando de pruebas:** `node --test "tests/unit/*.test.mjs"` (con la carpeta sola, Node ≥ 21 falla).
 - **El panel de navegador integrado de Claude, cuando está oculto, no ejecuta `requestAnimationFrame` ni entrega el evento `close` de `<dialog>`.** Por eso `EIA.ui.dialogo` finaliza también tras `submit`, `cancel` y `cerrar()`, y para probar el puntero sin ver el panel sustituí `requestAnimationFrame` por un temporizador dentro de la prueba. En un navegador normal no pasa.

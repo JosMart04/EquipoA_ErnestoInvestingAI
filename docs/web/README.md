@@ -34,7 +34,7 @@ consulta no cambió.
 | Ayuda | — | `q` (búsqueda) | el de la página |
 
 `?modo=` y `?lang=` son parámetros de un solo uso: se aplican y se quitan. «Copiar enlace» agrega `modo=real` solo si
-la vista está en Modo real (Profesor es el modo por defecto) y nunca agrega el idioma, que es de cada persona.
+la vista está en Modo real (DataLab es el modo por defecto) y nunca agrega el idioma, que es de cada persona.
 
 ## «Copiar enlace»
 

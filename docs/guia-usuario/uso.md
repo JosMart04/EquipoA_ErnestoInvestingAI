@@ -18,14 +18,14 @@ Esta guía explica cómo moverte por el sistema y hacer las tareas más comunes.
 - **Barra superior**, de izquierda a derecha:
   - el **buscador**;
   - el **estado del mercado** de Nueva York;
-  - el **modo de datos** (Profesor o Reales);
+  - el **modo de datos** (DataLab o Reales);
   - el idioma, el tema claro u oscuro y el Centro de accesibilidad;
   - la **campana** de notificaciones y tu **cuenta**.
 - **Cinta de cotizaciones:** los 26 activos con su último precio y su variación. Se pausa con el botón ⏸, al pasar el puntero o al enfocarla. Si activas «reducir movimiento», queda quieta.
 
 ## 2. Modo de datos
 
-- **Profesor** (por defecto): los datos sintéticos de la guía del curso, al cierre del 11-nov-2026. Es el modo que se evalúa.
+- **DataLab** (por defecto): los datos sintéticos de la guía del curso, al cierre del 11-nov-2026. Es el modo que se evalúa.
 - **Reales · Yahoo:** precios reales y modelos entrenados por el equipo, con su fecha de corte. Si falta algún archivo, la página lo dice y nombra cuál.
 
 El modo se cambia en la barra superior. Todo lo que guardas (cartera, órdenes, notificaciones) se lleva por separado en cada modo.
@@ -79,6 +79,6 @@ El sitio no tiene cuentas ni servidores. Tu alias, perfil de riesgo, watchlist, 
 
 ## 10. Si algo no funciona
 
-- **Una página dice que faltan datos:** en Modo real puede faltar algún archivo. Vuelve al Modo profesor con el botón del aviso.
+- **Una página dice que faltan datos:** en Modo real puede faltar algún archivo. Vuelve al Modo DataLab con el botón del aviso.
 - **No ves cambios recientes:** recarga sin caché (Ctrl + F5).
 - **El texto se ve en español en otro idioma:** algunos textos libres de los datos solo existen en español. Se marcan como tales para el lector de pantalla.

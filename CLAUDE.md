@@ -15,7 +15,7 @@ Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, Equipo 
 - **`data/` no se modifica nunca** (ni bytes ni finales de línea). Los datos reales van en `data_real/`, con el mismo esquema.
 - **HTML + CSS + JavaScript puro, sin compilación ni frameworks.** ECharts 5.5.1 por CDN. MediaPipe Tasks Vision 1.2.3 solo bajo demanda, al activar la cámara.
 - **Un solo `css/styles.css` y un solo `js/common.js`**; no se duplica código entre módulos.
-- **El Modo profesor se abre por defecto** y cumple la guía al pie de la letra. Tiene prioridad sobre el Modo real y sobre la accesibilidad avanzada.
+- **El Modo DataLab (antes «Modo profesor»; en el código, `profesor`) se abre por defecto** y cumple la guía al pie de la letra. Tiene prioridad sobre el Modo real y sobre la accesibilidad avanzada.
 - **Clasificación: solo SUBE o BAJA.** Nunca NEUTRO, MANTENER ni HOLD.
 - **Nunca solo color:** palabra + símbolo ▲/▼. Contraste ≥ 4,5:1 en claro y oscuro. Todo con teclado, foco visible, «Saltar al contenido», tabla alternativa por gráfico y sin desborde a 390 px.
 - **Ninguna cifra escrita a mano:** todo se lee de los JSON o se deriva y se declara.

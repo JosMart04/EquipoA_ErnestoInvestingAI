@@ -13,7 +13,7 @@ Evidencia de la Spec W14 **G.5.3** (CLS y LCP de laboratorio de todas las págin
 - **Anchos:** 1366 × 768 y 390 × 844 px. En la medición de escritorio, además, se mide el desborde a 768 y 360 px cambiando el tamaño de la ventana.
 - **Objetivos menores de 24 px:** la misma definición del docente. Cuenta los `a[href]`, `button`, `input` y `select` visibles de menos de 24 px de ancho o de alto. Es un conteo bruto e incluye casos que WCAG exceptúa.
 - **Otros datos:** manifiesto, service workers registrados, errores JS, recursos fallidos y axe (reglas y nodos con violaciones). axe solo se corre en la primera repetición.
-- **Repeticiones:** 3 por página y ancho, cada una en un contexto limpio, sin caché ni datos guardados, en Modo profesor y es-PE por defecto. El resumen usa la **mediana** de CLS, LCP y KB.
+- **Repeticiones:** 3 por página y ancho, cada una en un contexto limpio, sin caché ni datos guardados, en Modo DataLab y es-PE por defecto. El resumen usa la **mediana** de CLS, LCP y KB.
 - **Equipo y red:** el mismo equipo (Windows 11) y servidor local (`python -m http.server`) para las dos versiones, con Microsoft Edge sin ventana. Chrome no está instalado; Edge usa el mismo motor.
 - **Perfil `lento`:** limita la CPU ×4 y la red a 4G con 150 ms de latencia. Sirve para que los saltos que dependen de la velocidad del equipo aparezcan también en una máquina rápida.
 
