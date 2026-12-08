@@ -2,16 +2,18 @@
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- GitHub Pages sirve esta página para CUALQUIER ruta desconocida, a cualquier profundidad (/repo/a/b): la base se fija
      antes de cargar estilos y scripts para que las rutas relativas funcionen. En github.io, la base es /<repositorio>/;
-     en un servidor local, la raíz. (Spec W14 G.5.2: ruta inválida con salida) -->
+     en un servidor local, la raíz. (Spec W14 G.5.2: ruta inválida con salida)
+     Estilos y scripts se escriben DESPUÉS de la base, con document.write: el analizador previo del navegador (preload
+     scanner) no ve una base creada por script y pediría css/ y js/ relativos a la carpeta inexistente, con cuatro 404 de
+     más en la consola (hallazgo de la auditoría del sitio publicado, T-137). -->
 <script>(function () { var s = location.pathname.split("/"), b = /\.github\.io$/.test(location.hostname) && s[1] ? "/" + s[1] + "/" : "/";
-  document.write('<base href="' + b + '">'); })();</script>
-<title data-i18n="pagina404.titulo_pagina">Página no encontrada · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+  document.write('<base href="' + b + '"><link rel="stylesheet" href="css/styles.css">'); })();</script>
+<title data-i18n="pagina404.titulo_pagina">Página no encontrada · Ernesto Investing AI</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
 <meta name="robots" content="noindex">
 </head>
 <body data-page="no-encontrada">
-<script src="js/lib/i18n-calidad.js"></script>
-<script src="js/common.js"></script>
+<script>document.write('<script src="js/lib/i18n-calidad.js"><\/script><script src="js/common.js"><\/script>');</script>
 <main>
 <h1 data-i18n="pagina404.titulo">Página no encontrada</h1>
 <p class="sub" data-i18n="pagina404.sub">La dirección no corresponde a ninguna página del sistema.</p>
@@ -26,5 +28,5 @@
     <a class="btn" href="ayuda.html" data-i18n="pagina404.ayuda">Ver la Ayuda</a>
   </p>
 </section>
-<script src="js/no-encontrada.js"></script>
+<script>document.write('<script src="js/no-encontrada.js"><\/script>');</script>
 </main></body></html>
