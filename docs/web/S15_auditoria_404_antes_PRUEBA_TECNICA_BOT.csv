@@ -1,0 +1,13 @@
+﻿pagina,modo,idioma,ancho,url,estado_http,estado_esperado,lang,dir,dir_ok,titulo,h1,saltar,desborde,axe_reglas,axe_nodos,axe_ids,errores_js,errores_consola,recursos_propios,recursos_externos,api_github,cancelados,ms_listo,rotulo
+no/existe/ruta.html,profesor,es-PE,1366,no/existe/ruta.html?lang=es-PE,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1943,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,es-PE,390,no/existe/ruta.html?lang=es-PE,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1536,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,en-US,1366,no/existe/ruta.html?lang=en-US,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1790,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,en-US,390,no/existe/ruta.html?lang=en-US,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1684,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,ar-EG,1366,no/existe/ruta.html?lang=ar-EG,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,2009,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,profesor,ar-EG,390,no/existe/ruta.html?lang=ar-EG,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1726,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,es-PE,1366,no/existe/ruta.html?lang=es-PE&modo=real,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1696,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,es-PE,390,no/existe/ruta.html?lang=es-PE&modo=real,404,404,es-PE,ltr,true,Página no encontrada · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1706,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,en-US,1366,no/existe/ruta.html?lang=en-US&modo=real,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1744,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,en-US,390,no/existe/ruta.html?lang=en-US&modo=real,404,404,en-US,ltr,true,Page not found · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1945,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,ar-EG,1366,no/existe/ruta.html?lang=ar-EG&modo=real,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1744,PRUEBA_TECNICA_BOT
+no/existe/ruta.html,real,ar-EG,390,no/existe/ruta.html?lang=ar-EG&modo=real,404,404,ar-EG,rtl,true,الصفحة غير موجودة · Ernesto Investing AI,1,true,0,0,0,,0,0,4,0,0,4,1791,PRUEBA_TECNICA_BOT

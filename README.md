@@ -82,6 +82,7 @@ Lo hicimos sobre nuestro propio repositorio, que el docente usó como línea bas
 - **Temas del curso T03–T14:** [qué se ve de cada tema en el sitio, dónde está en el código y con qué se comprueba](docs/curso/S15_temas_T03_T14.md).
 - **Informe final:** [PDF](docs/informe/S15_EquipoA_Informe_Final.pdf) y [.docx](docs/informe/S15_EquipoA_Informe_Final.docx), con arquitectura, cambios propios, evaluación, mediciones antes y después y la declaración de uso de IA.
 - **Entrega:** [los 7 entregables, la autoevaluación con el verificador 15.2 y la rúbrica, y la lista corta W14](docs/entrega/README.md).
+- **Sitio publicado y medición final (T-137):** [auditoría de la URL pública](docs/web/S15_auditoria_sitio_publicado.md) en todas las páginas, modos, idiomas y anchos, con las rutas del P04, y [medición final de las 18 páginas](docs/rendimiento/README.md#proyecto-final-semana-15-medición-final-t-137).
 - **Vistas listas para presentar:** el estado de cada vista vive en la URL, así que estos enlaces abren exactamente lo que se quiere mostrar.
 
 | Vista | URL |
@@ -280,7 +281,7 @@ Hay dos workflows en [`.github/workflows/`](.github/workflows/).
 ├── tools/
 │   ├── validar_contrato.py         validación del contrato de datos en ambos modos
 │   ├── medir_web.mjs               medición de laboratorio antes y después (LCP, CLS, axe, objetivos de 24 px)
-│   ├── evaluacion/                 barrido WCAG, capturas y métricas de la evaluación del proyecto final
+│   ├── evaluacion/                 barrido WCAG, capturas, métricas y auditoría del sitio publicado (proyecto final)
 │   ├── i18n/                       medición A/B, revisión de completitud, armado de diccionarios y hreflang
 │   └── informe/                    generación de los informes (.docx y .pdf) desde los datos
 ├── notebooks/                      análisis de las mediciones (Jupyter, ejecutado)
@@ -370,7 +371,7 @@ python tools/validar_contrato.py data --modo profesor
 ```
 
 Al 8-dic-2026 hay:
-- **370 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
+- **372 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
 - **37 de Python** (`tests/datos/` y `pipeline/tests/`);
 - la suite de navegador: Playwright + axe sin violaciones *serious* o *critical* en las 18 páginas, en ambos temas, modos y anchos.
 
@@ -463,6 +464,7 @@ Más detalle en la [guía técnica](docs/i18n/guia_tecnica.md) y el [glosario](d
 | Proyecto final: entregables y autoevaluación | [docs/entrega/](docs/entrega/README.md) |
 | Proyecto final: evaluación heurística y WCAG, hallazgos y correcciones | [docs/evaluacion/](docs/evaluacion/S15_evaluacion_heuristica_WCAG.md) · [CSV de hallazgos](docs/evaluacion/S15_hallazgos_evaluacion_IA.csv) |
 | Proyecto final: mediciones antes y después | [docs/rendimiento/](docs/rendimiento/README.md) · [CSV en el formato de la plantilla del docente](docs/rendimiento/S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv) |
+| Proyecto final: auditoría del sitio publicado y medición final | [docs/web/S15_auditoria_sitio_publicado.md](docs/web/S15_auditoria_sitio_publicado.md) · [medición final](docs/rendimiento/README.md#proyecto-final-semana-15-medición-final-t-137) |
 | Proyecto final: análisis de tareas y prototipo del módulo nuevo | [docs/prototipos/S15_como_funciona/](docs/prototipos/S15_como_funciona/README.md) |
 | Proyecto final: temas del curso T03–T14 con su evidencia | [docs/curso/S15_temas_T03_T14.md](docs/curso/S15_temas_T03_T14.md) |
 | Informe (PDF, 10 páginas con carátula) | [docs/informe/S13_EquipoA_Informe.pdf](docs/informe/S13_EquipoA_Informe.pdf) · editable en [.docx](docs/informe/S13_EquipoA_Informe.docx) |
@@ -482,8 +484,7 @@ Los informes se regeneran con los scripts de [`tools/informe/`](tools/informe/):
 python tools/evaluacion/resumen_mediciones_s15.py     # medianas antes/después (solo biblioteca estándar)
 python tools/informe/figuras_s15.py                   # figura de LCP (requiere matplotlib)
 node tools/evaluacion/capturas_s15.mjs --vistas       # capturas de «Cómo funciona» y su prototipo
-$env:NODE_PATH = "<carpeta con el paquete docx>
-ode_modules"; node tools/informe/generar_informe_s15.cjs cuerpo.docx
+$env:NODE_PATH = "<carpeta con el paquete docx>\node_modules"; node tools/informe/generar_informe_s15.cjs cuerpo.docx
 powershell -File tools/informe/unir_final.ps1 -Cuerpo cuerpo.docx -Titulo "Informe final del proyecto" -Semana 15 -Salida docs/informe/S15_EquipoA_Informe_Final
 ```
 

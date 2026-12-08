@@ -184,3 +184,50 @@ python tools/evaluacion/resumen_mediciones_s15.py
 - **Transferido:** entre 8 y 11 KB más por página: el código nuevo de las correcciones (`js/common.js`, `css/styles.css` y los diccionarios).
 - **El LCP de Detalle de activo a 1366 px (716 → 1064 ms) no indica una página más lenta.** Mientras dura la carga inicial, el CSS oculta `main` salvo el título y el subtítulo (`html.carga-inicial`). Antes, el LCP marcaba ese subtítulo; ahora marca la nota de volatilidad y beta de H-05, el bloque de texto más grande, que se ve junto con el resto del contenido. El tiempo hasta que la página muestra su contenido casi no cambia: 1418 → 1399 ms (mediana de H-05, en otra corrida; su LCP: 932 → 1404 ms). A 390 px la nota no es el elemento más grande y el LCP no cambia (752 → 732 ms).
 - Las demás diferencias de LCP van en las dos direcciones (de −152 a +68 ms). Entre la repetición más rápida y la más lenta de una misma serie (página, ancho y versión) hay hasta 1044 ms (mediana: 40 ms), así que con 3 repeticiones esas diferencias no se distinguen de la variación del equipo.
+
+## Proyecto final (Semana 15): medición final (T-137)
+
+La versión que se entrega, con el mismo método de T-133: las 18 páginas de la barra lateral a 1366 px y 390 px, 3 repeticiones en
+un contexto limpio cada una y la mediana, axe en las 3. Sitio servido en local, msedge 158.0.4370.61 sin ventana, el 2026-12-08.
+Son pruebas técnicas de laboratorio (`PRUEBA_TECNICA_BOT`), no datos de personas.
+
+```powershell
+node tools/medir_web.mjs --serie S15 --version final --anexar
+```
+
+Las filas tienen la versión `final` en
+[`S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv) y
+[`S15_mediciones_resumen_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_resumen_PRUEBA_TECNICA_BOT.csv). `tests/unit/repositorio.test.mjs`
+comprueba que la tabla de abajo sale de esas filas.
+
+### Medición final por página
+
+LCP y CLS: mediana de las 3 repeticiones. Las demás columnas: el peor valor de las 3 repeticiones y los dos anchos (el desborde,
+también a 360 y 768 px).
+
+| Página | LCP 1366 px (ms) | LCP 390 px (ms) | CLS 1366 px | CLS 390 px | Nodos con violaciones de axe | Objetivos < 24 px | Desborde (px) | Errores JS / recursos |
+|---|---|---|---|---|---|---|---|---|
+| index.html | 1536 | 1040 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| activo.html | 1512 | 1056 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| comparador.html | 1040 | 1084 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| watchlist.html | 456 | 468 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| ordenes.html | 140 | 140 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| clasificacion.html | 520 | 508 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| regresion.html | 1492 | 1512 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| recomendaciones.html | 436 | 452 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| optimizador.html | 1512 | 1468 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| portafolios.html | 1420 | 1424 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| backtesting.html | 1540 | 1512 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| trading.html | 136 | 128 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| leaderboard.html | 392 | 408 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| perfil.html | 124 | 124 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| configuracion.html | 544 | 576 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| ayuda.html | 436 | 424 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| acerca.html | 400 | 392 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| como-funciona.html | 444 | 452 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+
+- **CLS:** 0 en las 18 páginas y los dos anchos.
+- **LCP:** todas por debajo de 2,5 s. Las más lentas esperan un gráfico de ECharts: backtesting.html, index.html, activo.html; la más alta es backtesting.html a 1366 px (1540 ms).
+- **axe, objetivos y desborde:** 0 nodos con violaciones, 0 objetivos menores de 24 px y 0 px de desborde en todas. **Errores de JavaScript y recursos fallidos:** ninguno.
+- **Variación del equipo:** entre la repetición más rápida y la más lenta de una misma serie (página y ancho) hay hasta 1028 ms (index.html a 1366 px: 2524, 1536, 1496 ms; la primera medición de la corrida) y una mediana de 40 ms. Por eso las diferencias con T-133 en páginas que no cambiaron no indican una página más lenta.
+- El sitio publicado, con su red y su service worker, se auditó aparte: [`docs/web/S15_auditoria_sitio_publicado.md`](../web/S15_auditoria_sitio_publicado.md).
