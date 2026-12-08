@@ -87,6 +87,11 @@ test("404.html: base dinámica para GitHub Pages, salidas, núcleo antes de <mai
   assert.match(h, /<p class="aviso" role="note"><\/p>/);
   const body = h.indexOf("<body"), nucleo = h.indexOf('src="js/common.js"'), main = h.indexOf("<main");
   assert.ok(body < nucleo && nucleo < main);
+  // Estilos y scripts solo se escriben después de la base: el analizador previo del navegador no ve una base creada por
+  // script y, en /repo/a/b, pediría css/ y js/ relativos a la carpeta inexistente (auditoría del sitio publicado, T-137)
+  const estatico = h.replace(/<!--[\s\S]*?-->/g, "").replace(/document\.write\('[^']*'(?: \+ b \+ '[^']*')?\)/g, "");
+  assert.doesNotMatch(estatico, /<script [^>]*src=|rel="stylesheet"/, "recursos relativos fuera de document.write");
+  assert.match(h, /document\.write\('<base href="' \+ b \+ '"><link rel="stylesheet" href="css\/styles\.css">'\)/, "la base va antes que los estilos");
   assert.doesNotMatch(leer("js", "no-encontrada.js"), /innerHTML/, "la dirección pedida se pinta como texto");
 });
 

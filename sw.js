@@ -6,7 +6,7 @@
    · MediaPipe (cámara, bajo demanda) y los datos reales históricos pesados: solo red, no se guardan por adelantado.
    Rutas relativas al alcance del service worker: funciona igual en GitHub Pages (/<repositorio>/) y en local. */
 "use strict";
-const VERSION = "1.6.0-w15";
+const VERSION = "1.6.1-w15";
 const CASCARON = "eia-cascaron-" + VERSION, DINAMICA = "eia-dinamica-" + VERSION;
 const PAGINAS = ["index.html", "activo.html", "comparador.html", "watchlist.html", "ordenes.html", "clasificacion.html", "regresion.html",
   "recomendaciones.html", "optimizador.html", "portafolios.html", "backtesting.html", "trading.html", "leaderboard.html", "perfil.html",
