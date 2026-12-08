@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-08 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-134-como-funciona` (módulo nuevo «Cómo funciona», línea C del proyecto final)
+- Rama / último commit: `cc/T-135-readme-w15` (README del proyecto final, `requirements.txt` y mapa de temas T03–T14)
 
 ## Hecho (con evidencia)
 
@@ -97,15 +97,21 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **T-132** (PR #65, `e614035`): evaluación heurística (Nielsen) y WCAG 2.2 en `docs/evaluacion/`, asistida por IA y declarada. Barrido de 216 combinaciones (18 páginas × 2 modos × 3 idiomas × 2 anchos) y 13 hallazgos, H-01…H-13, con su captura `H-xx_antes.png`: 5 de severidad 2 (H-02, H-04, H-05, H-06 y H-12, este provisional) y 8 de severidad 1. Las herramientas están en `tools/evaluacion/`: `evaluar_wcag.mjs` (barrido), `capturas_s15.mjs` (evidencia antes/después) y `hallazgos_s15.mjs` (fuente única de los hallazgos; escribe el CSV de la plantilla).
   - **T-133** (PR #66, `195574e`): los 13 hallazgos corregidos, cada uno con su caso en `tests/e2e/evaluacion.spec.mjs`, sus invariantes en `tests/unit/evaluacion_s15.test.mjs`, la captura `H-xx_despues.png` y la columna `verificado` del CSV.
     - Línea B, con 3 repeticiones, en el formato de la plantilla del docente: `tools/evaluacion/medir_hallazgos_s15.mjs` (la métrica de cada hallazgo) y `tools/medir_web.mjs --serie S15 --plantilla-docente` (CLS, LCP, axe y desborde de las 9 páginas afectadas). `tools/evaluacion/resumen_mediciones_s15.py` recalcula las medianas (P06). «Antes» = `e614035`, en un worktree aparte.
-  - **En revisión: T-134** (`cc/T-134-como-funciona`, D-32): módulo nuevo «Cómo funciona».
+  - **T-134** (PR #67, `c08b8eb`, D-32): módulo nuevo «Cómo funciona».
     - Análisis de tareas y prototipo (4 estados, generado por CC sin Figma Make y declarado) en `docs/prototipos/S15_como_funciona/`.
     - `como-funciona.html` + `js/como-funciona.js`: recorrido en 4 pasos, frescura de los dos modos, qué se ejecuta dónde, cortes (botón a Clasificación en Reales) y fuente, todo leído de los JSON; la última ejecución de cada workflow viene de la API pública de GitHub, una vez por visita, con enlace a Actions si no responde.
     - Pruebas: `tests/unit/como-funciona.test.mjs` y `tests/e2e/como-funciona.spec.mjs` (API simulada en la fixture `page` de `soporte.mjs`). `sw.js` sube a `1.6.0-w15`.
-  - **Pendientes:** T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
+  - **En revisión: T-135** (`cc/T-135-readme-w15`): documentación para el evaluador y para el video.
+    - `README.md`: sección «Proyecto final (Semana 15)» (commit de partida, relación con la línea base, líneas A/B/C con evidencia y 12 vistas listas para presentar), «Cómo funciona de punta a punta», «Qué se ejecuta dónde», «Automatización con GitHub Actions», árbol del repositorio, «Tu propia copia», «Cómo extender el sistema» y «Limitaciones declaradas».
+    - `requirements.txt` en la raíz (apunta a `pipeline/requirements.txt`, con PyTorch para CPU primero).
+    - `docs/curso/S15_temas_T03_T14.md`: por tema, qué se ve, dónde está en el código, con qué se comprueba y qué no está comprobado. Sirve al informe y a quien prepara la PPT.
+    - `tests/unit/repositorio.test.mjs`: enlaces relativos de los tres documentos, páginas de las vistas, número de páginas, workflows (eventos, permisos, horarios y límites) contra su YAML, `requirements.txt` y las secciones del mapa de temas.
+  - **Pendientes:** T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
   - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar T-134 con la CI en verde y seguir con T-135 (README W15, `requirements.txt` en la raíz y `docs/curso/S15_temas_T03_T14.md`). El plan está en D-31 y en las filas T-131…T-137 del tablero.
+0. **Proyecto final W15:** fusionar T-135 con la CI en verde y seguir con T-136: informe final `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (con `tools/informe/`, a partir de `generar_final.cjs` y `unir_final.ps1`), sección W15 de `docs/ia/DECLARACION_USO_IA.md` y `docs/entrega/README.md`. El mapa `docs/curso/S15_temas_T03_T14.md` ya tiene el contenido de los temas. El plan está en D-31 y en las filas T-131…T-137 del tablero.
+   - **Si cambia el README:** `tests/unit/repositorio.test.mjs` comprueba sus enlaces, las páginas de las vistas y lo que dice de cada workflow; el número de pruebas unitarias y de Python del apartado «Pruebas y calidad» se actualiza a mano con su fecha.
    - **Repetir la medición de T-133:** `git worktree add --detach ../EquipoA_T133_antes e614035`; luego `node tools/evaluacion/medir_hallazgos_s15.mjs --antes ../EquipoA_T133_antes` y `node tools/medir_web.mjs --serie S15 --version antes|despues …` (ver `docs/rendimiento/README.md`), y `python tools/evaluacion/resumen_mediciones_s15.py`.
    - **Para regenerar los entregables de W14, si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
