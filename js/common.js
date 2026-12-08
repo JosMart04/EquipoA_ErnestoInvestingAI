@@ -50,8 +50,12 @@
       ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1]]],
     ["operacion", [["trading.html", "nav.trading", "trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard", "trofeo"]]],
     ["cuenta", [["perfil.html", "nav.perfil", "perfil", "usuario"], ["configuracion.html", "shell.configuracion", "configuracion", "ajustes"],
-      ["ayuda.html", "nav.ayuda", "ayuda", "ayuda"], ["acerca.html", "nav.acerca", "acerca", "info"]]]
+      ["ayuda.html", "nav.ayuda", "ayuda", "ayuda"], ["acerca.html", "nav.acerca", "acerca", "info"],
+      // Proyecto final (T-134): el modelo conceptual del sistema, «Actions calcula, Pages publica, el navegador lee»
+      ["como-funciona.html", "nav.como", "como", "flujo"]]]
   ];
+  /** El repositorio público del proyecto: lo enlazan «Acerca de» y «Cómo funciona» (workflows, Actions y contrato). */
+  EIA.REPO = "https://github.com/JosMart04/EquipoA_ErnestoInvestingAI";
   /** Todas las páginas de la barra lateral, en orden: [archivo, clave, id, icono, usa IA, bloque]. */
   const PAGINAS_NAV = NAVEGACION.flatMap(([bloque, l]) => l.map(p => [p[0], p[1], p[2], p[3], p[4] || 0, bloque]));
 

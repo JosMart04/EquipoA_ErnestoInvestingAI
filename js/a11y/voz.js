@@ -12,7 +12,7 @@
 (function (global) {
   "use strict";
   const MODULOS = ["dashboard", "watchlist", "trading", "leaderboard", "clasificacion", "regresion", "optimizador", "portafolios", "backtesting",
-    "activo", "comparador", "ordenes", "perfil", "configuracion", "ayuda", "acerca"];
+    "activo", "comparador", "ordenes", "perfil", "configuracion", "ayuda", "acerca", "como"];
 
   /** Minúsculas, sin tildes ni signos, espacios simples. Pura. */
   function normalizar(texto) {

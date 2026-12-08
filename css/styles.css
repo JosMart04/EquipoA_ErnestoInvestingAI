@@ -885,3 +885,48 @@ button.peligro:hover { background: var(--dn-1); color: var(--dn-t); }
 details.faq { border-top: 1px solid var(--bd); padding: .5rem 0; }
 details.faq > summary { font-weight: 600; min-height: 2.25rem; display: flex; align-items: center; }
 details.faq > p { margin: .4rem 0 0; }
+
+/* ───────────── Cómo funciona (T-134): el recorrido de los datos, su frescura, qué se ejecuta dónde y los cortes ───────────── */
+/* Un fondo pastel distinto por tipo (P03 del Lab 15): Python en GitHub Actions, GitHub Pages, tu navegador y las acciones
+   que llevan a otra vista. Cada chip y cada botón dicen su texto: el color nunca es el único indicador. Texto oscuro
+   sobre pastel en claro y texto claro sobre un tono oscuro en oscuro, con contraste ≥ 4,5:1 en los dos. */
+:root { --cf-py: #fdf0c4; --cf-py-t: #4a3500; --cf-pages: #dff3e6; --cf-pages-t: #0a3d1f; --cf-nav: #e3ecfb; --cf-nav-t: #0b3a73;
+  --cf-ir: #efe6fa; --cf-ir-t: #3d1f66; }
+:root[data-theme="dark"] { --cf-py: #3b3110; --cf-py-t: #fbe6a6; --cf-pages: #163a25; --cf-pages-t: #c9f0d6; --cf-nav: #172f52;
+  --cf-nav-t: #d3e3fb; --cf-ir: #2e2147; --cf-ir-t: #e6d9f8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --cf-py: #3b3110; --cf-py-t: #fbe6a6; --cf-pages: #163a25; --cf-pages-t: #c9f0d6; --cf-nav: #172f52;
+    --cf-nav-t: #d3e3fb; --cf-ir: #2e2147; --cf-ir-t: #e6d9f8; }
+}
+.cf-chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .1rem .65rem; font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.cf-py { background: var(--cf-py); color: var(--cf-py-t); }
+.cf-pages { background: var(--cf-pages); color: var(--cf-pages-t); }
+.cf-nav { background: var(--cf-nav); color: var(--cf-nav-t); }
+.cf-curso { background: var(--cf-ir); color: var(--cf-ir-t); } /* lila: el escenario fijo del curso (DataLab) y los botones de corte */
+/* El flujo es una lista ordenada (la lee igual un lector de pantalla); el diagrama se dibuja encima con CSS */
+.flujo { list-style: none; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); margin: .75rem 0 0; padding: 0; counter-reset: paso; }
+.flujo > li { counter-increment: paso; position: relative; border: 1px solid var(--bd); border-radius: var(--r-2); padding: .8rem .9rem; background: var(--panel); min-height: 7rem; }
+.flujo > li::before { content: counter(paso) / ""; display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--ac); color: var(--on-ac); font-weight: 700; margin-inline-end: .5rem; }
+.flujo h3 { display: inline; font-size: 1rem; margin: 0; }
+.flujo p { margin: .5rem 0; }
+.flujo > li:not(:last-child)::after { content: "↓" / ""; position: absolute; inset-block-end: -1.3rem; inset-inline-start: 50%; color: var(--mut); font-weight: 700; line-height: 1; }
+.cf-reserva:empty { min-height: 7rem; } /* alto reservado mientras llegan los JSON (CLS) */
+@media (min-width: 80rem) { /* con la barra lateral abierta, cuatro pasos en fila caben desde 1280 px */
+  .flujo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flujo > li:not(:last-child)::after { content: "→" / ""; inset-block-end: auto; inset-block-start: 50%; inset-inline-start: auto; inset-inline-end: -1.05rem; }
+  [dir="rtl"] .flujo > li:not(:last-child)::after { content: "←" / ""; }
+}
+.cf-datos { display: grid; gap: .35rem; margin: .5rem 0 0; }
+.cf-datos > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .75rem; }
+.cf-datos dt { color: var(--mut); }
+.cf-datos dd { margin: 0; font-weight: 600; }
+.cf-modos { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; margin-block-start: .75rem; }
+@media (min-width: 48rem) { .cf-modos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cf-modo { border: 1px solid var(--bd); border-radius: var(--r-2); padding: .75rem .9rem; }
+.cf-modo.en-uso { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
+.cf-modo h3 { margin: 0; font-size: 1.05rem; }
+.cf-cortes { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; padding: 0; }
+.cf-cortes button { background: var(--cf-ir); color: var(--cf-ir-t); } /* conserva el borde del botón (contraste de 3:1 del control) */
+.cf-cortes li > span { display: inline-block; border: 1px solid var(--bd); border-radius: var(--r-2); padding: .3rem .65rem; }
+.cf-ejecuciones { margin: .75rem 0 0; }

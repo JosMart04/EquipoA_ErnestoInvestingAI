@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo · Cómo funciona · Ernesto Investing AI</title>
+<!-- Prototipo del módulo «Cómo funciona» (T-134, línea C del Lab 15). Lo generó Claude Code (Opus 5.5) como HTML estático,
+     no con Figma Make (decisión de Josué, 7-dic-2026). Usa la hoja de estilos única del sitio, así que se pasa a código sin
+     traducir estilos. No tiene datos: cada cifra es un hueco «‹…›» que el módulo llena desde los JSON. -->
+<link rel="stylesheet" href="../../../css/styles.css">
+<style>
+  /* Solo del prototipo: el selector de estado, que en el sitio no existe */
+  .proto-estado { position: sticky; top: 0; z-index: 2; background: var(--aviso); border-block-end: 1px solid var(--bd); padding: .5rem 1.5rem; }
+  .proto-estado fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+  .proto-estado legend { float: inline-start; font-weight: 700; margin-inline-end: .5rem; }
+  .proto-estado label { display: inline-flex; gap: .35rem; align-items: center; min-height: 1.5rem; }
+  .proto-brillo { height: 7rem; border-radius: var(--r-2); background: linear-gradient(90deg, var(--hl) 25%, var(--panel-2) 50%, var(--hl) 75%); background-size: 200% 100%; animation: eia-brillo 1.4s ease-in-out infinite; }
+  .hueco { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+</style></head>
+<body>
+<div class="proto-estado">
+  <fieldset><legend>Estado del prototipo</legend>
+    <label><input type="radio" name="ver" value="normal" checked> Con datos</label>
+    <label><input type="radio" name="ver" value="carga"> Cargando</label>
+    <label><input type="radio" name="ver" value="vacio"> Sin datos reales ni cortes</label>
+    <label><input type="radio" name="ver" value="error"> Error (sin red)</label>
+  </fieldset>
+</div>
+<main id="main">
+<p class="mut">Prototipo generado con IA (Claude Code), no con Figma Make. Las cifras son huecos <span class="hueco">‹…›</span>: en el sitio salen de los JSON.</p>
+<h1>Cómo funciona</h1>
+<p class="sub">De dónde salen los datos, quién los calcula y cómo llegan a tu pantalla.</p>
+
+<section class="card" aria-labelledby="h-flujo">
+  <h2 id="h-flujo">El recorrido de los datos</h2>
+  <p class="mut">GitHub Actions calcula, GitHub Pages publica y tu navegador lee los JSON. No hay un servidor propio.</p>
+  <div data-estado="carga"><div class="proto-brillo"></div></div>
+  <ol class="flujo" role="list" data-estado="normal vacio error">
+    <li><h3>Se generan los datos</h3>
+      <p>Reales · Yahoo: GitHub Actions descarga de Yahoo Finance los precios de <span class="hueco">‹n activos›</span> activos y entrena <span class="hueco">‹n modelos›</span> modelos. DataLab: el escenario sintético del curso, que no cambia.</p>
+      <span class="cf-chip cf-py">Python · GitHub Actions</span></li>
+    <li><h3>Se valida el contrato</h3>
+      <p><code>tools/validar_contrato.py</code> revisa los <span class="hueco">‹n archivos›</span> archivos JSON contra el contrato de datos (versión <span class="hueco">‹versión›</span>) antes de publicar.</p>
+      <span class="cf-chip cf-py">Python · GitHub Actions</span></li>
+    <li><h3>Se publica</h3>
+      <p>Los JSON quedan en <code class="hueco">‹data/ o data_real/›</code> y GitHub Pages publica el sitio tal cual.</p>
+      <span class="cf-chip cf-pages">GitHub Pages</span></li>
+    <li><h3>Tu navegador lee y dibuja</h3>
+      <p>JavaScript lee los JSON, dibuja los gráficos y simula tus órdenes. Tus datos no salen de tu equipo.</p>
+      <span class="cf-chip cf-nav">JavaScript · tu navegador</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="h-frescura">
+    <h2 id="h-frescura">Qué tan recientes son los datos</h2>
+    <div data-estado="carga"><div class="proto-brillo"></div></div>
+    <div class="cf-modos" data-estado="normal vacio error">
+      <div class="cf-modo en-uso"><h3>DataLab (en uso)</h3>
+        <dl class="cf-datos"><div><dt>Fecha del escenario</dt><dd class="hueco">‹fecha›</dd></div><div><dt>Estado</dt><dd><span aria-hidden="true">■</span> Fijo: no cambia</dd></div></dl></div>
+      <div class="cf-modo"><h3>Reales · Yahoo</h3>
+        <dl class="cf-datos" data-estado="normal"><div><dt>Fecha de corte</dt><dd class="hueco">‹fecha›</dd></div><div><dt>Generado</dt><dd class="hueco">‹fecha y hora›</dd></div>
+          <div><dt>Antigüedad</dt><dd class="hueco">‹n días hábiles›</dd></div><div><dt>Estado</dt><dd><span aria-hidden="true">✓</span> Al día</dd></div>
+          <div><dt>Activos sin problemas</dt><dd class="hueco">‹n de n›</dd></div></dl>
+        <p data-estado="vacio" class="mut">Aún no hay datos reales publicados. El sitio funciona con DataLab.</p>
+        <p data-estado="error" class="err" role="alert">No se pudo leer <code>data_real/meta.json</code>. Revisa tu conexión. <button type="button">Reintentar</button></p>
+      </div>
+    </div>
+</section>
+<section class="card" aria-labelledby="h-donde">
+    <h2 id="h-donde">Qué se ejecuta dónde</h2>
+    <div class="tw" role="region" tabindex="0" aria-label="Tabla: qué se ejecuta dónde"><table><caption class="sr">Qué se ejecuta dónde</caption>
+      <thead><tr><th scope="col" class="l">Tarea</th><th scope="col" class="l">Dónde</th><th scope="col" class="l">Con qué</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="l">Descargar los precios</th><td class="l"><span class="cf-chip cf-py">Python · GitHub Actions</span></td><td class="l">yfinance <span class="hueco">‹versión›</span></td></tr>
+        <tr><th scope="row" class="l">Entrenar los modelos</th><td class="l"><span class="cf-chip cf-py">Python · GitHub Actions</span></td><td class="l">scikit-learn, XGBoost, LightGBM, PyTorch <span class="hueco">‹versiones›</span></td></tr>
+        <tr><th scope="row" class="l">Dibujar gráficos y tablas</th><td class="l"><span class="cf-chip cf-nav">JavaScript · tu navegador</span></td><td class="l">Apache ECharts</td></tr>
+        <tr><th scope="row" class="l">Simular órdenes y la watchlist</th><td class="l"><span class="cf-chip cf-nav">JavaScript · tu navegador</span></td><td class="l">almacenamiento local</td></tr>
+      </tbody></table></div>
+</section>
+
+<section class="card" aria-labelledby="h-cortes">
+  <h2 id="h-cortes">Cortes mensuales</h2>
+  <div data-estado="carga"><div class="proto-brillo"></div></div>
+  <div data-estado="normal">
+    <p>Reales · Yahoo guarda un corte por mes para comparar los modelos en el tiempo. Hay <span class="hueco">‹n›</span> cortes; el último es del <span class="hueco">‹fecha›</span>.</p>
+    <ul class="cf-cortes"><li><button type="button">Ver <span class="hueco">‹fecha›</span> en Clasificación</button></li><li><button type="button">Ver <span class="hueco">‹fecha›</span> en Clasificación</button></li></ul>
+  </div>
+  <div data-estado="vacio"><p class="mut">Aún no hay cortes publicados.</p></div>
+  <div data-estado="error"><p class="err" role="alert">No se pudo leer el índice de cortes. <button type="button">Reintentar</button></p></div>
+</section>
+
+<section class="card" aria-labelledby="h-fuente">
+  <h2 id="h-fuente">Ve a la fuente</h2>
+  <ul class="ayuda-lista">
+    <li><a href="#">Workflow «Actualizar datos reales» (actualizar-datos.yml)<span class="sr"> (se abre en una pestaña nueva)</span></a></li>
+    <li><a href="#">Workflow «QA» (qa.yml)<span class="sr"> (se abre en una pestaña nueva)</span></a></li>
+    <li><a href="#">Contrato de datos<span class="sr"> (se abre en una pestaña nueva)</span></a></li>
+  </ul>
+  <h3>Última ejecución</h3>
+  <p data-estado="carga" role="status">Consultando GitHub…</p>
+  <ul class="ayuda-lista" data-estado="normal vacio"><li>Actualizar datos reales: <span aria-hidden="true">✓</span> <strong>Correcta</strong>, <span class="hueco">‹fecha›</span> · <a href="#">ver la ejecución</a></li></ul>
+  <p data-estado="error">No se pudo consultar GitHub ahora. <a href="#">Abre la pestaña Actions</a> para ver el estado.</p>
+</section>
+</main>
+<script>
+  // Solo del prototipo: cambia el estado que se muestra
+  const ver = v => document.querySelectorAll("[data-estado]").forEach(el => { el.hidden = !el.dataset.estado.split(" ").includes(v); });
+  document.querySelectorAll('input[name="ver"]').forEach(r => r.addEventListener("change", () => ver(r.value)));
+  ver("normal");
+</script>
+</body></html>

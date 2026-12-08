@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-12-07 (Lima)
+- Fecha y hora: 2026-12-08 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-133-correcciones` (correcciones de la evaluación del proyecto final, con antes/después)
+- Rama / último commit: `cc/T-134-como-funciona` (módulo nuevo «Cómo funciona», línea C del proyecto final)
 
 ## Hecho (con evidencia)
 
@@ -95,22 +95,23 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - **Punto de partida:** etiqueta `w15-antes` = `6c74945`.
   - **T-131** (PR #64, `673852b`): registro pendiente y «Modo DataLab» en el texto visible de los 13 idiomas (D-30). Las claves, `?modo=profesor` y `eia_*` no cambian.
   - **T-132** (PR #65, `e614035`): evaluación heurística (Nielsen) y WCAG 2.2 en `docs/evaluacion/`, asistida por IA y declarada. Barrido de 216 combinaciones (18 páginas × 2 modos × 3 idiomas × 2 anchos) y 13 hallazgos, H-01…H-13, con su captura `H-xx_antes.png`: 5 de severidad 2 (H-02, H-04, H-05, H-06 y H-12, este provisional) y 8 de severidad 1. Las herramientas están en `tools/evaluacion/`: `evaluar_wcag.mjs` (barrido), `capturas_s15.mjs` (evidencia antes/después) y `hallazgos_s15.mjs` (fuente única de los hallazgos; escribe el CSV de la plantilla).
-  - **En revisión: T-133** (`cc/T-133-correcciones`): los 13 hallazgos corregidos.
-    - Cada corrección tiene su caso en `tests/e2e/evaluacion.spec.mjs` y sus invariantes en `tests/unit/evaluacion_s15.test.mjs`, más la captura `H-xx_despues.png` y la columna `verificado` del CSV.
-    - Línea B, con 3 repeticiones, en el formato de la plantilla del docente: `tools/evaluacion/medir_hallazgos_s15.mjs` mide la métrica propia de cada hallazgo y `tools/medir_web.mjs --serie S15 --plantilla-docente` mide CLS, LCP, axe y desborde de las 9 páginas afectadas. `tools/evaluacion/resumen_mediciones_s15.py` recalcula las medianas (P06).
-    - «Antes» = `e614035` (el sitio evaluado), en un worktree aparte (`../EquipoA_T133_antes`).
-    - Cambios visibles: insignia «IA» en la barra lateral, notas de volatilidad y beta, filtros de Recomendaciones, el máximo en el error de Trading, la columna «Ir a» y la tabla compacta del Dashboard, y la fuente de las pautas G1–G17 en las fichas. `sw.js` sube a `1.5.1-w15`.
-  - **Pendientes:** T-134 (módulo «Cómo funciona»), T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
+  - **T-133** (PR #66, `195574e`): los 13 hallazgos corregidos, cada uno con su caso en `tests/e2e/evaluacion.spec.mjs`, sus invariantes en `tests/unit/evaluacion_s15.test.mjs`, la captura `H-xx_despues.png` y la columna `verificado` del CSV.
+    - Línea B, con 3 repeticiones, en el formato de la plantilla del docente: `tools/evaluacion/medir_hallazgos_s15.mjs` (la métrica de cada hallazgo) y `tools/medir_web.mjs --serie S15 --plantilla-docente` (CLS, LCP, axe y desborde de las 9 páginas afectadas). `tools/evaluacion/resumen_mediciones_s15.py` recalcula las medianas (P06). «Antes» = `e614035`, en un worktree aparte.
+  - **En revisión: T-134** (`cc/T-134-como-funciona`, D-32): módulo nuevo «Cómo funciona».
+    - Análisis de tareas y prototipo (4 estados, generado por CC sin Figma Make y declarado) en `docs/prototipos/S15_como_funciona/`.
+    - `como-funciona.html` + `js/como-funciona.js`: recorrido en 4 pasos, frescura de los dos modos, qué se ejecuta dónde, cortes (botón a Clasificación en Reales) y fuente, todo leído de los JSON; la última ejecución de cada workflow viene de la API pública de GitHub, una vez por visita, con enlace a Actions si no responde.
+    - Pruebas: `tests/unit/como-funciona.test.mjs` y `tests/e2e/como-funciona.spec.mjs` (API simulada en la fixture `page` de `soporte.mjs`). `sw.js` sube a `1.6.0-w15`.
+  - **Pendientes:** T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
   - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar T-133 con la CI en verde y seguir con T-134 (módulo «Cómo funciona»: tareas, prototipo y código). El plan está en D-31 y en las filas T-131…T-137 del tablero.
+0. **Proyecto final W15:** fusionar T-134 con la CI en verde y seguir con T-135 (README W15, `requirements.txt` en la raíz y `docs/curso/S15_temas_T03_T14.md`). El plan está en D-31 y en las filas T-131…T-137 del tablero.
    - **Repetir la medición de T-133:** `git worktree add --detach ../EquipoA_T133_antes e614035`; luego `node tools/evaluacion/medir_hallazgos_s15.mjs --antes ../EquipoA_T133_antes` y `node tools/medir_web.mjs --serie S15 --version antes|despues …` (ver `docs/rendimiento/README.md`), y `python tools/evaluacion/resumen_mediciones_s15.py`.
    - **Para regenerar los entregables de W14, si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
    - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
    - **Regenerar los UML:** `java -jar plantuml.jar -Playout=smetana -tpng -charset UTF-8 docs/uml/*.puml docs/modelo-conceptual/S14_UML_clases.puml`.
-   - **Al agregar una página o un módulo JS:** sumarlo a las listas de `sw.js` y subir su `VERSION`; `tests/unit/pwa.test.mjs` lo exige.
+   - **Al agregar una página o un módulo JS:** sumarlo a las listas de `sw.js` y subir su `VERSION` (`tests/unit/pwa.test.mjs` lo exige), y a `PAGINAS_SITIO` (`tests/unit/_util.mjs`) y `paginasSoporte` (`tests/e2e/soporte.mjs`), que la llevan a axe y a las pruebas de idiomas. «Cómo funciona» es el ejemplo más reciente.
 1. **Pendientes humanos:** pruebas con personas si el equipo decide hacerlas (protocolo en `docs/pruebas-personas.md`); revisión de traducciones por hablantes.
 2. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
 3. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32).
@@ -142,6 +143,8 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - **Nombres accesibles:** un `aria-label` debe contener el texto visible completo (axe: `label-content-name-mismatch`, WCAG 2.5.3). Para agregar información, usa `aria-describedby` (así quedó la insignia «IA» de la barra lateral).
 - **Vista previa local:** `python -m http.server` no envía `Cache-Control`, y el navegador puede servir un CSS viejo con el JS nuevo. Fuerza `fetch(url, { cache: "reload" })` o recarga sin caché antes de juzgar un cambio de estilo.
 - **LCP y carga inicial:** mientras dura `html.carga-inicial`, el CSS oculta `main` salvo el título y el subtítulo, y el LCP solo ve lo que se muestra. Un bloque de texto nuevo y más grande que el subtítulo pasa a ser el LCP aunque la página no se vuelva más lenta (pasó con la nota de H-05 en Detalle de activo). Para comprobarlo, mide también cuándo termina la carga inicial (`medir_hallazgos_s15.mjs`, H-05).
+- **API de GitHub en las E2E («Cómo funciona»):** la fixture `page` de `tests/e2e/soporte.mjs` la simula con `route.fulfill`. Para probar un fallo usa `status: 503`, no `abort`: la fixture `registro` cuenta como fallo cualquier `requestfailed`.
+- **Elegir un corte vuelve a correr `cargar`:** `EIA.setCorte` emite `eia:corte` y el núcleo repite la carga del módulo. Si la página navega justo después, las descargas en curso se abortan (la E2E lo detecta). Lo que no depende del corte se pide con `{ corte: null }`, como hace «Cómo funciona».
 - **Scripts auxiliares:** en el Bash de Claude Code, los heredoc pueden perder las barras invertidas dobles. Escribe los scripts de Python con la herramienta de archivos y ejecútalos desde el scratchpad.
 - **«Modo DataLab» es solo el nombre visible (D-30):** en el código, las claves i18n, la URL (`?modo=profesor`), `EIA.modo()` y `localStorage` el modo sigue llamándose `profesor`.
 - **Bot de datos reales (T-130):** el lanzamiento manual de `actualizar-datos.yml` usa `completo` por defecto, que reentrena los 12 cortes y no cabe en las 4 h del runner; para completar un corte lanza `-f modo=diario` o `-f modo=cortes`. El primer día hábil de cada mes la corrida diaria tarda más (entrena el corte del mes que cerró). La CI prueba los PR contra `data_real/` de `main`: si el bot publica algo que el validador rechaza, fallan todos los PR.

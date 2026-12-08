@@ -9,7 +9,7 @@
   const TECNOLOGIAS = [["Apache ECharts", "5.5.1", "Apache-2.0", "uso_echarts"], ["MediaPipe Tasks Vision", "1.2.3", "Apache-2.0", "uso_mediapipe"],
     ["Web Speech API", "—", "—", "uso_voz"], ["yfinance", "1.8.0", "Apache-2.0", "uso_yfinance"], ["@acerca.tec_datos", "—", "CC BY 4.0", "uso_datos"],
     ["@acerca.tec_iconos", "—", "—", "uso_iconos"]];
-  const ENLACES = [["https://github.com/JosMart04/EquipoA_ErnestoInvestingAI", "repo"], ["https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO", "figma"]];
+  const ENLACES = [[EIA.REPO, "repo"], ["https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO", "figma"]];
   const Acerca = { TECNOLOGIAS, ENLACES };
   if (typeof module !== "undefined" && module.exports) module.exports = Acerca;
   if (typeof document === "undefined") return;
