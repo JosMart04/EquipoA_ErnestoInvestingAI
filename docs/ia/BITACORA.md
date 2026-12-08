@@ -1128,5 +1128,5 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Corrección:** el comando `$env:NODE_PATH` del README estaba partido en dos líneas (un `\n` mal escapado en T-136).
 - **Pruebas:** 372 unitarias en verde; `repositorio.test.mjs` suma la cobertura y los resultados de la auditoría y la tabla de la medición final.
 - **Pendiente de los integrantes:** PPT, guion y video (grabado y narrado por ellos operando la web en vivo), y completar `docs/entrega/README.md`.
-- **Archivos / PR:** PR #70 (arreglo) y rama `cc/T-137-cierre`.
+- **Archivos / PR:** PR #70 (arreglo) y PR #71 (`cc/T-137-cierre`, cierre).
 - **Contrato:** sin cambios
