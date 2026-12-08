@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-07 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-131-datalab` (punto de partida W15, registro pendiente y «Modo DataLab»)
+- Rama / último commit: `cc/T-132-evaluacion` (evaluación heurística y WCAG 2.2 del proyecto final)
 
 ## Hecho (con evidencia)
 
@@ -93,12 +93,14 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   - Repositorio del docente: `github.com/mbaernestocr-tech/ihc-proyecto-final-investing-ai-lab15` (Spec v3, guía v3, rúbrica de 20 puntos, plantillas CSV, ejercicios 15.1–15.3 y prompts P01–P08). **Entrega: miércoles 9-dic, 23:59.** Josué permite cambiar el sitio hasta el jueves 10.
   - La línea base del curso (`mbaernestocr-tech/w14-investing-ai-linea-base`) es una copia de nuestro `9961b4b` (PR #61) con «Modo profesor» → «Modo DataLab» y otro aviso.
   - **Punto de partida:** etiqueta `w15-antes` = `6c74945`.
-  - **En revisión: T-131** (`cc/T-131-datalab`): registro pendiente y «Modo DataLab» en el texto visible de los 13 idiomas (D-30). Las claves, `?modo=profesor` y `eia_*` no cambian.
-  - **Pendientes:** T-132 (evaluación heurística y WCAG 2.2), T-133 (correcciones con antes/después), T-134 (módulo «Cómo funciona»), T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
+  - **T-131** (PR #64, `673852b`): registro pendiente y «Modo DataLab» en el texto visible de los 13 idiomas (D-30). Las claves, `?modo=profesor` y `eia_*` no cambian.
+  - **En revisión: T-132** (`cc/T-132-evaluacion`): evaluación heurística (Nielsen) y WCAG 2.2 en `docs/evaluacion/`, asistida por IA y declarada. Barrido de 216 combinaciones (18 páginas × 2 modos × 3 idiomas × 2 anchos) y 13 hallazgos, H-01…H-13, con su captura `H-xx_antes.png`: 5 de severidad 2 (H-02, H-04, H-05, H-06 y H-12, este provisional) y 8 de severidad 1. Las herramientas están en `tools/evaluacion/`: `evaluar_wcag.mjs` (barrido), `capturas_s15.mjs` (evidencia antes/después) y `hallazgos_s15.mjs` (fuente única de los hallazgos; escribe el CSV de la plantilla).
+  - **Pendientes:** T-133 (corregir H-01…H-13 con antes/después), T-134 (módulo «Cómo funciona»), T-135 (README W15), T-136 (informe final y entrega) y T-137 (auditoría del sitio publicado).
   - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar T-131 con la CI en verde y seguir con T-132. El plan está en D-31 y en las filas T-131…T-137 del tablero.
+0. **Proyecto final W15:** fusionar T-132 con la CI en verde y seguir con T-133. El plan está en D-31 y en las filas T-131…T-137 del tablero.
+   - **T-133:** la corrección propuesta de cada hallazgo está en `tools/evaluacion/hallazgos_s15.mjs` y en `docs/evaluacion/S15_evaluacion_heuristica_WCAG.md`. Cada una lleva una prueba. Después: `node tools/evaluacion/capturas_s15.mjs --version despues`, la columna `verificado` (opción `--verificado H-xx=…` o el campo `verificado` del hallazgo) y la medición antes/después con un worktree de `w15-antes`.
    - **Para regenerar los entregables de W14, si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
    - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
    - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
@@ -129,6 +131,7 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 
 ## Trampas conocidas
 - **Reabrir un PR para que la CI tome el `main` nuevo:** GitHub puede probar un `refs/pull/N/merge` viejo (se recalcula después). Revisa «HEAD is now at» en el registro de la CI; si es el commit viejo, espera a que cambie y vuelve a reabrir.
+- **Evaluación W15 (`tools/evaluacion/`):** `localStorage` guarda JSON (`EIA.estado` aplica `JSON.parse`): para saltar el recorrido, `localStorage.setItem("eia_tour", JSON.stringify("visto"))`. En Chromium, `:focus-visible` no se aplica al `input[type=date]` (el foco va a su parte interna; hace falta `:focus-within`), y los contenedores desplazables reciben el foco aunque no tengan `tabindex`.
 - **«Modo DataLab» es solo el nombre visible (D-30):** en el código, las claves i18n, la URL (`?modo=profesor`), `EIA.modo()` y `localStorage` el modo sigue llamándose `profesor`.
 - **Bot de datos reales (T-130):** el lanzamiento manual de `actualizar-datos.yml` usa `completo` por defecto, que reentrena los 12 cortes y no cabe en las 4 h del runner; para completar un corte lanza `-f modo=diario` o `-f modo=cortes`. El primer día hábil de cada mes la corrida diaria tarda más (entrena el corte del mes que cerró). La CI prueba los PR contra `data_real/` de `main`: si el bot publica algo que el validador rechaza, fallan todos los PR.
 - **Comando de pruebas:** `node --test "tests/unit/*.test.mjs"` (con la carpeta sola, Node ≥ 21 falla).

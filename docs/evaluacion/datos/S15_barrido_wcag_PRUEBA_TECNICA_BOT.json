@@ -1,0 +1,6559 @@
+{
+ "meta": {
+  "herramienta": "tools/evaluacion/evaluar_wcag.mjs",
+  "fecha": "2026-12-08T03:33:53",
+  "navegador": "msedge",
+  "axe": "4.14.1",
+  "etiquetas_axe": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21a",
+   "wcag21aa",
+   "wcag22aa"
+  ],
+  "rotulo": "PRUEBA_TECNICA_BOT",
+  "nota": "Barrido automático de laboratorio; no son datos de personas."
+ },
+ "resultados": [
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "index.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "index.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "index.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "index.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "index.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "index.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "index.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "index.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "index.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "index.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Dashboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "index.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "index.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "index.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨لوحة المعلومات · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "activo.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Detalle de activo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "activo.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Detalle de activo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "activo.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Asset detail · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "activo.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Asset detail · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "activo.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "activo.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "activo.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Detalle de activo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "activo.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Detalle de activo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "activo.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Asset detail · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "activo.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Asset detail · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "activo.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "activo.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "activo.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تفاصيل الأصل · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "comparador.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL y SPY · Comparador de activos · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "comparador.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL y SPY · Comparador de activos · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "comparador.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL and SPY · Asset comparison · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "comparador.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL and SPY · Asset comparison · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "comparador.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "comparador.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "comparador.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL y SPY · Comparador de activos · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "comparador.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL y SPY · Comparador de activos · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "comparador.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL and SPY · Asset comparison · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "comparador.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL and SPY · Asset comparison · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "comparador.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "comparador.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "comparador.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL وSPY⁩ · ⁨مقارنة الأصول · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Watchlist y alertas · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "watchlist.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Watchlist y alertas · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Watchlist & alerts · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "watchlist.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Watchlist & alerts · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "قائمة المراقبة والتنبيهات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "watchlist.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "قائمة المراقبة والتنبيهات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Watchlist y alertas · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "watchlist.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Watchlist y alertas · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Watchlist & alerts · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "watchlist.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Watchlist & alerts · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "watchlist.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "قائمة المراقبة والتنبيهات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "watchlist.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "watchlist.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "قائمة المراقبة والتنبيهات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Historial de órdenes · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [
+    "#f-desde «»",
+    "#f-hasta «»"
+   ],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "ordenes.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Historial de órdenes · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [
+    "#f-desde «»",
+    "#f-hasta «»"
+   ],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Order history · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "ordenes.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Order history · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "سجل الأوامر · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "ordenes.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "سجل الأوامر · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Historial de órdenes · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "ordenes.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Historial de órdenes · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Order history · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "ordenes.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Order history · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "ordenes.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "سجل الأوامر · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ordenes.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "ordenes.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "سجل الأوامر · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Clasificación binaria de tendencia · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Clasificación binaria de tendencia · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Binary trend classification · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Binary trend classification · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Clasificación binaria de tendencia · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Clasificación binaria de tendencia · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Binary trend classification · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Binary trend classification · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "clasificacion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "clasificacion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "clasificacion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨التصنيف الثنائي للاتجاه · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "regresion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 50,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "regresion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "regresion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · 30-session price regression · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "regresion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · 30-session price regression · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "regresion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "regresion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "regresion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "regresion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Regresión de precios a 30 sesiones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "regresion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · 30-session price regression · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "regresion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · 30-session price regression · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "regresion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "regresion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "regresion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨انحدار الأسعار على ٣٠ جلسة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Recomendaciones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Recomendaciones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Recommendations · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Recommendations · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "التوصيات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "التوصيات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Recomendaciones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Recomendaciones · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Recommendations · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Recommendations · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "recomendaciones.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "التوصيات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "recomendaciones.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "recomendaciones.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "التوصيات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "optimizador.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "optimizador.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "optimizador.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "optimizador.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "optimizador.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Optimizer: Markowitz, NSGA-II and NSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "optimizador.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "optimizador.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "optimizador.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المُحسِّن: ماركويتز وNSGA-II وNSGA-III · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "portafolios.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Conservative · Portfolios at three risk levels · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "portafolios.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Conservative · Portfolios at three risk levels · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "portafolios.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "portafolios.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Conservador · Portafolios en tres niveles de riesgo · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Conservative · Portfolios at three risk levels · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "portafolios.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Conservative · Portfolios at three risk levels · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "portafolios.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "portafolios.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "portafolios.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨متحفظ⁩ · ⁨المحافظ بثلاثة مستويات مخاطرة · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Backtesting de portafolios · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "backtesting.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Backtesting de portafolios · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Portfolio backtesting · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "backtesting.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Portfolio backtesting · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الاختبار التاريخي للمحافظ · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "backtesting.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الاختبار التاريخي للمحافظ · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Backtesting de portafolios · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "backtesting.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Backtesting de portafolios · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Portfolio backtesting · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "backtesting.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Portfolio backtesting · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "backtesting.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الاختبار التاريخي للمحافظ · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "backtesting.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "backtesting.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الاختبار التاريخي للمحافظ · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "trading.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Trading simulado · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "trading.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Trading simulado · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "trading.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Paper trading · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "trading.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Paper trading · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "trading.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "trading.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "trading.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Trading simulado · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "trading.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "AAPL · Trading simulado · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "trading.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Paper trading · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "trading.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "AAPL · Paper trading · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "trading.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "trading.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "trading.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "⁨AAPL⁩ · ⁨تداول تجريبي · Ernesto Investing AI⁩",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "لوحة الصدارة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "لوحة الصدارة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Leaderboard · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "leaderboard.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "لوحة الصدارة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "leaderboard.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "leaderboard.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "لوحة الصدارة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "perfil.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Perfil · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "perfil.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Perfil · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "perfil.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Profile · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "perfil.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Profile · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "perfil.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الملف الشخصي · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "perfil.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الملف الشخصي · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "perfil.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Perfil · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "perfil.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Perfil · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "perfil.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Profile · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "perfil.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Profile · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "perfil.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الملف الشخصي · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "perfil.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "perfil.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الملف الشخصي · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Configuración · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "configuracion.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Configuración · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Settings · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "configuracion.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Settings · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الإعدادات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "configuracion.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الإعدادات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Configuración · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "configuracion.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Configuración · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Settings · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "configuracion.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Settings · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "configuracion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الإعدادات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "configuracion.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "configuracion.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الإعدادات · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Ayuda · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "ayuda.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Ayuda · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Help · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "ayuda.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Help · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المساعدة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "ayuda.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المساعدة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Ayuda · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "ayuda.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Ayuda · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Help · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "ayuda.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Help · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "ayuda.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المساعدة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "ayuda.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "ayuda.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "المساعدة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "acerca.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Acerca de · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "acerca.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Acerca de · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "acerca.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "About · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "acerca.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "About · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "acerca.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "حول النظام · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "acerca.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "حول النظام · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "acerca.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Acerca de · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "acerca.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Acerca de · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "acerca.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "About · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "acerca.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "About · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "acerca.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "حول النظام · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "acerca.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "acerca.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "حول النظام · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "404.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Página no encontrada · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "espaciado_recortes": [],
+   "reflujo_320_espaciado": 0,
+   "reflujo_320": 0,
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "404.html?lang=es-PE",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Página no encontrada · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "foco_sin_indicador": [],
+   "foco_tapado": [],
+   "axe_oscuro": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "404.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Page not found · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "404.html?lang=en-US",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Page not found · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "404.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الصفحة غير موجودة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "profesor",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "404.html?lang=ar-EG",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الصفحة غير موجودة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 1366,
+   "url": "404.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Página no encontrada · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "es-PE",
+   "ancho": 390,
+   "url": "404.html?lang=es-PE&modo=real",
+   "lang": "es-PE",
+   "dir": "ltr",
+   "titulo": "Página no encontrada · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Saltar al contenido",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 1366,
+   "url": "404.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Page not found · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "en-US",
+   "ancho": 390,
+   "url": "404.html?lang=en-US&modo=real",
+   "lang": "en-US",
+   "dir": "ltr",
+   "titulo": "Page not found · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "Skip to content",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 1366,
+   "url": "404.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الصفحة غير موجودة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  },
+  {
+   "pagina": "404.html",
+   "modo": "real",
+   "idioma": "ar-EG",
+   "ancho": 390,
+   "url": "404.html?lang=ar-EG&modo=real",
+   "lang": "ar-EG",
+   "dir": "rtl",
+   "titulo": "الصفحة غير موجودة · Ernesto Investing AI",
+   "h1": 1,
+   "saltar": true,
+   "primero": "الانتقال إلى المحتوى",
+   "desborde": 0,
+   "dir_ok": true,
+   "axe": [
+    {
+     "id": "scrollable-region-focusable",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": [
+      ".cinta-ventana"
+     ]
+    }
+   ],
+   "objetivos": [],
+   "errores_js": [],
+   "recursos_error": []
+  }
+ ]
+}

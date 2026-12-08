@@ -1032,3 +1032,19 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
   - Registro: prompts del 4 y 7-dic, D-30, D-31, tablero y handoff.
 - **Archivos / PR:** rama `cc/T-131-datalab`.
 - **Contrato:** sin cambios
+
+### MSG-20261207-2240 · CC · INFO
+- **Asunto:** T-131 fusionado (PR #64); evaluación heurística y WCAG 2.2 del proyecto final (T-132, línea A)
+- **T-131:** PR #64 fusionado con la CI en verde (`673852b`).
+- **T-132, método:** evaluación asistida por IA y declarada (D-31), en tres pasadas:
+  - barrido WCAG 2.2 AA (`tools/evaluacion/evaluar_wcag.mjs`, axe-core 4.14.1) de 216 combinaciones: 18 páginas × DataLab/Reales × es-PE/en-US/ar-EG × 1366/390 px;
+  - inspección con las 10 heurísticas de Nielsen;
+  - reproducción y captura de cada hallazgo (`tools/evaluacion/capturas_s15.mjs`).
+- **Resultado:** 13 hallazgos, ninguno de severidad 3 o 4.
+  - Severidad 2: H-02 (franja del recorrido tapa el foco), H-04 (★ sin leyenda), H-05 (volatilidad del Dashboard sin fuente), H-06 (Recomendaciones sin filtros) y H-12 («DataLab» sin explicación; provisional, requiere personas).
+  - Severidad 1: H-01, H-03, H-07, H-08, H-09, H-10, H-11 y H-13 (tabla de Regresión a 320 px con espaciado de texto).
+  - axe solo marca la cinta (`scrollable-region-focusable`); 0 objetivos < 24 px, 0 desbordes y 0 errores de JavaScript.
+- **Archivos:** `docs/evaluacion/S15_evaluacion_heuristica_WCAG.md`, `S15_hallazgos_evaluacion_IA.csv` (columnas de la plantilla del docente, generado por `tools/evaluacion/hallazgos_s15.mjs`), `capturas/H-xx_antes.png` y `datos/S15_barrido_wcag_PRUEBA_TECNICA_BOT.{csv,json}`.
+- **Siguiente:** T-133 corrige los 13 hallazgos con antes/después.
+- **Archivos / PR:** rama `cc/T-132-evaluacion`.
+- **Contrato:** sin cambios
