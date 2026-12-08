@@ -99,3 +99,88 @@ Misma medición después de todo W14 (rutas, vigilancia, Recomendaciones, aceler
 - **axe:** sin violaciones; **errores JS:** 0; **desborde:** 0 a 360, 768 y 1366 px.
 - El análisis completo, con figuras por página y la comparación con la auditoría del docente, está en el notebook
   ejecutado [`notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb`](../../notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb).
+
+## Proyecto final (Semana 15): correcciones de la evaluación (T-133)
+
+Medición antes y después de corregir los 13 hallazgos de la evaluación heurística y WCAG 2.2
+([`docs/evaluacion/S15_evaluacion_heuristica_WCAG.md`](../evaluacion/S15_evaluacion_heuristica_WCAG.md)), en el formato
+largo de la plantilla del docente (`pagina,metrica,repeticion,antes,despues,unidad,fecha,equipo_y_red`).
+
+- **Antes:** `main` en `e614035`, que sirve el mismo sitio que el commit evaluado (`3225bfb`), en un worktree aparte.
+  **Después:** la rama de T-133. Mismo equipo, mismo servidor local y mismo navegador (Microsoft Edge sin ventana).
+- **3 repeticiones** por medida, cada una en un contexto limpio, y la **mediana**. En S15, axe se corre en las tres
+  repeticiones (en S14, solo en la primera).
+- Son pruebas técnicas de laboratorio (`PRUEBA_TECNICA_BOT`): miden el sitio, no a personas.
+
+```powershell
+git worktree add --detach ..\EquipoA_T133_antes e614035
+node tools/evaluacion/medir_hallazgos_s15.mjs --antes ..\EquipoA_T133_antes
+node tools/medir_web.mjs --serie S15 --version antes --raiz ..\EquipoA_T133_antes --paginas index,activo,comparador,watchlist,trading,ordenes,clasificacion,regresion,recomendaciones
+node tools/medir_web.mjs --serie S15 --version despues --anexar --plantilla-docente --paginas index,activo,comparador,watchlist,trading,ordenes,clasificacion,regresion,recomendaciones
+python tools/evaluacion/resumen_mediciones_s15.py
+```
+
+**Archivos:**
+
+- [`S15_mediciones_hallazgos_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_hallazgos_PRUEBA_TECNICA_BOT.csv): la métrica propia
+  de cada hallazgo (`tools/evaluacion/medir_hallazgos_s15.mjs`), una fila por repetición.
+- [`S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv): CLS, LCP,
+  transferido, objetivos menores de 24 px, axe y desborde de las 9 páginas afectadas, a 1366 y 390 px, una fila por
+  repetición (`tools/medir_web.mjs --serie S15 --plantilla-docente`).
+- [`S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv) y
+  [`S15_mediciones_resumen_PRUEBA_TECNICA_BOT.csv`](S15_mediciones_resumen_PRUEBA_TECNICA_BOT.csv): las mismas corridas en
+  el formato de S14.
+- [`S15_resumen_medianas_PRUEBA_TECNICA_BOT.csv`](S15_resumen_medianas_PRUEBA_TECNICA_BOT.csv): medianas, diferencia y
+  porcentaje de cambio, recalculados desde los dos primeros por
+  [`tools/evaluacion/resumen_mediciones_s15.py`](../../tools/evaluacion/resumen_mediciones_s15.py) (prompt P06). Las
+  tablas de abajo salen de ese archivo.
+
+### Métrica de cada hallazgo
+
+| Hallazgo | Página | Métrica | Antes | Después | Diferencia | Cambio |
+|---|---|---|---|---|---|---|
+| H-01 | index.html | Nodos con la regla de axe scrollable-region-focusable, con «reducir movimiento» (1366 px, nodos) | 1 | 0 | -1 | −100 % |
+| H-02 | index.html | Alto de la pestaña «Gráfico» enfocada que tapa la franja «¿Primera vez aquí?» (1366 px, px) | 40 | 0 | -40 | −100 % |
+| H-03 | trading.html | Alto de «Enviar orden» enfocado que tapa la franja «SIMULACIÓN» (390 px, px) | 14 | 0 | -14 | −100 % |
+| H-04 | index.html | Enlaces de la barra lateral que le dicen al lector de pantalla que el módulo usa modelos de IA (1366 px, enlaces) | 0 | 6 | 6 | — |
+| H-05 | activo.html | Tiempo hasta que Detalle de activo muestra su contenido (fin de la carga inicial) (1366 px, ms) | 1418 | 1399 | -19 | −1,3 % |
+| H-05 | activo.html | LCP de Detalle de activo (1366 px, ms) | 932 | 1404 | 472 | +50,6 % |
+| H-07 | trading.html | El error de efectivo insuficiente dice cuántas acciones sí alcanzan (1 = sí, 0 = no) (1366 px, sí/no) | 0 | 1 | 1 | — |
+| H-06 | recomendaciones.html | Tarjetas que se recorren para revisar solo las recomendaciones BAJA (1366 px, tarjetas) | 26 | 14 | -12 | −46,2 % |
+| H-08 | index.html | Desborde horizontal de la tabla del universo (1366 px, px) | 247 | 0 | -247 | −100 % |
+| H-09 | watchlist.html | Desnivel entre los rótulos de «Nueva alerta» (Activo, Condición y Umbral) (1366 px, px) | 59 | 0 | -59 | −100 % |
+| H-09 | trading.html | Desnivel entre los rótulos de la orden con el error de cantidad a la vista (1366 px, px) | 43 | 0 | -43 | −100 % |
+| H-10 | ordenes.html | Grosor del contorno de foco en «Desde» con el foco en su segundo segmento (el mes) (1366 px, px) | 0 | 3 | 3 | — |
+| H-11 | clasificacion.html | Códigos de pauta de la ficha de la IA con su explicación en la página (1366 px, códigos) | 0 | 5 | 5 | — |
+| H-12 | index.html | Botones de datos (DataLab y Reales Yahoo) con descripción accesible (1366 px, botones) | 0 | 2 | 2 | — |
+| H-13 | regresion.html | Desborde horizontal del documento a 320 px con el espaciado de texto de la técnica C36 (320 px, px) | 50 | 0 | -50 | −100 % |
+
+### Rendimiento de las páginas afectadas
+
+| Página | Ancho | CLS | LCP (ms) | Cambio del LCP | Transferido (KB) | Nodos con violaciones de axe | Desborde (px) |
+|---|---|---|---|---|---|---|---|
+| index.html | 1366 px | 0 → 0 | 1208 → 1056 | −12,6 % | 889 → 898 | 0 → 0 | 0 → 0 |
+| index.html | 390 px | 0 → 0 | 700 → 700 | +0 % | 889 → 898 | 0 → 0 | 0 → 0 |
+| activo.html | 1366 px | 0 → 0 | 716 → 1064 | +48,6 % | 1090 → 1099 | 0 → 0 | 0 → 0 |
+| activo.html | 390 px | 0 → 0 | 752 → 732 | −2,7 % | 1090 → 1099 | 0 → 0 | 0 → 0 |
+| comparador.html | 1366 px | 0 → 0 | 744 → 764 | +2,7 % | 784 → 793 | 0 → 0 | 0 → 0 |
+| comparador.html | 390 px | 0 → 0 | 780 → 768 | −1,5 % | 784 → 793 | 0 → 0 | 0 → 0 |
+| watchlist.html | 1366 px | 0 → 0 | 464 → 448 | −3,4 % | 502 → 511 | 0 → 0 | 0 → 0 |
+| watchlist.html | 390 px | 0 → 0 | 444 → 460 | +3,6 % | 502 → 511 | 0 → 0 | 0 → 0 |
+| trading.html | 1366 px | 0 → 0 | 136 → 140 | +2,9 % | 408 → 417 | 0 → 0 | 0 → 0 |
+| trading.html | 390 px | 0 → 0 | 140 → 140 | +0 % | 408 → 417 | 0 → 0 | 0 → 0 |
+| ordenes.html | 1366 px | 0 → 0 | 148 → 140 | −5,4 % | 400 → 409 | 0 → 0 | 0 → 0 |
+| ordenes.html | 390 px | 0 → 0 | 140 → 120 | −14,3 % | 400 → 409 | 0 → 0 | 0 → 0 |
+| clasificacion.html | 1366 px | 0 → 0 | 524 → 556 | +6,1 % | 460 → 468 | 0 → 0 | 0 → 0 |
+| clasificacion.html | 390 px | 0 → 0 | 480 → 492 | +2,5 % | 460 → 468 | 0 → 0 | 0 → 0 |
+| regresion.html | 1366 px | 0 → 0 | 1256 → 1324 | +5,4 % | 921 → 930 | 0 → 0 | 0 → 0 |
+| regresion.html | 390 px | 0 → 0 | 1356 → 1220 | −10 % | 921 → 930 | 0 → 0 | 0 → 0 |
+| recomendaciones.html | 1366 px | 0 → 0 | 476 → 460 | −3,4 % | 600 → 611 | 0 → 0 | 0 → 0 |
+| recomendaciones.html | 390 px | 0 → 0 | 516 → 464 | −10,1 % | 600 → 611 | 0 → 0 | 0 → 0 |
+
+- **CLS:** 0 en las 9 páginas, antes y después, en los dos anchos.
+- **LCP:** todas las páginas quedan por debajo de 2,5 s; la más lenta es regresion.html a 1366 px (1324 ms), que espera un gráfico de ECharts.
+- **axe, desborde y objetivos menores de 24 px:** 0 nodos con violaciones, 0 px de desborde y 0 objetivos después de las correcciones.
+- **Transferido:** entre 8 y 11 KB más por página: el código nuevo de las correcciones (`js/common.js`, `css/styles.css` y los diccionarios).
+- **El LCP de Detalle de activo a 1366 px (716 → 1064 ms) no indica una página más lenta.** Mientras dura la carga inicial, el CSS oculta `main` salvo el título y el subtítulo (`html.carga-inicial`). Antes, el LCP marcaba ese subtítulo; ahora marca la nota de volatilidad y beta de H-05, el bloque de texto más grande, que se ve junto con el resto del contenido. El tiempo hasta que la página muestra su contenido casi no cambia: 1418 → 1399 ms (mediana de H-05, en otra corrida; su LCP: 932 → 1404 ms). A 390 px la nota no es el elemento más grande y el LCP no cambia (752 → 732 ms).
+- Las demás diferencias de LCP van en las dos direcciones (de −152 a +68 ms). Entre la repetición más rápida y la más lenta de una misma serie (página, ancho y versión) hay hasta 1044 ms (mediana: 40 ms), así que con 3 repeticiones esas diferencias no se distinguen de la variación del equipo.

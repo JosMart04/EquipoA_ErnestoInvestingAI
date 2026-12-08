@@ -55,7 +55,10 @@
     "ayuda": "Ayuda",
     "acerca": "Acerca de",
     "recomendaciones": "Recomendaciones",
-    "bloque_recomendaciones": "Recomendaciones"
+    "bloque_recomendaciones": "Recomendaciones",
+    "insignia_ia": "IA",
+    "insignia_ia_sr": "{modulo}, usa modelos de IA",
+    "insignia_ia_desc": "usa modelos de IA"
   },
   "shell": {
     "datos": "Datos:",
@@ -154,7 +157,10 @@
     "atajos_cambiar": "Cambiar en Configuración",
     "instalar_app": "Instalar app",
     "instalar_titulo": "Instalar Ernesto Investing AI en este dispositivo: abre en su propia ventana y funciona sin conexión",
-    "menu_instalar": "Instalar la app"
+    "menu_instalar": "Instalar la app",
+    "cinta_ventana": "Cotizaciones: desplázate con las flechas",
+    "modo_profesor_desc": "Datos sintéticos del curso: un escenario fijo, no son precios reales",
+    "modo_real_desc": "Precios reales de Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -189,7 +195,14 @@
     "que_tan_bien": "Qué tan bien lo hace",
     "por_que": "Por qué dice lo que dice",
     "controlas": "Qué controlas",
-    "ignorar": "Cómo ignorarlo"
+    "ignorar": "Cómo ignorarlo",
+    "pauta_que_hace": "aclarar qué puede hacer el sistema",
+    "pauta_que_tan_bien": "aclarar qué tan bien lo hace",
+    "pauta_por_que": "explicar por qué el sistema hizo lo que hizo",
+    "pauta_controlas": "dar control global sobre lo que el sistema vigila",
+    "pauta_ignorar": "permitir descartar o ignorar",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "Los códigos son pautas de interacción persona-IA de Amershi et al. ({anio}): {lista}."
   },
   "tabla": {
     "ordenada_asc": "Tabla ordenada por {columna}, de menor a mayor.",
@@ -287,7 +300,11 @@
     "serie_cierre": "Cierre de {ticker}",
     "rango_vacio_titulo": "Sin sesiones en ese rango",
     "col_detalle": "Detalle",
-    "ver_detalle": "Ver el detalle de {ticker}"
+    "ver_detalle": "Ver el detalle de {ticker}",
+    "col_ir": "Ir a",
+    "nota_riesgo_profesor": "En DataLab, la volatilidad anual y la beta son los parámetros del escenario del curso (archivo de datos): no se calculan con los precios. Por eso el Comparador, que sí las calcula, puede mostrar otras.",
+    "nota_riesgo_real": "La volatilidad anual y la beta se calculan con los cierres del último año; el Comparador las calcula con el periodo que elijas.",
+    "enlace_de": "{texto} de {ticker}"
   },
   "a11y": {
     "titulo": "Centro de accesibilidad",
@@ -569,7 +586,9 @@
     "confirmar_venta": "Confirmar la venta",
     "efectivo_despues": "Efectivo después de la orden",
     "orden_cancelada": "Orden cancelada; no se envió nada.",
-    "ver_historial": "Ver el historial completo"
+    "ver_historial": "Ver el historial completo",
+    "error_efectivo_max": "No te alcanza el efectivo para esa orden: como máximo puedes comprar {n}.",
+    "error_insuficiente_max": "No tienes tantas acciones de este activo para vender: tienes {n}."
   },
   "leaderboard": {
     "titulo_pagina": "Leaderboard · Ernesto Investing AI",
@@ -1395,7 +1414,9 @@
     "corr_caption": "Correlación de los retornos diarios entre los activos elegidos",
     "corr_minimo": "Elige al menos dos activos para ver su correlación.",
     "anuncio_agregado": "{ticker} agregado a la comparación.",
-    "anuncio_quitado": "{ticker} quitado de la comparación."
+    "anuncio_quitado": "{ticker} quitado de la comparación.",
+    "nota_difiere_profesor": "En DataLab pueden no coincidir con las del Dashboard y Detalle de activo, que muestran los parámetros del escenario del curso.",
+    "nota_difiere_real": "El Dashboard y Detalle de activo las calculan siempre con los cierres del último año."
   },
   "ordenes": {
     "titulo_pagina": "Historial de órdenes · Ernesto Investing AI",
@@ -1652,7 +1673,15 @@
     "vacio_titulo_aceptadas": "Aún no aceptaste ninguna",
     "vacio_aceptadas": "Al aceptar una recomendación, el activo pasa a tu watchlist y puedes llevarlo a Trading.",
     "vacio_titulo_descartadas": "No descartaste ninguna",
-    "vacio_descartadas": "Lo que descartes queda aquí y se puede recuperar."
+    "vacio_descartadas": "Lo que descartes queda aquí y se puede recuperar.",
+    "filtro_senal": "Señal",
+    "senal_todas": "Todas",
+    "conteo": {
+      "one": "Se muestra {n} recomendación de {total}.",
+      "other": "Se muestran {n} recomendaciones de {total}."
+    },
+    "vacio_filtros_titulo": "Ninguna recomendación con estos filtros",
+    "vacio_filtros": "Cambia la señal o desmarca «Solo mi watchlist»."
   },
   "menu": {
     "titulo": "Acciones para {ticker}",

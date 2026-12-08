@@ -51,7 +51,12 @@ const CAPTURAS = [
   ["H-04", "index.html", 1366, 768, {}, async p => { await fila(p, "#tabla-universo"); await esperar(300); }],
   ["H-05a", "index.html", 1366, 768, {}, async p => { await fila(p, "#tabla-universo"); await esperar(300); }],
   ["H-05b", "comparador.html", 1366, 768, {}, async p => { await p.locator("#h-metricas").evaluate(e => e.scrollIntoView({ block: "start" })); await esperar(300); }],
-  ["H-06", "recomendaciones.html", 1366, 768, {}, async p => { await p.locator("#h-lista").evaluate(e => e.scrollIntoView({ block: "start" })); await p.evaluate(() => window.scrollBy(0, -80)); await esperar(300); }],
+  ["H-06", "recomendaciones.html", 1366, 768, {}, async p => {
+    // Después de corregir, la misma vista con el filtro ▼ BAJA elegido (antes no existía)
+    const baja = p.locator('#filtro-senal button[data-valor="BAJA"]');
+    if (await baja.count()) { await baja.click(); await esperar(300); }
+    await p.locator("#h-lista").evaluate(e => e.scrollIntoView({ block: "start" })); await p.evaluate(() => window.scrollBy(0, -80)); await esperar(300);
+  }],
   ["H-07", "trading.html", 1366, 768, {}, async p => {
     await p.locator("#orden-cantidad").fill("1000");
     await p.keyboard.press("Enter"); await esperar(500);
@@ -59,7 +64,11 @@ const CAPTURAS = [
   }],
   ["H-08", "index.html", 1366, 768, {}, async p => { await fila(p, "#tabla-universo"); await esperar(300); }],
   ["H-09", "watchlist.html", 1366, 768, {}, async p => { await p.locator("#h-alertas").evaluate(e => e.scrollIntoView({ block: "start" })); await esperar(300); }],
-  ["H-10", "ordenes.html", 1366, 768, {}, async p => { await tabHasta(p, () => document.activeElement && document.activeElement.id === "f-desde"); await esperar(200); }],
+  ["H-10", "ordenes.html", 1366, 768, {}, async p => {
+    // Tab hasta «Desde» y una vez más: el foco pasa al segundo segmento (el mes), donde se perdía el anillo
+    await tabHasta(p, () => document.activeElement && document.activeElement.id === "f-desde");
+    await p.keyboard.press("Tab"); await esperar(200);
+  }],
   ["H-11", "clasificacion.html", 1366, 768, {}, async p => { await p.evaluate(() => window.scrollTo(0, 240)); await esperar(300); }],
   ["H-12", "index.html", 1366, 300, {}, async () => {}],
   ["H-13", "regresion.html", 320, 640, {}, async p => {

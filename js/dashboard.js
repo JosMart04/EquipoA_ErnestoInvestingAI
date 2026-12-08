@@ -102,6 +102,12 @@
     });
   }
 
+  /* H-08 (Nielsen 8): «Detalle» y «Clasificación», cortos y apilados en una sola columna, para que la tabla quepa a
+     1366 px con la barra lateral abierta. El nombre accesible agrega el activo y contiene el texto visible tal cual
+     («Detalle de AAPL»; WCAG 2.5.3), también en los idiomas que declinan el sustantivo. */
+  const enlaceA = (href, texto, tk) => `<a href="${href}?t=${encodeURIComponent(tk)}" aria-label="${esc(t("dashboard.enlace_de", { texto, ticker: tk }))}">${esc(texto)}</a>`;
+  const irA = tk => `<span class="ir-a">${enlaceA("activo.html", t("dashboard.col_detalle"), tk)}${enlaceA("clasificacion.html", t("dashboard.col_enlace"), tk)}</span>`;
+
   function pintarTabla() {
     const f = leerFiltros(), pct = (v, a) => EIA.ui.variacion(v);
     EIA.ui.tabla($("#universo"), {
@@ -117,8 +123,7 @@
         { clave: "volatilidad_anual_pct", titulo: t("dashboard.col_vol"), tipo: "num", ordenable: true, fmt: v => esc(EIA.fmt.pct(v, 1, { signo: false })) },
         { clave: "beta_vs_SPY", titulo: t("dashboard.col_beta"), tipo: "num", ordenable: true, fmt: v => esc(EIA.fmt.num(v)) },
         { clave: "watch", titulo: t("dashboard.col_watch"), tipo: "texto", valor: a => (EIA.watch.tiene(a.ticker) ? 1 : 0), fmt: (v, a) => botonWatch(a.ticker) },
-        { clave: "detalle", titulo: t("dashboard.col_detalle"), tipo: "texto", fmt: (v, a) => `<a href="activo.html?t=${encodeURIComponent(a.ticker)}">${esc(t("dashboard.ver_detalle", { ticker: a.ticker }))}</a>` },
-        { clave: "enlace", titulo: t("dashboard.col_enlace"), tipo: "texto", fmt: (v, a) => `<a href="clasificacion.html?t=${encodeURIComponent(a.ticker)}">${esc(t("dashboard.ver_clasificacion", { ticker: a.ticker }))}</a>` }
+        { clave: "ir", titulo: t("dashboard.col_ir"), tipo: "texto", fmt: (v, a) => irA(a.ticker) }
       ],
       filas: filasUniverso(D.c10, f.grupo), claveFila: a => a.ticker, elegida: elegido, menuActivo: a => a.ticker,
       alElegir(a) { elegir(a.ticker); }

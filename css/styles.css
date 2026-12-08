@@ -127,13 +127,16 @@
 * { box-sizing: border-box; }
 /* El atributo hidden siempre oculta: un display del autor (p. ej. .row o .acciones con flex) lo anulaba */
 [hidden] { display: none !important; }
-html { scroll-padding-top: 7rem; scrollbar-gutter: stable; } /* la barra de desplazamiento no corre el contenido al aparecer (CLS) */
-/* el foco nunca queda tapado por la cabecera fija (WCAG 2.4.11) */
+html { scroll-padding-top: 7rem; scroll-padding-bottom: var(--reserva-abajo, 0px); scrollbar-gutter: stable; } /* la barra de desplazamiento no corre el contenido al aparecer (CLS) */
+/* el foco nunca queda tapado por la cabecera fija ni por las capas fijas de abajo (WCAG 2.4.11; H-02 y H-03): la
+   reserva de abajo la mide js/common.js (reservarAbajo) con el alto real de «SIMULACIÓN» y «¿Primera vez aquí?» */
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif; overflow-wrap: break-word; }
 a { color: var(--ac); }
 /* Enlaces en texto y tablas: relleno vertical para un objetivo de 24 px de alto sin cambiar el alto de la línea (WCAG 2.5.8) */
 :where(main, footer.pie) a:not(.btn) { padding-block: .2rem; }
 :focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+/* H-10 (WCAG 2.4.7): en Chromium el foco de un campo de fecha va a su parte interna y :focus-visible no se aplica al campo */
+input[type="date"]:focus-within { outline: 3px solid var(--ac); outline-offset: 2px; }
 main { max-width: 86rem; margin: 0 auto; padding: 1.25rem 1.5rem 2.5rem; overflow-wrap: anywhere; min-height: 100vh; } /* el pie empieza fuera de la vista: crecer el contenido no lo desplaza (CLS) */
 /* Primera carga (Spec W14 G.5.3): el contenido ocupa su lugar pero no se ve hasta que el módulo termina de pintarse.
    Aparecer no es un desplazamiento; ocultarlo con display:none (como antes) sí movía la página al mostrarlo.
@@ -178,6 +181,16 @@ input, select { font: inherit; padding: .4rem .6rem; border: 1px solid var(--bd-
 input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; flex: none; min-height: 0; padding: 0; margin: 0; accent-color: var(--ac); vertical-align: middle; } /* 24 px (WCAG 2.5.8) */
 .casilla { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; margin: 0; min-height: 2.25rem; cursor: pointer; }
 .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+/* H-09: en los formularios con ayuda o error bajo un campo, los rótulos se alinean arriba y el texto extra cuelga abajo */
+.row.campos { align-items: start; }
+/* Cada campo mide como mucho lo que su control (20rem): una ayuda larga se parte debajo en vez de ensanchar el campo y
+   mandarlo a otra fila (a 1280 px «Umbral» bajaba por su ayuda) */
+.row.campos > div { max-width: 20rem; }
+/* H-08: «Detalle» y «Clasificación» apilados en la tabla del universo, y una tabla más compacta (11 columnas): a 1366 px con
+   la barra lateral abierta cabe también con fuentes anchas (Verdana o DejaVu Sans de Linux), no solo con Segoe UI */
+.ir-a { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; white-space: nowrap; }
+#tabla-universo { font-size: .875rem; }
+#tabla-universo th, #tabla-universo td { padding-inline: .4rem; }
 .seg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0; }
 .seg > button { border-radius: 0; margin-inline-start: -1px; }
 .seg > button:first-of-type { border-start-start-radius: 8px; border-end-start-radius: 8px; margin-inline-start: 0; }
@@ -214,7 +227,8 @@ input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; fle
 .lateral .lat-nav a { display: flex; align-items: center; gap: .7rem; padding: .5rem .65rem; border-radius: var(--r-2); color: var(--lat-fg); text-decoration: none; font-size: .93rem; min-height: 2.5rem; }
 .lateral .lat-nav a:hover { background: var(--lat-hl); }
 .lateral .lat-nav a[aria-current="page"] { background: var(--lat-hl); color: var(--lat-act); font-weight: 600; box-shadow: inset calc(3px * var(--sentido)) 0 0 var(--lat-ac); }
-.lateral .nuevo { margin-inline-start: auto; color: var(--lat-nuevo); font-size: .8rem; }
+/* H-04: insignia de texto «IA» (antes una ★ que en el resto del sitio significa «watchlist») */
+.lateral .insignia-ia { margin-inline-start: auto; padding: 0 .4rem; border: 1px solid currentColor; border-radius: 999px; color: var(--lat-nuevo); font-size: .7rem; font-weight: 700; letter-spacing: .04em; line-height: 1.4; }
 .lat-pie { padding: .5rem .6rem .9rem; border-top: 1px solid var(--lat-hl); }
 .lat-cab button, .lat-pie button { background: transparent; color: var(--lat-fg); border-color: transparent; display: inline-flex; align-items: center; gap: .7rem; }
 .lat-pie button { width: 100%; }
@@ -265,7 +279,7 @@ header.top[data-barra~="6"] .controles { order: 5; width: 100%; }
   body.con-lateral { padding-inline-start: var(--lat-w); }
   .lateral { position: fixed; inset-block: 0; inset-inline-start: 0; width: var(--lat-w); }
   .solo-cajon { display: none !important; }
-  :root[data-lateral="plegado"] .lat-txt, :root[data-lateral="plegado"] .brand-txt, :root[data-lateral="plegado"] .lateral .nuevo,
+  :root[data-lateral="plegado"] .lat-txt, :root[data-lateral="plegado"] .brand-txt, :root[data-lateral="plegado"] .lateral .insignia-ia,
   :root[data-lateral="plegado"] .lat-bloque { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   :root[data-lateral="plegado"] .lateral ul + .lat-bloque + ul { border-top: 1px solid var(--lat-hl); padding-top: .4rem; margin-top: .4rem; }
   :root[data-lateral="plegado"] .lateral .lat-nav a, :root[data-lateral="plegado"] .lat-pie button { justify-content: center; padding-inline: 0; }
@@ -423,7 +437,8 @@ th[aria-sort="ascending"] button.orden, th[aria-sort="descending"] button.orden 
 .ficha-ia dl > div { display: grid; grid-template-columns: 1fr; gap: .1rem 1rem; }
 .ficha-ia dt { font-weight: 600; }
 .ficha-ia dd { margin: 0; }
-.ficha-ia .pauta { color: var(--mut); font-weight: 400; margin-inline-end: .25rem; }
+.ficha-ia .pauta { color: var(--mut); font-weight: 400; margin-inline-end: .25rem; cursor: help; }
+.ficha-ia .ficha-fuente { margin: 0; padding: 0 1rem .75rem; font-size: .85rem; color: var(--mut); } /* H-11 */
 @media (min-width: 768px) { .ficha-ia dl > div { grid-template-columns: 14rem 1fr; } }
 
 /* ───────────── Contenedor de gráfico ───────────── */
@@ -578,7 +593,7 @@ button.enlace, th button.orden { min-width: 1.5rem; } /* objetivo mínimo de 24 
   /* Sin cabecera fija, la franja «SIMULACIÓN» se fija abajo; el contenido y el foco se apartan de ella */
   .franja-sim { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; box-shadow: 0 -2px 8px rgb(0 0 0 / .2); }
   body:has(.franja-sim) main { padding-bottom: 4.5rem; }
-  html:has(.franja-sim) { scroll-padding-bottom: 4rem; }
+  html:has(.franja-sim) { scroll-padding-bottom: var(--reserva-abajo, 4rem); }
   body:has(.franja-sim) #eia-notas, body:has(.franja-sim) .franja-tour { bottom: 3.75rem; }
   html { scroll-padding-top: 1rem; }
   main { padding: .75rem; }

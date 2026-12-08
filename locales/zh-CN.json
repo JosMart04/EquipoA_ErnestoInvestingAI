@@ -63,7 +63,10 @@
     "ayuda": "帮助",
     "acerca": "关于",
     "recomendaciones": "推荐",
-    "bloque_recomendaciones": "推荐"
+    "bloque_recomendaciones": "推荐",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}（使用人工智能模型）",
+    "insignia_ia_desc": "使用人工智能模型"
   },
   "shell": {
     "datos": "数据：",
@@ -160,7 +163,10 @@
     "atajos_cambiar": "在设置中更改",
     "instalar_app": "安装应用",
     "instalar_titulo": "在此设备上安装 Ernesto Investing AI：在独立窗口中打开，离线也能使用",
-    "menu_instalar": "安装应用"
+    "menu_instalar": "安装应用",
+    "cinta_ventana": "报价：用方向键滚动",
+    "modo_profesor_desc": "课程的合成数据：固定情景，不是真实价格",
+    "modo_real_desc": "来自 Yahoo Finance 的真实价格"
   },
   "aviso": {
     "profesor": {
@@ -194,7 +200,14 @@
     "que_tan_bien": "做得有多好",
     "por_que": "为什么这样说",
     "controlas": "您可以控制什么",
-    "ignorar": "如何忽略它"
+    "ignorar": "如何忽略它",
+    "pauta_que_hace": "说明系统能做什么",
+    "pauta_que_tan_bien": "说明它做得有多好",
+    "pauta_por_que": "解释系统为何这样做",
+    "pauta_controlas": "提供对系统所监测内容的全局控制",
+    "pauta_ignorar": "允许拒绝或忽略",
+    "pauta_item": "{codigo}：{pauta}",
+    "fuente": "这些代码是 Amershi 等人（{anio}）提出的人与人工智能交互准则：{lista}。"
   },
   "tabla": {
     "ordenada_asc": "表格已按“{columna}”排序，从小到大。",
@@ -288,7 +301,11 @@
     "serie_cierre": "{ticker} 收盘价",
     "rango_vacio_titulo": "该范围内没有交易日",
     "col_detalle": "详情",
-    "ver_detalle": "查看 {ticker} 详情"
+    "ver_detalle": "查看 {ticker} 详情",
+    "col_ir": "前往",
+    "nota_riesgo_profesor": "在 DataLab 中，年化波动率和贝塔是课程情景的参数（数据文件），并非根据价格计算。因此会计算它们的“比较”页面可能显示不同的数值。",
+    "nota_riesgo_real": "年化波动率和贝塔根据最近一年的收盘价计算；“比较”页面按您选择的期间计算。",
+    "enlace_de": "{ticker} {texto}"
   },
   "a11y": {
     "titulo": "无障碍中心",
@@ -564,7 +581,9 @@
     "confirmar_venta": "确认卖出",
     "efectivo_despues": "下单后现金",
     "orden_cancelada": "订单已取消；未提交任何内容。",
-    "ver_historial": "查看完整历史"
+    "ver_historial": "查看完整历史",
+    "error_efectivo_max": "您的现金不足以下此订单：最多可买 {n} 股。",
+    "error_insuficiente_max": "您没有这么多该资产的股票可卖：您持有 {n} 股。"
   },
   "leaderboard": {
     "titulo_pagina": "排行榜 · Ernesto Investing AI",
@@ -1394,7 +1413,9 @@
     "corr_caption": "所选资产之间日收益率的相关性",
     "corr_minimo": "至少选择两项资产才能查看相关性。",
     "anuncio_agregado": "已将 {ticker} 加入比较。",
-    "anuncio_quitado": "已将 {ticker} 移出比较。"
+    "anuncio_quitado": "已将 {ticker} 移出比较。",
+    "nota_difiere_profesor": "在 DataLab 中，它们可能与仪表板和资产详情中的数值不同，后者显示的是课程情景的参数。",
+    "nota_difiere_real": "仪表板和资产详情始终根据最近一年的收盘价计算。"
   },
   "ordenes": {
     "titulo_pagina": "订单历史 · Ernesto Investing AI",
@@ -1647,7 +1668,14 @@
     "vacio_titulo_aceptadas": "你还没有接受任何推荐",
     "vacio_aceptadas": "接受推荐后，资产会进入你的自选列表，并可带到交易。",
     "vacio_titulo_descartadas": "你还没有忽略任何推荐",
-    "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。"
+    "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。",
+    "filtro_senal": "信号",
+    "senal_todas": "全部",
+    "conteo": {
+      "other": "显示 {total} 条推荐中的 {n} 条。"
+    },
+    "vacio_filtros_titulo": "没有符合这些筛选条件的推荐",
+    "vacio_filtros": "请更改信号，或取消勾选“只看我的自选列表”。"
   },
   "menu": {
     "titulo": "{ticker} 的操作",

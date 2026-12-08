@@ -63,7 +63,10 @@
     "ayuda": "עזרה",
     "acerca": "אודות",
     "recomendaciones": "המלצות",
-    "bloque_recomendaciones": "המלצות"
+    "bloque_recomendaciones": "המלצות",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}, משתמש במודלים של בינה מלאכותית",
+    "insignia_ia_desc": "משתמש במודלים של בינה מלאכותית"
   },
   "shell": {
     "datos": "נתונים:",
@@ -164,7 +167,10 @@
     "atajos_cambiar": "לשנות בהגדרות",
     "instalar_app": "התקנת האפליקציה",
     "instalar_titulo": "התקנת Ernesto Investing AI במכשיר הזה: נפתחת בחלון משלה ופועלת בלי חיבור",
-    "menu_instalar": "התקנת האפליקציה"
+    "menu_instalar": "התקנת האפליקציה",
+    "cinta_ventana": "שערים: גללו בעזרת מקשי החצים",
+    "modo_profesor_desc": "נתונים סינתטיים של הקורס: תרחיש קבוע, לא מחירים אמיתיים",
+    "modo_real_desc": "מחירים אמיתיים מ-Yahoo Finance"
   },
   "aviso": {
     "profesor": {
@@ -200,7 +206,14 @@
     "que_tan_bien": "עד כמה הוא עושה זאת היטב",
     "por_que": "למה הוא אומר את מה שהוא אומר",
     "controlas": "מה בשליטתך",
-    "ignorar": "איך להתעלם ממנו"
+    "ignorar": "איך להתעלם ממנו",
+    "pauta_que_hace": "להבהיר מה המערכת יכולה לעשות",
+    "pauta_que_tan_bien": "להבהיר עד כמה היא עושה זאת היטב",
+    "pauta_por_que": "להסביר למה המערכת עשתה את מה שעשתה",
+    "pauta_controlas": "לתת שליטה כוללת במה שהמערכת עוקבת אחריו",
+    "pauta_ignorar": "לאפשר לדחות או להתעלם",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "הקודים הם הנחיות לאינטראקציה בין אדם לבינה מלאכותית של Amershi ועמיתיו ({anio}): {lista}."
   },
   "tabla": {
     "ordenada_asc": "הטבלה ממוינת לפי {columna}, מהקטן לגדול.",
@@ -302,7 +315,11 @@
     "serie_cierre": "סגירה של {ticker}",
     "rango_vacio_titulo": "אין ימי מסחר בטווח הזה",
     "col_detalle": "פרטים",
-    "ver_detalle": "צפייה בפרטי {ticker}"
+    "ver_detalle": "צפייה בפרטי {ticker}",
+    "col_ir": "מעבר אל",
+    "nota_riesgo_profesor": "ב-DataLab, התנודתיות השנתית והבטא הן הפרמטרים של תרחיש הקורס (קובץ הנתונים): הן אינן מחושבות מהמחירים. לכן ההשוואה, שמחשבת אותן, עשויה להציג ערכים אחרים.",
+    "nota_riesgo_real": "התנודתיות השנתית והבטא מחושבות ממחירי הסגירה של השנה האחרונה; ההשוואה מחשבת אותן לתקופה שתבחרו.",
+    "enlace_de": "{texto}: {ticker}"
   },
   "a11y": {
     "titulo": "מרכז הנגישות",
@@ -590,7 +607,9 @@
     "confirmar_venta": "אישור המכירה",
     "efectivo_despues": "מזומן אחרי ההוראה",
     "orden_cancelada": "ההוראה בוטלה; לא נשלח דבר.",
-    "ver_historial": "צפייה בהיסטוריה המלאה"
+    "ver_historial": "צפייה בהיסטוריה המלאה",
+    "error_efectivo_max": "אין לך מספיק מזומן להוראה הזו: אפשר לקנות לכל היותר {n}.",
+    "error_insuficiente_max": "אין לך כל כך הרבה מניות של הנכס הזה למכירה: יש לך {n}."
   },
   "leaderboard": {
     "titulo_pagina": "טבלת דירוג · Ernesto Investing AI",
@@ -1450,7 +1469,9 @@
     "corr_caption": "מתאם התשואות היומיות בין הנכסים שנבחרו",
     "corr_minimo": "בחרו לפחות שני נכסים כדי לראות את המתאם ביניהם.",
     "anuncio_agregado": "{ticker} נוסף להשוואה.",
-    "anuncio_quitado": "{ticker} הוסר מההשוואה."
+    "anuncio_quitado": "{ticker} הוסר מההשוואה.",
+    "nota_difiere_profesor": "ב-DataLab הם עשויים להיות שונים מאלה שבלוח הבקרה ובפרטי הנכס, שמציגים את הפרמטרים של תרחיש הקורס.",
+    "nota_difiere_real": "לוח הבקרה ופרטי הנכס מחשבים אותן תמיד ממחירי הסגירה של השנה האחרונה."
   },
   "ordenes": {
     "titulo_pagina": "היסטוריית הוראות · Ernesto Investing AI",
@@ -1711,7 +1732,16 @@
     "vacio_titulo_aceptadas": "עדיין לא קיבלת אף המלצה",
     "vacio_aceptadas": "כשמקבלים המלצה, הנכס עובר לרשימת המעקב ואפשר להעביר אותו למסחר.",
     "vacio_titulo_descartadas": "לא דחית אף המלצה",
-    "vacio_descartadas": "מה שנדחה נשאר כאן ואפשר לשחזר אותו."
+    "vacio_descartadas": "מה שנדחה נשאר כאן ואפשר לשחזר אותו.",
+    "filtro_senal": "אות",
+    "senal_todas": "הכול",
+    "conteo": {
+      "one": "מוצגת המלצה אחת מתוך {total}.",
+      "two": "מוצגות שתי המלצות מתוך {total}.",
+      "other": "מוצגות {n} המלצות מתוך {total}."
+    },
+    "vacio_filtros_titulo": "אין המלצות שמתאימות למסננים האלה",
+    "vacio_filtros": "שנו את האות או בטלו את הסימון של „רק רשימת המעקב שלי“."
   },
   "menu": {
     "titulo": "פעולות עבור {ticker}",

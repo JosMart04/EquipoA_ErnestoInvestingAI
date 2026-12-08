@@ -1048,3 +1048,20 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Siguiente:** T-133 corrige los 13 hallazgos con antes/después.
 - **Archivos / PR:** rama `cc/T-132-evaluacion`.
 - **Contrato:** sin cambios
+
+### MSG-20261208-1200 · CC · INFO
+- **Asunto:** T-132 fusionado (PR #65); correcciones de los 13 hallazgos con antes/después (T-133, línea B)
+- **T-132:** PR #65 fusionado con la CI en verde (`e614035`).
+- **T-133, correcciones:** los 13 hallazgos de `docs/evaluacion/S15_evaluacion_heuristica_WCAG.md` quedaron corregidos.
+  - Cada uno tiene su caso en `tests/e2e/evaluacion.spec.mjs` y sus comprobaciones en `tests/unit/evaluacion_s15.test.mjs`, más la captura `H-xx_despues.png` y la columna `verificado` del CSV.
+  - Cambios visibles: insignia «IA» en la barra lateral (H-04), notas de volatilidad y beta (H-05), filtros de Recomendaciones (H-06), el máximo en el error de Trading (H-07), la columna «Ir a» y la tabla compacta del Dashboard (H-08) y la fuente de las pautas G1–G17 en las fichas (H-11).
+  - Núcleo: `--reserva-abajo` (H-02/H-03), la cinta como región con «reducir movimiento» (H-01), `EIA.cartera.maximo` (H-07), `data-i18n-modo` (H-05) y la descripción de los botones de modo (H-12). `sw.js` sube a `1.5.1-w15`.
+- **T-133, medición** (3 repeticiones, mediana; «antes» = `e614035` en un worktree):
+  - `tools/evaluacion/medir_hallazgos_s15.mjs`: la métrica propia de cada hallazgo, en el formato de la plantilla del docente.
+  - `tools/medir_web.mjs --serie S15 --plantilla-docente`: CLS, LCP, transferido, objetivos < 24 px, axe y desborde de las 9 páginas afectadas.
+  - `tools/evaluacion/resumen_mediciones_s15.py`: medianas, diferencias y porcentajes (P06).
+  - Detalle de activo: el contenido se muestra al mismo tiempo (1418 → 1399 ms); su LCP sube (932 → 1404 ms) porque ahora lo marca la nota de H-05, que se ve con el resto de `main` al terminar la carga inicial (antes lo marcaba el subtítulo). Las 9 páginas: CLS 0, axe 0, desborde 0 y objetivos < 24 px 0, antes y después.
+- **Lo que cambió respecto de lo propuesto:** H-01 (`role="region"`, solo con «reducir movimiento»), H-04 (descripción en vez de `aria-label`: axe marcaba `label-content-name-mismatch`), H-05 (la nota la pinta el núcleo), H-08 (también cabe con fuentes anchas), H-09 (ancho máximo por campo) y H-10 (el foco se pierde en el segundo segmento, no en el primero).
+- **Sigue abierto:** H-12 (si «DataLab» confunde, solo lo confirman personas) y lo no verificable (Safari, Firefox, lectores de pantalla reales).
+- **Archivos / PR:** rama `cc/T-133-correcciones`.
+- **Contrato:** sin cambios

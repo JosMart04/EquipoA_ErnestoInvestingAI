@@ -63,7 +63,10 @@
     "ayuda": "ヘルプ",
     "acerca": "このシステムについて",
     "recomendaciones": "推奨",
-    "bloque_recomendaciones": "推奨"
+    "bloque_recomendaciones": "推奨",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}（AI モデルを使用）",
+    "insignia_ia_desc": "AI モデルを使用"
   },
   "shell": {
     "datos": "データ：",
@@ -160,7 +163,10 @@
     "atajos_cambiar": "設定で変更",
     "instalar_app": "アプリをインストール",
     "instalar_titulo": "この端末に Ernesto Investing AI をインストール：専用のウィンドウで開き、オフラインでも動きます",
-    "menu_instalar": "アプリをインストール"
+    "menu_instalar": "アプリをインストール",
+    "cinta_ventana": "相場：矢印キーでスクロール",
+    "modo_profesor_desc": "授業用の合成データ：固定のシナリオで、実際の価格ではありません",
+    "modo_real_desc": "Yahoo Finance の実際の価格"
   },
   "aviso": {
     "profesor": {
@@ -194,7 +200,14 @@
     "que_tan_bien": "どのくらい正確か",
     "por_que": "なぜそう言うのか",
     "controlas": "あなたが操作できること",
-    "ignorar": "無視する方法"
+    "ignorar": "無視する方法",
+    "pauta_que_hace": "システムに何ができるかを明確にする",
+    "pauta_que_tan_bien": "それをどれだけうまくできるかを明確にする",
+    "pauta_por_que": "システムがなぜそうしたのかを説明する",
+    "pauta_controlas": "システムが監視する対象を全体的に制御できるようにする",
+    "pauta_ignorar": "却下や無視をできるようにする",
+    "pauta_item": "{codigo}：{pauta}",
+    "fuente": "コードは Amershi ら（{anio}）による人間と AI のインタラクションのガイドラインです：{lista}。"
   },
   "tabla": {
     "ordenada_asc": "{columna} の昇順で並べ替えました。",
@@ -288,7 +301,11 @@
     "serie_cierre": "{ticker} の終値",
     "rango_vacio_titulo": "この期間に取引日はありません",
     "col_detalle": "詳細",
-    "ver_detalle": "{ticker}の詳細を見る"
+    "ver_detalle": "{ticker}の詳細を見る",
+    "col_ir": "移動",
+    "nota_riesgo_profesor": "DataLab では、年率ボラティリティとベータは授業のシナリオのパラメーター（データファイル）で、価格からは計算していません。そのため、これらを計算する「比較」では別の値になることがあります。",
+    "nota_riesgo_real": "年率ボラティリティとベータは直近一年の終値から計算します。「比較」では選んだ期間で計算します。",
+    "enlace_de": "{ticker}：{texto}"
   },
   "a11y": {
     "titulo": "アクセシビリティセンター",
@@ -564,7 +581,9 @@
     "confirmar_venta": "売却を確定",
     "efectivo_despues": "注文後の現金",
     "orden_cancelada": "注文を取り消しました。何も送信されていません。",
-    "ver_historial": "すべての履歴を見る"
+    "ver_historial": "すべての履歴を見る",
+    "error_efectivo_max": "この注文には現金が足りません。購入できるのは最大 {n} 株です。",
+    "error_insuficiente_max": "この銘柄をその株数まで保有していません。保有数は {n} 株です。"
   },
   "leaderboard": {
     "titulo_pagina": "ランキング · Ernesto Investing AI",
@@ -1394,7 +1413,9 @@
     "corr_caption": "選んだ銘柄どうしの日次リターンの相関",
     "corr_minimo": "相関を見るには銘柄を二つ以上選んでください。",
     "anuncio_agregado": "{ticker}を比較に追加しました。",
-    "anuncio_quitado": "{ticker}を比較から外しました。"
+    "anuncio_quitado": "{ticker}を比較から外しました。",
+    "nota_difiere_profesor": "DataLab では、授業のシナリオのパラメーターを表示する「ダッシュボード」や「銘柄の詳細」の値と一致しないことがあります。",
+    "nota_difiere_real": "「ダッシュボード」と「銘柄の詳細」は、常に直近一年の終値から計算します。"
   },
   "ordenes": {
     "titulo_pagina": "注文履歴 · Ernesto Investing AI",
@@ -1647,7 +1668,14 @@
     "vacio_titulo_aceptadas": "まだ受け入れた推奨はありません",
     "vacio_aceptadas": "推奨を受け入れると、銘柄がウォッチリストに入り、トレーディングへ移せます。",
     "vacio_titulo_descartadas": "見送った推奨はありません",
-    "vacio_descartadas": "見送ったものはここに残り、元に戻せます。"
+    "vacio_descartadas": "見送ったものはここに残り、元に戻せます。",
+    "filtro_senal": "シグナル",
+    "senal_todas": "すべて",
+    "conteo": {
+      "other": "{total} 件中 {n} 件の推奨を表示しています。"
+    },
+    "vacio_filtros_titulo": "この条件に合う推奨はありません",
+    "vacio_filtros": "シグナルを変えるか、「ウォッチリストのみ」のチェックを外してください。"
   },
   "menu": {
     "titulo": "{ticker} の操作",

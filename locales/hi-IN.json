@@ -63,7 +63,10 @@
     "ayuda": "सहायता",
     "acerca": "परिचय",
     "recomendaciones": "सिफ़ारिशें",
-    "bloque_recomendaciones": "सिफ़ारिशें"
+    "bloque_recomendaciones": "सिफ़ारिशें",
+    "insignia_ia": "AI",
+    "insignia_ia_sr": "{modulo}, AI मॉडल का उपयोग करता है",
+    "insignia_ia_desc": "AI मॉडल का उपयोग करता है"
   },
   "shell": {
     "datos": "डेटा:",
@@ -162,7 +165,10 @@
     "atajos_cambiar": "सेटिंग्स में बदलें",
     "instalar_app": "ऐप इंस्टॉल करें",
     "instalar_titulo": "इस डिवाइस पर Ernesto Investing AI इंस्टॉल करें: यह अपनी विंडो में खुलता है और बिना इंटरनेट के चलता है",
-    "menu_instalar": "ऐप इंस्टॉल करें"
+    "menu_instalar": "ऐप इंस्टॉल करें",
+    "cinta_ventana": "भाव: तीर कुंजियों से स्क्रॉल करें",
+    "modo_profesor_desc": "कोर्स का कृत्रिम डेटा: एक तय परिदृश्य, असली भाव नहीं",
+    "modo_real_desc": "Yahoo Finance से असली भाव"
   },
   "aviso": {
     "profesor": {
@@ -197,7 +203,14 @@
     "que_tan_bien": "यह कितना अच्छा करता है",
     "por_que": "यह ऐसा क्यों कहता है",
     "controlas": "आप क्या नियंत्रित करते हैं",
-    "ignorar": "इसे कैसे अनदेखा करें"
+    "ignorar": "इसे कैसे अनदेखा करें",
+    "pauta_que_hace": "स्पष्ट करना कि सिस्टम क्या कर सकता है",
+    "pauta_que_tan_bien": "स्पष्ट करना कि वह इसे कितना अच्छा करता है",
+    "pauta_por_que": "समझाना कि सिस्टम ने जो किया वह क्यों किया",
+    "pauta_controlas": "सिस्टम जिस पर नज़र रखता है उस पर पूरा नियंत्रण देना",
+    "pauta_ignorar": "खारिज करने या अनदेखा करने देना",
+    "pauta_item": "{codigo}: {pauta}",
+    "fuente": "ये कोड Amershi et al. ({anio}) के मानव-AI संवाद दिशानिर्देश हैं: {lista}।"
   },
   "tabla": {
     "ordenada_asc": "तालिका {columna} के अनुसार क्रमबद्ध, सबसे छोटा पहले।",
@@ -295,7 +308,11 @@
     "serie_cierre": "{ticker} का क्लोज़",
     "rango_vacio_titulo": "इस सीमा में कोई सत्र नहीं",
     "col_detalle": "विवरण",
-    "ver_detalle": "{ticker} का विवरण देखें"
+    "ver_detalle": "{ticker} का विवरण देखें",
+    "col_ir": "यहाँ जाएँ",
+    "nota_riesgo_profesor": "DataLab में वार्षिक अस्थिरता और बीटा कोर्स के परिदृश्य के पैरामीटर (डेटा फ़ाइल) हैं: इनकी गणना भावों से नहीं होती। इसलिए तुलना, जो इनकी गणना करती है, अलग मान दिखा सकती है।",
+    "nota_riesgo_real": "वार्षिक अस्थिरता और बीटा पिछले एक साल के क्लोज़ से गणना किए जाते हैं; तुलना इन्हें आपकी चुनी अवधि के लिए गणना करती है।",
+    "enlace_de": "{ticker}: {texto}"
   },
   "a11y": {
     "titulo": "सुलभता केंद्र",
@@ -577,7 +594,9 @@
     "confirmar_venta": "बिक्री की पुष्टि करें",
     "efectivo_despues": "ऑर्डर के बाद नकद",
     "orden_cancelada": "ऑर्डर रद्द; कुछ नहीं भेजा गया।",
-    "ver_historial": "पूरा इतिहास देखें"
+    "ver_historial": "पूरा इतिहास देखें",
+    "error_efectivo_max": "इस ऑर्डर के लिए आपके पास पर्याप्त नकद नहीं है: आप अधिकतम {n} खरीद सकते हैं।",
+    "error_insuficiente_max": "आपके पास बेचने के लिए इस एसेट के इतने शेयर नहीं हैं: आपके पास {n} हैं।"
   },
   "leaderboard": {
     "titulo_pagina": "लीडरबोर्ड · Ernesto Investing AI",
@@ -1422,7 +1441,9 @@
     "corr_caption": "चुने गए एसेट के बीच दैनिक रिटर्न का सहसंबंध",
     "corr_minimo": "सहसंबंध देखने के लिए कम से कम दो एसेट चुनें।",
     "anuncio_agregado": "{ticker} तुलना में जोड़ा गया।",
-    "anuncio_quitado": "{ticker} तुलना से हटाया गया।"
+    "anuncio_quitado": "{ticker} तुलना से हटाया गया।",
+    "nota_difiere_profesor": "DataLab में ये डैशबोर्ड और एसेट के विवरण के मानों से अलग हो सकते हैं, जो कोर्स के परिदृश्य के पैरामीटर दिखाते हैं।",
+    "nota_difiere_real": "डैशबोर्ड और एसेट का विवरण इन्हें हमेशा पिछले एक साल के क्लोज़ से गणना करते हैं।"
   },
   "ordenes": {
     "titulo_pagina": "ऑर्डर इतिहास · Ernesto Investing AI",
@@ -1679,7 +1700,15 @@
     "vacio_titulo_aceptadas": "अभी तक कोई स्वीकार नहीं की",
     "vacio_aceptadas": "सिफ़ारिश स्वीकार करने पर एसेट आपकी वॉचलिस्ट में जाता है और आप उसे ट्रेडिंग में ले जा सकते हैं।",
     "vacio_titulo_descartadas": "कोई खारिज नहीं की",
-    "vacio_descartadas": "जो आप खारिज करेंगे वह यहाँ रहेगा और वापस लाया जा सकता है।"
+    "vacio_descartadas": "जो आप खारिज करेंगे वह यहाँ रहेगा और वापस लाया जा सकता है।",
+    "filtro_senal": "संकेत",
+    "senal_todas": "सभी",
+    "conteo": {
+      "one": "{total} में से {n} सिफ़ारिश दिखाई जा रही है।",
+      "other": "{total} में से {n} सिफ़ारिशें दिखाई जा रही हैं।"
+    },
+    "vacio_filtros_titulo": "इन फ़िल्टर से कोई सिफ़ारिश नहीं मिली",
+    "vacio_filtros": "संकेत बदलें या “केवल मेरी वॉचलिस्ट” से निशान हटाएँ।"
   },
   "menu": {
     "titulo": "{ticker} के लिए कार्रवाइयाँ",

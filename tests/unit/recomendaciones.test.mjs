@@ -70,12 +70,49 @@ test("decisiones: valen para su corte; con datos de otro corte la recomendación
   assert.deepEqual(mv.tarjetas.map(x => x.ticker), [tk]);
 });
 
+test("H-06: filtros por señal y «Solo mi watchlist»; las cuentas dicen lo que se verá y total, cuántas hay sin filtrar", () => {
+  const todas = R.modeloVista(D, {}, "k", "pendientes", null);
+  const sube = R.modeloVista(D, {}, "k", "pendientes", null, { senal: "SUBE" });
+  const baja = R.modeloVista(D, {}, "k", "pendientes", null, { senal: "BAJA" });
+  // Sin filtros, igual que antes; las dos señales reparten todas las tarjetas, sin otra dirección posible
+  assert.deepEqual(R.modeloVista(D, {}, "k", "pendientes", null, {}).tarjetas, todas.tarjetas);
+  assert.deepEqual(R.FILTROS_SENAL, ["todas", "SUBE", "BAJA"]);
+  assert.ok(sube.tarjetas.length > 0 && baja.tarjetas.length > 0, "los datos del curso traen las dos señales");
+  assert.equal(sube.tarjetas.length + baja.tarjetas.length, todas.tarjetas.length);
+  assert.ok(sube.tarjetas.every(x => x.rec.direccion === "SUBE") && baja.tarjetas.every(x => x.rec.direccion === "BAJA"));
+  assert.equal(sube.cuentas.pendientes, sube.tarjetas.length);
+  assert.equal(sube.total, todas.tarjetas.length, "total no depende de la señal ni de la watchlist");
+  // Solo la watchlist: exactamente los activos de la lista que tienen recomendación
+  const watch = todas.tarjetas.slice(0, 3).map(x => x.ticker).concat(["NO-EXISTE"]);
+  const w = R.modeloVista(D, {}, "k", "pendientes", null, { soloWatch: true, watch });
+  assert.deepEqual(w.tarjetas.map(x => x.ticker).sort(), watch.slice(0, 3).sort());
+  // Ambos filtros a la vez y una lista vacía
+  const wb = R.modeloVista(D, {}, "k", "pendientes", null, { senal: "BAJA", soloWatch: true, watch });
+  assert.ok(wb.tarjetas.every(x => x.rec.direccion === "BAJA" && watch.includes(x.ticker)));
+  assert.equal(R.modeloVista(D, {}, "k", "pendientes", null, { soloWatch: true, watch: [] }).tarjetas.length, 0);
+});
+
+test("H-06: la página tiene los controles, la URL los guarda y el vacío distingue «sin resultados por los filtros»", () => {
+  const html = leer("recomendaciones.html"), js = leer("js", "recomendaciones.js");
+  assert.match(html, /id="filtro-senal"/);
+  assert.match(html, /<input type="checkbox" id="reco-solo-watch">/);
+  assert.match(html, /id="reco-conteo"/);
+  assert.match(js, /ruta\.escribir\(\{ senal: v === "todas" \? "" : v \}\)/);
+  assert.match(js, /ruta\.escribir\(\{ watch: e\.target\.checked \? "1" : "" \}\)/);
+  assert.match(js, /recomendaciones\.vacio_filtros_titulo/);
+  for (const tag of ["es-PE", "en-US"]) {
+    const r = leerJSON("locales", tag + ".json").recomendaciones;
+    for (const k of ["filtro_senal", "senal_todas", "vacio_filtros_titulo", "vacio_filtros"]) assert.ok(r[k], tag + " · " + k);
+    assert.ok(r.conteo.one.includes("{total}") && r.conteo.other.includes("{n}"), tag + " · conteo");
+  }
+});
+
 test("página y núcleo: bloque propio en la barra lateral, aviso educativo, URL y textos sin cifras escritas a mano", () => {
   const comun = require("../../js/common.js");
   const bloques = comun.NAVEGACION.map(b => b[0]);
   assert.equal(bloques.indexOf("recomendaciones"), bloques.indexOf("modelos") + 1);
   const js = leer("js", "recomendaciones.js");
-  assert.match(js, /EIA\.ruta\.vista\("recomendaciones", \{ estado: "pendientes" \}\)/);
+  assert.match(js, /EIA\.ruta\.vista\("recomendaciones", \{ estado: "pendientes", senal: "", watch: "" \}\)/);
   assert.match(js, /EIA\.ui\.deshacer\(texto/);
   assert.match(js, /c06\.fechas_pronostico\.length/, "el horizonte se lee de 06");
   assert.doesNotMatch(js, /NEUTRO|MANTENER|HOLD/);

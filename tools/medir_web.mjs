@@ -10,6 +10,12 @@
 //   node tools/medir_web.mjs --version antes   --raiz <carpeta del sitio en w14-antes>
 //   node tools/medir_web.mjs --version despues [--raiz .] --anexar
 //   node tools/medir_web.mjs --fuentes [--paginas index,activo] [--anchos 1366]   (diagnóstico: qué se desplaza)
+//   Proyecto final (Lab 15, T-133): --serie S15 escribe sus propios archivos (S15_mediciones_*), pasa axe en las tres
+//   repeticiones y, con --plantilla-docente, además el CSV largo de la plantilla del docente
+//   (pagina,metrica,repeticion,antes,despues,unidad,fecha,equipo_y_red), emparejando cada repetición de «antes» con la
+//   misma de «despues». Ninguna cifra se copia a mano: todas salen de las filas medidas.
+//     node tools/medir_web.mjs --serie S15 --version antes   --raiz <worktree de w15-antes> --paginas a,b
+//     node tools/medir_web.mjs --serie S15 --version despues --anexar --plantilla-docente --paginas a,b
 // Opciones: --paginas a,b (por defecto, PAGINAS_NAV de la versión medida) · --anchos 1366,390 · --repeticiones 3
 //           --perfil local|lento («lento»: CPU ×4 y red 4G con 150 ms de latencia, para que los saltos que dependen de la
 //           velocidad del equipo aparezcan también en una máquina rápida; el docente midió en su equipo, sin limitar)
@@ -20,6 +26,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import net from "node:net";
+import os from "node:os";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(join(REPO, "tests", "package.json"));
@@ -37,8 +44,12 @@ const REPETICIONES = Number(arg("repeticiones", FUENTES ? "1" : "3"));
 const ESPERA = Number(arg("espera", "6000"));
 const PERFIL = arg("perfil", "local");
 const DIR = join(REPO, "docs", "rendimiento");
-const CRUDO = join(DIR, "S14_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv");
-const RESUMEN = join(DIR, "S14_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv");
+const SERIE = arg("serie", "S14");
+const CRUDO = join(DIR, `${SERIE}_mediciones_repeticiones_PRUEBA_TECNICA_BOT.csv`);
+// En S14 el resumen se llamaba «antes_despues»; desde S15 ese nombre es el del CSV largo de la plantilla del docente
+const RESUMEN = join(DIR, SERIE === "S14" ? "S14_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv" : `${SERIE}_mediciones_resumen_PRUEBA_TECNICA_BOT.csv`);
+const PLANTILLA = join(DIR, `${SERIE}_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv`);
+const AXE_SIEMPRE = SERIE !== "S14"; // S14 pasó axe solo en la primera repetición; desde S15, en las tres
 
 /** Páginas de la versión medida: las de su barra lateral (o las 9 de la base si no tiene PAGINAS_NAV). */
 function paginasDe(raiz) {
@@ -111,7 +122,7 @@ try {
     const m = await page.evaluate(`(${JS})()`); // en Node, una cadena se evalúa como expresión: hay que llamarla
     const sw = await page.evaluate("(async()=>navigator.serviceWorker?(await navigator.serviceWorker.getRegistrations()).length:0)()");
     let axe = { reglas: "", nodos: "" };
-    if (!FUENTES && rep === 1 && existsSync(AXE)) {
+    if (!FUENTES && (rep === 1 || AXE_SIEMPRE) && existsSync(AXE)) {
       await page.addScriptTag({ path: AXE });
       const v = await page.evaluate(async () => (await window.axe.run(document)).violations.map(x => x.nodes.length));
       axe = { reglas: v.length, nodos: v.reduce((s, n) => s + n, 0) };
@@ -157,4 +168,30 @@ if (!FUENTES) {
     console.log(`\n${VERSION} (${PERFIL}) · ${ancho} px: CLS mediano ${mediana(l.map(f => Number(f.cls))).toFixed?.(3) ?? ""} · páginas con CLS > 0,25: ${l.filter(f => Number(f.cls) > 0.25).length} de ${l.length} · con CLS ≤ 0,10: ${l.filter(f => Number(f.cls) <= 0.1).length}`);
   }
   console.log(`\n${filas.length} mediciones → ${CRUDO}\nResumen → ${RESUMEN}`);
+  if (bandera("plantilla-docente")) plantillaDocente(todas);
+}
+
+/** CSV largo de la plantilla del docente: una fila por página, métrica y repetición, con «antes» y «despues» lado a lado.
+    Solo entran las repeticiones medidas en las dos versiones con el mismo perfil, página y ancho. */
+function plantillaDocente(todas) {
+  const METRICAS = [["cls", "CLS", "sin unidad"], ["lcp_ms", "LCP", "ms"], ["kb", "Transferido", "KB"],
+    ["obj_menor24", "Objetivos menores de 24 px", "objetivos"], ["axe_nodos", "Nodos con violaciones de axe", "nodos"],
+    ["desborde", "Desborde horizontal", "px"]];
+  const clave = f => [f.perfil, f.pagina, f.ancho, f.repeticion].join("|");
+  const antes = new Map(todas.filter(f => f.version === "antes").map(f => [clave(f), f]));
+  const cpu = ((os.cpus()[0] || {}).model || "CPU sin nombre").trim();
+  const salida = [];
+  for (const d of todas.filter(f => f.version === "despues")) {
+    const a = antes.get(clave(d)); if (!a) continue;
+    const equipo = `${d.navegador}; ${cpu}; ${os.type()} ${os.release()}; sitio servido en 127.0.0.1 (sin red externa); perfil ${d.perfil}`;
+    for (const [c, nombre, unidad] of METRICAS) {
+      if (a[c] === "" || a[c] == null || d[c] === "" || d[c] == null) continue;
+      salida.push({ pagina: d.pagina, metrica: `${nombre} · ${d.ancho} px`, repeticion: d.repeticion, antes: a[c], despues: d[c], unidad,
+        fecha: String(d.fecha_hora).slice(0, 10), equipo_y_red: equipo });
+    }
+  }
+  const cols = ["pagina", "metrica", "repeticion", "antes", "despues", "unidad", "fecha", "equipo_y_red"];
+  const celda = v => { const x = v == null ? "" : String(v); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  writeFileSync(PLANTILLA, "\uFEFF" + [cols.join(","), ...salida.map(f => cols.map(c => celda(f[c])).join(","))].join("\n") + "\n", "utf8");
+  console.log(`${salida.length} filas en el formato de la plantilla del docente → ${PLANTILLA}`);
 }

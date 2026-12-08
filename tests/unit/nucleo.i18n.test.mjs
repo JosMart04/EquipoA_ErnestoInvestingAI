@@ -71,7 +71,12 @@ test("toda clave usada en el HTML y el JS existe en es-PE", () => {
   const archivos = [...PAGINAS_SITIO, ...listar("js", p => p.endsWith(".js"))];
   const faltan = [];
   for (const a of archivos) {
-    const txt = leer(a);
+    let txt = leer(a);
+    // data-i18n-modo="prefijo" (en las páginas): el núcleo lo completa con _profesor o _real; deben existir las dos claves
+    if (a.endsWith(".html")) txt = txt.replace(/data-i18n-modo="([^"]+)"/g, (todo, k) => {
+      for (const modo of ["_profesor", "_real"]) if (!existe(k + modo)) faltan.push(a + ": " + k + modo);
+      return "";
+    });
     // Literales con forma de clave cuya raíz es una sección del diccionario
     for (const m of txt.matchAll(/["'`]([a-z_0-9]+(?:\.[A-Za-z_0-9]+)+)["'`]/g)) {
       if (/\.(html|js|json)$/.test(m[1])) continue; // nombres de archivo, no claves

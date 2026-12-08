@@ -817,3 +817,11 @@ Respuestas a las cuatro preguntas previas al plan:
   ```
 
 El plan del proyecto final (bloques T-131 a T-137) se aprobó sin texto adicional.
+
+### 2026-12-08 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Respuesta a «¿Sigo con el cierre de T-133 cuando se renueve el límite?», después de que se acabó el límite de uso:
+
+```text
+Sí, continúa
+```
