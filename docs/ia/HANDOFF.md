@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-12-08 (Lima)
+- Fecha y hora: 2026-12-10 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-137-cierre` (auditoría del sitio publicado, medición final y cierre del proyecto final W15)
+- Rama / último commit: `cc/T-138-entrega-final` (PPT, guion y videos del proyecto final; cierre del proyecto)
 
 ## Hecho (con evidencia)
 
@@ -110,16 +110,19 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
     - `docs/informe/S15_EquipoA_Informe_Final.{docx,pdf}` (14 páginas desde T-137, carátula de S13): arquitectura, cambios propios por etapa (de git), evaluación, correcciones y mediciones (tabla por hallazgo, tabla por página, figura de LCP, código Python del P06 y antecedente W14), módulo «Cómo funciona» (HTA, prototipo, capturas), temas T03–T14, despliegue, limitaciones y uso de IA.
     - Generadores: `tools/informe/generar_informe_s15.cjs` (corre las unitarias para contarlas y se detiene si una mediana no coincide con la de `resumen_mediciones_s15.py`), `tools/informe/figuras_s15.py` (matplotlib), `capturas_s15.mjs --vistas` y `unir_final.ps1 -Titulo … -Semana 15 -Salida …`. `docx_comun.cjs` reúne las piezas de Word; `generar_final.cjs` (W14) lo usa y da el mismo documento.
     - `docs/ia/DECLARACION_USO_IA.md`: sección W15. `docs/entrega/README.md`: los 7 entregables, el verificador 15.2 (sus regex los aplica `repositorio.test.mjs`), la rúbrica y la lista corta W14.
-  - **T-137** (PR #70, `b52b2de`, y PR #71, `cc/T-137-cierre`): auditoría del sitio publicado, medición final y cierre.
+  - **T-137** (PR #70, `b52b2de`, y PR #71, `2b1b293`): auditoría del sitio publicado, medición final y cierre.
     - `tools/evaluacion/auditar_publicado.mjs` recorre la URL de Pages (red, service worker y hora reales): 228 combinaciones (18 páginas y la 404 profunda × 2 modos × 3 idiomas × 2 anchos), ninguna con errores de JavaScript, de consola, recursos fallidos, axe, desborde ni lang/dir incorrectos; 11 de 11 casos de ruta cumplen; la API de GitHub no respondió en 12 (403: límite de consultas por hora agotado por las pruebas del día; con consultas disponibles respondió en las 12, `docs/web/S15_auditoria_como_funciona_api.md`). Resultado en `docs/web/S15_auditoria_sitio_publicado.md` (lo escribe la herramienta) y sus CSV.
     - Hallazgo: en la 404 de una ruta profunda (`/repo/a/b.html`), el analizador previo pedía `css/` y `js/` desde la carpeta inexistente (4 errores 404 por visita; evidencia en `docs/web/S15_auditoria_404_antes.md`). Arreglado en el PR #70: `404.html` escribe estilos y scripts después de la base; `ruta.test.mjs` lo vigila; `sw.js` en `1.6.1-w15`.
     - Medición final (`medir_web.mjs --serie S15 --version final --anexar`): 18 páginas × 2 anchos × 3 repeticiones: CLS 0 en todas, LCP máximo backtesting.html a 1366 px (1540 ms), sin violaciones de axe, objetivos < 24 px, desborde ni errores. Tabla en `docs/rendimiento/README.md`, comprobada contra el CSV por `repositorio.test.mjs`.
     - Informe final regenerado con la sección 7.1 (auditoría) y 7.2 (medición final). Corregido el comando `NODE_PATH` del README (un `\n` lo partía en T-136).
-  - **Fuera de CC:** la PPT, el guion y el video, que hace otro integrante. El video de W15 lo deben grabar y narrar los integrantes operando la web en vivo; la rúbrica califica «insuficiente» un video generado con IA, y el de W14 se hizo con un navegador automatizado y voz sintética.
+  - **T-138** (`cc/T-138-entrega-final`): entrega final. El equipo preparó la PPT, el guion y los tres videos; CC los agregó al repositorio (`docs/entrega/S15_EquipoA_Presentacion.{pptx,pdf}`, `docs/video/S15_EquipoA_Guion_Voz_Video.pdf`).
+    - `docs/entrega/S15_videos_youtube.csv`: duración, resolución y visibilidad leídas de la página pública de cada video el 10-dic. Los tres son públicos y tienen 1080p.
+    - `docs/entrega/README.md`: filas 3 y 4 y claves del verificador completas. Dos salvedades declaradas: la parte 2 del video dura 13:19 (con varios videos, el verificador pide de 15 a 25 min en cada uno; las tres partes suman 52:17), y, según el guion, cada integrante grabó solo su voz y la pantalla se montó en la edición, en lugar de operar la web en vivo. `repositorio.test.mjs` comprueba que la tabla y los estados salgan del CSV con la regla del verificador.
+    - Se corrigió lo que decían el README, la declaración de IA y el informe final (regenerado) sobre cómo se grabó el video, para que coincida con el guion.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15:** fusionar el PR #71 (`cc/T-137-cierre`) con la CI en verde. Con eso, lo que el plan asignó a CC (T-131…T-137) está terminado.
-   - **Lo que falta es de los integrantes:** la PPT (.pptx y .pdf), el guion y el video en YouTube (un video de 45–60 min o 2–3 de unos 20, 1080p, **grabado y narrado por ellos operando la web en vivo**; no se genera con IA). Luego, llenar en `docs/entrega/README.md` las filas 3 y 4 y las claves `videos_url`, `duracion`, `resolucion`, `ppt` y `notebook`, y subir URL, PPT, informe y bitácora al aula virtual antes del miércoles 9-dic a las 23:59.
+0. **Proyecto final W15: cerrado** cuando se fusione `cc/T-138-entrega-final` con la CI en verde. No queda trabajo de CC.
+   - **Salvedades declaradas en `docs/entrega/README.md`:** la parte 2 del video dura 13:19 (con varios videos, el verificador pide de 15 a 25 min en cada uno; las tres partes suman 52:17), y, según el guion, cada integrante grabó solo su voz y la pantalla se montó en la edición, en lugar de operar la web en vivo.
    - **Si se cambia algo visible del sitio:** repetir `node tools/evaluacion/auditar_publicado.mjs` cuando Pages publique (`repositorio.test.mjs` exige cobertura completa y cero errores) y regenerar el informe.
    - **Regenerar el informe final** (si cambian las mediciones, las capturas o el sitio): ver el bloque de comandos de «Entregables» en el README. `docx` y matplotlib van fuera del repo (por ejemplo, `npm install docx@9` y un venv en una carpeta temporal); Word exporta el PDF. Revisar el PDF página por página.
    - **Si cambia el README:** `tests/unit/repositorio.test.mjs` comprueba sus enlaces, las páginas de las vistas y lo que dice de cada workflow; el número de pruebas unitarias y de Python del apartado «Pruebas y calidad» se actualiza a mano con su fecha.

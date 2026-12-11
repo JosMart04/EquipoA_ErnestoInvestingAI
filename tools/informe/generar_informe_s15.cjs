@@ -182,6 +182,9 @@ const PROMPTS = (leerTxt("PROMPTS_USADOS.md").split("## Prompts en orden cronol�
 // Auditoría del sitio publicado y medición final de todas las páginas (T-137); si aún no existen, la sección se omite
 const ARCH_AUD = "docs/web/S15_auditoria_sitio_publicado_PRUEBA_TECNICA_BOT.csv", ARCH_RUTAS = "docs/web/S15_rutas_sitio_publicado_PRUEBA_TECNICA_BOT.csv";
 const AUD = existe(ARCH_AUD) ? csv(ARCH_AUD) : [], AUD_RUTAS = existe(ARCH_RUTAS) ? csv(ARCH_RUTAS) : [];
+// Videos de exposición (T-138): duración leída de la página pública de cada video; si aún no existe, se omite
+const ARCH_VIDEOS = "docs/entrega/S15_videos_youtube.csv";
+const VIDEOS = existe(ARCH_VIDEOS) ? csv(ARCH_VIDEOS) : [], VIDEOS_SEG = VIDEOS.reduce((a, v) => a + Number(v.segundos), 0);
 const AUD_META = existe(ARCH_AUD.replace(/\.csv$/, ".json")) ? leer(ARCH_AUD.replace(/\.csv$/, ".json")).meta : {};
 const audCon = c => AUD.filter(f => Number(f[c]) > 0).length;
 // Nombres legibles de los casos de ruta de auditar_publicado.mjs (los identificadores van sin tildes)
@@ -312,7 +315,7 @@ const cuerpo = [
   vineta("el análisis de tareas, el prototipo (sin Figma Make) y el módulo «Cómo funciona»;"),
   vineta("el README, el mapa de temas y este informe, generado desde el repositorio con tools/informe/generar_informe_s15.cjs;"),
   vineta("la auditoría del sitio publicado y la medición final de todas las páginas (sección 7)."),
-  p(`La PPT y el video los preparan los integrantes. El video lo graban y narran ellos mismos, operando la web en vivo; no se genera con IA. Los prompts literales (${ent(PROMPTS)} entradas) están en PROMPTS_USADOS.md y la declaración completa en docs/ia/DECLARACION_USO_IA.md.`),
+  p(`La PPT, el guion y los videos de exposición los preparó el equipo${VIDEOS.length ? ` (${ent(VIDEOS.length)} videos en YouTube, ${ent(Math.floor(VIDEOS_SEG / 60))} min ${ent(VIDEOS_SEG % 60)} s en total)` : ""}; Claude Code solo los incorporó al repositorio. Según el guion, cada integrante grabó su propia voz, y las imágenes del sitio, del código y de GitHub se montaron en la edición. Los enlaces y la autoevaluación del video están en docs/entrega/README.md. Los prompts literales (${ent(PROMPTS)} entradas) están en PROMPTS_USADOS.md y la declaración completa en docs/ia/DECLARACION_USO_IA.md.`),
   p(["Créditos: ", { bold: true }], "material base y datos sintéticos del docente (CC BY 4.0); datos reales de Yahoo Finance obtenidos con yfinance (proyecto no afiliado a Yahoo), con fines educativos. No es asesoría de inversión.")
 ];
 

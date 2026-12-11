@@ -16,38 +16,36 @@ revisión de avances W14.
 |---|---|---|---|---|
 | 1 | Demo desplegada pública | URL (GitHub Pages) | <https://josmart04.github.io/EquipoA_ErnestoInvestingAI/> | Listo |
 | 2 | Repositorio público y compartido, con Actions funcionando | URL | <https://github.com/JosMart04/EquipoA_ErnestoInvestingAI> · [Actions](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/actions) | Listo |
-| 3 | Video(s) de exposición públicos en YouTube, en español | Un video de 45 a 60 min, o 2 a 3 de unos 20 min | _Pendiente: URL de YouTube_ | **Lo graban los integrantes** |
-| 4 | PPT usado en el video | .pptx y .pdf | _Pendiente_ | **Lo prepara un integrante** |
+| 3 | Video(s) de exposición públicos en YouTube, en español | Un video de 45 a 60 min, o 2 a 3 de unos 20 min | [Parte 1](https://youtu.be/qLuWVvirhCY) · [Parte 2](https://youtu.be/pqJ_A8JQRkQ) · [Parte 3](https://youtu.be/tgeDHG-OlbE) · [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) | Publicados, con dos salvedades (`duracion` y `notebook`, abajo) |
+| 4 | PPT usado en el video | .pptx y .pdf | [S15_EquipoA_Presentacion.pdf](S15_EquipoA_Presentacion.pdf) · [.pptx](S15_EquipoA_Presentacion.pptx) | Listo |
 | 5 | Código fuente | Repositorio (y copia comprimida si el docente la pide) | El repositorio. Copia comprimida: `git archive --format=zip -o EquipoA_ErnestoInvestingAI.zip main` | Listo |
 | 6 | Informe final con arquitectura, cambios propios, evaluación y mediciones antes/después | .docx y .pdf | [S15_EquipoA_Informe_Final.pdf](../informe/S15_EquipoA_Informe_Final.pdf) · [.docx](../informe/S15_EquipoA_Informe_Final.docx) | Listo |
 | 7 | Bitácora de prompts y declaración de uso de IA en el desarrollo | .md | [PROMPTS_USADOS.md](../../PROMPTS_USADOS.md) · [DECLARACION_USO_IA.md](../ia/DECLARACION_USO_IA.md) | Listo |
 
-### Para quien graba el video y arma la PPT
+### Videos, PPT y guion
 
-- **El video lo graban y narran los integrantes, operando la web en vivo.** La guía no acepta un video generado con IA
-  (NotebookLM, Gemini) y la rúbrica lo califica «insuficiente». El de la Semana 14 se hizo con un navegador automatizado
-  y voz sintética: **no sirve como modelo para este**.
-- **Duración y formato:** 45 a 60 min en un video, o 2 a 3 de unos 20 min (15 a 25 cada uno), en YouTube y en español,
-  a 1080p (mínimo 720p): la interfaz tiene letra pequeña.
-- **Guion de la Spec (F.6):**
-  1. PPT inicial: portada, integrantes, resumen de arquitectura y del sistema (5–8 min).
-  2. Demo del sitio publicado (12–15 min).
-  3. Arquitectura y código, con los módulos principales en el IDE (10–15 min).
-  4. Despliegue: Pages, Actions y los workflows (8–10 min).
-  5. PPT final: cómo se aplicaron los temas del curso, tabla F.4.5 (8–10 min).
-- **Material de apoyo:**
-  - [vistas listas para presentar](../../README.md#proyecto-final-semana-15): enlaces que abren cada vista exacta;
-  - [temas T03–T14 con su evidencia](../curso/S15_temas_T03_T14.md): qué mostrar de cada tema y dónde está en el código;
-  - el módulo [Cómo funciona](https://josmart04.github.io/EquipoA_ErnestoInvestingAI/como-funciona.html?modo=real), que
-    sirve de guion para la parte de arquitectura y despliegue;
-  - el [informe final](../informe/S15_EquipoA_Informe_Final.pdf), con las tablas y figuras de las mediciones.
-- **Declaración:** si la PPT usa IA (diagramas, redacción), se declara en la PPT y en la bitácora.
+Los preparó el equipo. Claude Code solo los agregó al repositorio y completó esta autoevaluación (T-138). La duración,
+la resolución y la visibilidad se leyeron de la página pública de cada video el 10-dic-2026 y están en
+[`S15_videos_youtube.csv`](S15_videos_youtube.csv).
+
+| Parte | Contenido (partes del guion de la Spec, F.6) | Duración | Video |
+|---|---|---|---|
+| 1 | PPT inicial (portada, integrantes, sistema y arquitectura) y demo del sitio publicado | 19:04 | <https://youtu.be/qLuWVvirhCY> |
+| 2 | Arquitectura y código: estructura del repositorio, núcleo común, módulo «Cómo funciona» y pipeline de Python | 13:19 | <https://youtu.be/pqJ_A8JQRkQ> |
+| 3 | Despliegue (Pages, QA y «Actualizar datos reales») y PPT final con los temas T03–T14 | 19:54 | <https://youtu.be/tgeDHG-OlbE> |
+
+- **Total:** 52:17, en tres videos públicos y en español, con 1080p disponible en los tres.
+- **Cómo se grabó**, según el [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf): cada uno de los once integrantes tiene
+  su parte y grabó su propia voz. Las imágenes del sitio, del código, de GitHub y de las láminas se montaron en la
+  edición, sincronizadas con lo que dice cada uno.
+- **PPT:** [.pdf](S15_EquipoA_Presentacion.pdf) y [.pptx](S15_EquipoA_Presentacion.pptx). Su lámina «Limitaciones y uso
+  de IA» remite a la declaración y a la bitácora de prompts del repositorio.
 
 ## Autoevaluación con el verificador de entrega (ejercicio 15.2)
 
 Las comprobaciones de formato usan las mismas expresiones regulares del verificador del docente; las aplica
 [`tests/unit/repositorio.test.mjs`](../../tests/unit/repositorio.test.mjs) a las URL de este archivo. Lo demás se
-comprobó el 8-dic-2026 con la API de GitHub (`gh`).
+comprobó el 8-dic-2026 con la API de GitHub (`gh`); los videos, el 10-dic-2026 en su página pública de YouTube.
 
 | Clave | Verificación | Estado | Evidencia |
 |---|---|---|---|
@@ -55,18 +53,18 @@ comprobó el 8-dic-2026 con la API de GitHub (`gh`).
 | `repo_formato` | La URL del repositorio tiene el formato github.com/usuario/repositorio | Cumple | Prueba unitaria |
 | `coincide` | Sitio y repositorio corresponden a la misma cuenta y nombre | Cumple | Prueba unitaria |
 | `no_base` | Es el despliegue propio del equipo, no el de la línea base | Cumple | Prueba unitaria |
-| `videos_url` | Las URL de los videos son de YouTube | Pendiente | Equipo |
-| `duracion` | 45 a 60 min, o cada video de 15 a 25 min | Pendiente | Equipo |
-| `resolucion` | 720p o más (recomendado 1080p) | Pendiente | Equipo |
+| `videos_url` | Las URL de los videos son de YouTube | Cumple | Las tres URL tienen el formato `youtu.be` que acepta el verificador (prueba unitaria) y los tres videos son públicos |
+| `duracion` | 45 a 60 min, o cada video de 15 a 25 min | **No cumple** con tres videos | Con varios videos, el verificador pide de 15 a 25 min en cada uno, y la parte 2 dura 13:19 (las partes 1 y 3, 19:04 y 19:54). Las tres suman 52:17, dentro de los 45 a 60 min de la exposición completa |
+| `resolucion` | 720p o más (recomendado 1080p) | Cumple | YouTube ofrece 1080p en los tres videos |
 | `pagesact` | Pages activo y el sitio abre sin errores | Cumple | Pages construido desde `main` (raíz); la [auditoría del sitio publicado](../web/S15_auditoria_sitio_publicado.md) recorre la URL pública en todas las páginas, modos, idiomas y anchos, sin errores de JavaScript ni de consola ni recursos fallidos |
 | `actions` | Actions habilitadas; «Actualizar datos reales» ejecutado al menos una vez | Cumple | Corre de lunes a viernes y los domingos; la última ejecución programada terminó bien el 8-dic-2026 |
 | `qa` | QA en verde en la rama principal | Cumple | QA en verde en `main` después de cada fusión; ningún PR se fusionó con QA en rojo |
 | `readme` | README con las URL del equipo, no las de la línea base | Cumple | [README](../../README.md#proyecto-final-semana-15) |
 | `lic` | Licencia CC BY 4.0 y atribución conservadas; commit de partida declarado | Cumple | [LICENSE](../../LICENSE) (GitHub la reconoce como CC-BY-4.0), créditos en el README y `w15-antes` |
 | `ia` | Uso de IA declarado con los prompts | Cumple | [DECLARACION_USO_IA.md](../ia/DECLARACION_USO_IA.md) y [PROMPTS_USADOS.md](../../PROMPTS_USADOS.md) |
-| `ppt` | PPT del video (.pptx y .pdf) lista | Pendiente | Equipo |
+| `ppt` | PPT del video (.pptx y .pdf) lista | Cumple | [.pdf](S15_EquipoA_Presentacion.pdf) y [.pptx](S15_EquipoA_Presentacion.pptx) |
 | `inf` | Informe final con mediciones antes/después | Cumple | [Informe final](../informe/S15_EquipoA_Informe_Final.pdf), sección 4 |
-| `notebook` | El video no es uno generado con NotebookLM ni con Gemini; los integrantes hablan y operan la web | Pendiente | Equipo: es condición para que el video cuente |
+| `notebook` | El video no es uno generado con NotebookLM ni con Gemini; los integrantes hablan y operan la web | Con salvedad | Según el [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf), las voces son de los integrantes: cada uno grabó la suya. Pero la web no la opera en vivo quien habla: las imágenes se montaron en la edición sobre las voces |
 
 ## Rúbrica del proyecto final (ejercicio 15.3)
 
@@ -76,9 +74,9 @@ Qué evidencia hay para cada criterio. El nivel lo decide el docente; aquí solo
 |---|---|---|---|
 | Demo desplegada | 20 % | Sitio público estable; todos los módulos funcionan de punta a punta | [Sitio](https://josmart04.github.io/EquipoA_ErnestoInvestingAI/); [auditoría del sitio publicado](../web/S15_auditoria_sitio_publicado.md) en todas las páginas, modos, idiomas y anchos, con las rutas del P04; E2E de cada módulo en la CI |
 | Repositorio y Actions | 15 % | Público, historial claro, Pages y Actions funcionando, QA en verde, README propio | Un PR por bloque con sus ID de tarea; [workflows explicados](../../README.md#automatización-con-github-actions); QA en verde |
-| Arquitectura y código | 20 % | Módulos nuevos propios, explicados en el IDE, con pruebas | Módulo [Cómo funciona](../prototipos/S15_como_funciona/README.md) con análisis de tareas, prototipo y pruebas; [cómo extender el sistema](../../README.md#cómo-extender-el-sistema). La explicación en el IDE va en el video |
+| Arquitectura y código | 20 % | Módulos nuevos propios, explicados en el IDE, con pruebas | Módulo [Cómo funciona](../prototipos/S15_como_funciona/README.md) con análisis de tareas, prototipo y pruebas; [cómo extender el sistema](../../README.md#cómo-extender-el-sistema). La explicación en el IDE está en la [parte 2 del video](https://youtu.be/pqJ_A8JQRkQ) |
 | Aplicación de los temas del curso | 20 % | Temas T03–T14 visibles y con evidencia | [Mapa de temas](../curso/S15_temas_T03_T14.md) |
-| Video | 15 % | Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web | Pendiente (equipo) |
+| Video | 15 % | Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web | Tres videos públicos (52:17 en total, 1080p) con las cinco partes de F.6, la [PPT](S15_EquipoA_Presentacion.pdf) y un [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) por integrante. Salvedades: la parte 2 dura menos de 15 min, y la pantalla se montó en la edición sobre las voces de los integrantes |
 | Informe final | 10 % | Completo, con mediciones antes/después y declaración de IA | [Informe final](../informe/S15_EquipoA_Informe_Final.pdf): arquitectura, cambios propios, evaluación, mediciones, módulo nuevo, temas, despliegue, limitaciones y uso de IA |
 
 ## Lista corta de revisión de avances W14

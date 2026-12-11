@@ -124,7 +124,8 @@ test("el mapa de temas cubre cada tema de la guía del Lab 15 con sus tres pregu
 
 test("entrega: los 7 entregables de la Spec, el informe final en .docx y .pdf, y el verificador 15.2 del docente", () => {
   const md = leer("docs", "entrega", "README.md");
-  const seccion = md.split(/^## Los 7 entregables/m)[1].split(/^## /m)[0];
+  // Solo la tabla de los 7 entregables: termina en el siguiente título o subtítulo (la tabla de videos también numera)
+  const seccion = md.split(/^## Los 7 entregables/m)[1].split(/^#{2,3} /m)[0];
   assert.deepEqual([...seccion.matchAll(/^\| (\d) \|/gm)].map(m => +m[1]), [1, 2, 3, 4, 5, 6, 7]);
   // El informe existe en los dos formatos y no está vacío (PDF y ZIP de Word)
   for (const [ext, firma] of [["pdf", "%PDF"], ["docx", "PK"]]) {
@@ -196,4 +197,41 @@ test("medición final (T-137): la tabla del README de rendimiento sale de las re
     assert.ok(Math.abs(numero(cls1366) - mediana(g(1366).map(f => Number(f.cls)))) < 5e-4, pagina + " CLS 1366");
     assert.ok(Math.abs(numero(cls390) - mediana(g(390).map(f => Number(f.cls)))) < 5e-4, pagina + " CLS 390");
   }
+});
+
+test("entrega (T-138): videos de YouTube con el formato del verificador, duraciones leídas del CSV y la PPT en .pptx y .pdf", () => {
+  const md = leer("docs", "entrega", "README.md");
+  const videos = filasCSV("docs", "entrega", "S15_videos_youtube.csv");
+  // La misma expresión regular del verificador de entrega del docente (html/ejercicio_15_2_verificador_entrega_final.html)
+  const RE_Y = /^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/;
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  assert.ok(videos.length >= 1 && videos.length <= 3, "uno a tres videos");
+  for (const v of videos) {
+    assert.match(v.url, RE_Y, "videos_url: " + v.url);
+    assert.equal(v.visibilidad, "público", v.url);
+    assert.equal(v.duracion, mmss(Number(v.segundos)), v.url);
+    // La tabla de la entrega muestra la duración del CSV junto a cada video, y el README principal lo enlaza
+    assert.ok(md.includes(`| ${v.duracion} | <${v.url}> |`), "duración de " + v.url);
+    assert.ok(README.includes(`](${v.url})`), "README: " + v.url);
+  }
+  const total = videos.reduce((a, v) => a + Number(v.segundos), 0);
+  assert.ok(md.includes(`**Total:** ${mmss(total)},`), "total");
+  // El estado de cada clave sigue la regla del verificador: un video de 45 a 60 min, o cada uno de 15 a 25 (en minutos
+  // enteros, como los declara su formulario); 720p o más
+  const estado = clave => md.split(/\r?\n/).find(l => l.startsWith("| `" + clave + "` |")).split("|")[3].trim();
+  const min = s => Math.round(s / 60);
+  const okDuracion = videos.length === 1 ? min(total) >= 45 && min(total) <= 60 : videos.every(v => min(Number(v.segundos)) >= 15 && min(Number(v.segundos)) <= 25);
+  assert.equal(estado("duracion") === "Cumple", okDuracion, "duracion: " + estado("duracion"));
+  assert.equal(estado("resolucion") === "Cumple", videos.every(v => parseInt(v.resolucion_max, 10) >= 720), "resolucion");
+  assert.equal(estado("videos_url"), "Cumple");
+  assert.equal(estado("ppt"), "Cumple");
+  // La PPT (.pptx es un ZIP) y el guion existen y no están vacíos
+  for (const [p, firma] of [[["docs", "entrega", "S15_EquipoA_Presentacion.pptx"], "PK"], [["docs", "entrega", "S15_EquipoA_Presentacion.pdf"], "%PDF"],
+    [["docs", "video", "S15_EquipoA_Guion_Voz_Video.pdf"], "%PDF"]]) {
+    const f = ruta(...p);
+    assert.ok(existsSync(f), f);
+    assert.equal(readFileSync(f).subarray(0, firma.length).toString("latin1"), firma, f);
+  }
+  // Ya no queda ningún entregable pendiente
+  assert.doesNotMatch(md, /Pendiente/);
 });

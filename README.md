@@ -82,6 +82,7 @@ Lo hicimos sobre nuestro propio repositorio, que el docente usó como línea bas
 - **Temas del curso T03–T14:** [qué se ve de cada tema en el sitio, dónde está en el código y con qué se comprueba](docs/curso/S15_temas_T03_T14.md).
 - **Informe final:** [PDF](docs/informe/S15_EquipoA_Informe_Final.pdf) y [.docx](docs/informe/S15_EquipoA_Informe_Final.docx), con arquitectura, cambios propios, evaluación, mediciones antes y después y la declaración de uso de IA.
 - **Entrega:** [los 7 entregables, la autoevaluación con el verificador 15.2 y la rúbrica, y la lista corta W14](docs/entrega/README.md).
+- **Videos de exposición (YouTube):** [parte 1](https://youtu.be/qLuWVvirhCY), [parte 2](https://youtu.be/pqJ_A8JQRkQ) y [parte 3](https://youtu.be/tgeDHG-OlbE), con la PPT en [.pdf](docs/entrega/S15_EquipoA_Presentacion.pdf) y [.pptx](docs/entrega/S15_EquipoA_Presentacion.pptx) y el [guion de voz](docs/video/S15_EquipoA_Guion_Voz_Video.pdf). La duración y la resolución de cada video están en la [entrega](docs/entrega/README.md#videos-ppt-y-guion).
 - **Sitio publicado y medición final (T-137):** [auditoría de la URL pública](docs/web/S15_auditoria_sitio_publicado.md) en todas las páginas, modos, idiomas y anchos, con las rutas del P04, y [medición final de las 18 páginas](docs/rendimiento/README.md#proyecto-final-semana-15-medición-final-t-137).
 - **Vistas listas para presentar:** el estado de cada vista vive en la URL, así que estos enlaces abren exactamente lo que se quiere mostrar.
 
@@ -370,8 +371,8 @@ npm --prefix tests run test:e2e              # E2E y axe en ambos temas, modos y
 python tools/validar_contrato.py data --modo profesor
 ```
 
-Al 8-dic-2026 hay:
-- **372 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
+Al 10-dic-2026 hay:
+- **373 pruebas unitarias** de JavaScript, que también validan los 13 diccionarios;
 - **37 de Python** (`tests/datos/` y `pipeline/tests/`);
 - la suite de navegador: Playwright + axe sin violaciones *serious* o *critical* en las 18 páginas, en ambos temas, modos y anchos.
 
@@ -462,6 +463,7 @@ Más detalle en la [guía técnica](docs/i18n/guia_tecnica.md) y el [glosario](d
 |---|---|
 | Proyecto final (Semana 15): informe final | [PDF](docs/informe/S15_EquipoA_Informe_Final.pdf) · editable en [.docx](docs/informe/S15_EquipoA_Informe_Final.docx) |
 | Proyecto final: entregables y autoevaluación | [docs/entrega/](docs/entrega/README.md) |
+| Proyecto final: videos de exposición, PPT y guion | YouTube: [parte 1](https://youtu.be/qLuWVvirhCY), [parte 2](https://youtu.be/pqJ_A8JQRkQ) y [parte 3](https://youtu.be/tgeDHG-OlbE) · PPT en [.pdf](docs/entrega/S15_EquipoA_Presentacion.pdf) y [.pptx](docs/entrega/S15_EquipoA_Presentacion.pptx) · [guion de voz](docs/video/S15_EquipoA_Guion_Voz_Video.pdf) |
 | Proyecto final: evaluación heurística y WCAG, hallazgos y correcciones | [docs/evaluacion/](docs/evaluacion/S15_evaluacion_heuristica_WCAG.md) · [CSV de hallazgos](docs/evaluacion/S15_hallazgos_evaluacion_IA.csv) |
 | Proyecto final: mediciones antes y después | [docs/rendimiento/](docs/rendimiento/README.md) · [CSV en el formato de la plantilla del docente](docs/rendimiento/S15_mediciones_antes_despues_PRUEBA_TECNICA_BOT.csv) |
 | Proyecto final: auditoría del sitio publicado y medición final | [docs/web/S15_auditoria_sitio_publicado.md](docs/web/S15_auditoria_sitio_publicado.md) · [medición final](docs/rendimiento/README.md#proyecto-final-semana-15-medición-final-t-137) |
@@ -496,7 +498,7 @@ powershell -File tools/informe/unir_final.ps1 -Cuerpo cuerpo.docx -Titulo "Infor
   - El código y los textos se desarrollaron con asistencia de IA (Claude Code y Codex). Todo se ejecutó, verificó y revisó antes de integrarse.
   - Cada commit asistido lleva coautoría, y los prompts literales están en [`PROMPTS_USADOS.md`](PROMPTS_USADOS.md) (por herramienta, en [`docs/ia/prompts/`](docs/ia/prompts/)).
   - En el proyecto final, la evaluación, el prototipo del módulo nuevo y su código se hicieron con Claude Code, y así se declaran en cada documento y en la [declaración de uso de IA](docs/ia/DECLARACION_USO_IA.md).
-  - El video de exposición lo graban y lo narran los integrantes del equipo.
+  - La PPT, el guion y los videos de exposición los preparó el equipo. Según el guion, cada integrante grabó su propia voz, y las imágenes del sitio, del código y de GitHub se montaron en la edición.
 
 ## Licencia
 
