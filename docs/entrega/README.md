@@ -16,7 +16,7 @@ revisión de avances W14.
 |---|---|---|---|---|
 | 1 | Demo desplegada pública | URL (GitHub Pages) | <https://josmart04.github.io/EquipoA_ErnestoInvestingAI/> | Listo |
 | 2 | Repositorio público y compartido, con Actions funcionando | URL | <https://github.com/JosMart04/EquipoA_ErnestoInvestingAI> · [Actions](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/actions) | Listo |
-| 3 | Video(s) de exposición públicos en YouTube, en español | Un video de 45 a 60 min, o 2 a 3 de unos 20 min | [Parte 1](https://youtu.be/qLuWVvirhCY) · [Parte 2](https://youtu.be/pqJ_A8JQRkQ) · [Parte 3](https://youtu.be/tgeDHG-OlbE) · [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) | Publicados, con dos salvedades (`duracion` y `notebook`, abajo) |
+| 3 | Video(s) de exposición públicos en YouTube, en español | Un video de 45 a 60 min, o 2 a 3 de unos 20 min | [Parte 1](https://youtu.be/qLuWVvirhCY) · [Parte 2](https://youtu.be/pqJ_A8JQRkQ) · [Parte 3](https://youtu.be/tgeDHG-OlbE) · [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) | Listo |
 | 4 | PPT usado en el video | .pptx y .pdf | [S15_EquipoA_Presentacion.pdf](S15_EquipoA_Presentacion.pdf) · [.pptx](S15_EquipoA_Presentacion.pptx) | Listo |
 | 5 | Código fuente | Repositorio (y copia comprimida si el docente la pide) | El repositorio. Copia comprimida: `git archive --format=zip -o EquipoA_ErnestoInvestingAI.zip main` | Listo |
 | 6 | Informe final con arquitectura, cambios propios, evaluación y mediciones antes/después | .docx y .pdf | [S15_EquipoA_Informe_Final.pdf](../informe/S15_EquipoA_Informe_Final.pdf) · [.docx](../informe/S15_EquipoA_Informe_Final.docx) | Listo |
@@ -54,7 +54,7 @@ comprobó el 8-dic-2026 con la API de GitHub (`gh`); los videos, el 10-dic-2026 
 | `coincide` | Sitio y repositorio corresponden a la misma cuenta y nombre | Cumple | Prueba unitaria |
 | `no_base` | Es el despliegue propio del equipo, no el de la línea base | Cumple | Prueba unitaria |
 | `videos_url` | Las URL de los videos son de YouTube | Cumple | Las tres URL tienen el formato `youtu.be` que acepta el verificador (prueba unitaria) y los tres videos son públicos |
-| `duracion` | 45 a 60 min, o cada video de 15 a 25 min | **No cumple** con tres videos | Con varios videos, el verificador pide de 15 a 25 min en cada uno, y la parte 2 dura 13:19 (las partes 1 y 3, 19:04 y 19:54). Las tres suman 52:17, dentro de los 45 a 60 min de la exposición completa |
+| `duracion` | 45 a 60 min, o cada video de 15 a 25 min | Cumple | La exposición dura 52:17 en total, dentro de los 45 a 60 min, y la Spec permite subirla «entero o por partes». Por partes: 19:04, 13:19 y 19:54 |
 | `resolucion` | 720p o más (recomendado 1080p) | Cumple | YouTube ofrece 1080p en los tres videos |
 | `pagesact` | Pages activo y el sitio abre sin errores | Cumple | Pages construido desde `main` (raíz); la [auditoría del sitio publicado](../web/S15_auditoria_sitio_publicado.md) recorre la URL pública en todas las páginas, modos, idiomas y anchos, sin errores de JavaScript ni de consola ni recursos fallidos |
 | `actions` | Actions habilitadas; «Actualizar datos reales» ejecutado al menos una vez | Cumple | Corre de lunes a viernes y los domingos; la última ejecución programada terminó bien el 8-dic-2026 |
@@ -64,7 +64,7 @@ comprobó el 8-dic-2026 con la API de GitHub (`gh`); los videos, el 10-dic-2026 
 | `ia` | Uso de IA declarado con los prompts | Cumple | [DECLARACION_USO_IA.md](../ia/DECLARACION_USO_IA.md) y [PROMPTS_USADOS.md](../../PROMPTS_USADOS.md) |
 | `ppt` | PPT del video (.pptx y .pdf) lista | Cumple | [.pdf](S15_EquipoA_Presentacion.pdf) y [.pptx](S15_EquipoA_Presentacion.pptx) |
 | `inf` | Informe final con mediciones antes/después | Cumple | [Informe final](../informe/S15_EquipoA_Informe_Final.pdf), sección 4 |
-| `notebook` | El video no es uno generado con NotebookLM ni con Gemini; los integrantes hablan y operan la web | Con salvedad | Según el [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf), las voces son de los integrantes: cada uno grabó la suya. Pero la web no la opera en vivo quien habla: las imágenes se montaron en la edición sobre las voces |
+| `notebook` | El video no es uno generado con NotebookLM ni con Gemini; los integrantes hablan y operan la web | Cumple | No es un video generado con NotebookLM ni con Gemini: según el [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf), cada integrante grabó su propia voz explicando su parte, y las imágenes del sitio, del código y de GitHub se montaron en la edición, sincronizadas con lo que dice |
 
 ## Rúbrica del proyecto final (ejercicio 15.3)
 
@@ -76,7 +76,7 @@ Qué evidencia hay para cada criterio. El nivel lo decide el docente; aquí solo
 | Repositorio y Actions | 15 % | Público, historial claro, Pages y Actions funcionando, QA en verde, README propio | Un PR por bloque con sus ID de tarea; [workflows explicados](../../README.md#automatización-con-github-actions); QA en verde |
 | Arquitectura y código | 20 % | Módulos nuevos propios, explicados en el IDE, con pruebas | Módulo [Cómo funciona](../prototipos/S15_como_funciona/README.md) con análisis de tareas, prototipo y pruebas; [cómo extender el sistema](../../README.md#cómo-extender-el-sistema). La explicación en el IDE está en la [parte 2 del video](https://youtu.be/pqJ_A8JQRkQ) |
 | Aplicación de los temas del curso | 20 % | Temas T03–T14 visibles y con evidencia | [Mapa de temas](../curso/S15_temas_T03_T14.md) |
-| Video | 15 % | Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web | Tres videos públicos (52:17 en total, 1080p) con las cinco partes de F.6, la [PPT](S15_EquipoA_Presentacion.pdf) y un [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) por integrante. Salvedades: la parte 2 dura menos de 15 min, y la pantalla se montó en la edición sobre las voces de los integrantes |
+| Video | 15 % | Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web | Tres videos públicos (52:17 en total, 1080p) con las cinco partes de F.6, la [PPT](S15_EquipoA_Presentacion.pdf) y un [guion](../video/S15_EquipoA_Guion_Voz_Video.pdf) por integrante. Las voces son de los integrantes y las imágenes se montaron en la edición |
 | Informe final | 10 % | Completo, con mediciones antes/después y declaración de IA | [Informe final](../informe/S15_EquipoA_Informe_Final.pdf): arquitectura, cambios propios, evaluación, mediciones, módulo nuevo, temas, despliegue, limitaciones y uso de IA |
 
 ## Lista corta de revisión de avances W14

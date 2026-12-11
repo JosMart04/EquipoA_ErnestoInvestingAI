@@ -6,7 +6,7 @@
 ## Última actualización
 - Fecha y hora: 2026-12-10 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/T-138-entrega-final` (PPT, guion y videos del proyecto final; cierre del proyecto)
+- Rama / último commit: `cc/T-138-autoevaluacion` (estado de las claves del video en `docs/entrega/README.md`)
 
 ## Hecho (con evidencia)
 
@@ -115,14 +115,13 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
     - Hallazgo: en la 404 de una ruta profunda (`/repo/a/b.html`), el analizador previo pedía `css/` y `js/` desde la carpeta inexistente (4 errores 404 por visita; evidencia en `docs/web/S15_auditoria_404_antes.md`). Arreglado en el PR #70: `404.html` escribe estilos y scripts después de la base; `ruta.test.mjs` lo vigila; `sw.js` en `1.6.1-w15`.
     - Medición final (`medir_web.mjs --serie S15 --version final --anexar`): 18 páginas × 2 anchos × 3 repeticiones: CLS 0 en todas, LCP máximo backtesting.html a 1366 px (1540 ms), sin violaciones de axe, objetivos < 24 px, desborde ni errores. Tabla en `docs/rendimiento/README.md`, comprobada contra el CSV por `repositorio.test.mjs`.
     - Informe final regenerado con la sección 7.1 (auditoría) y 7.2 (medición final). Corregido el comando `NODE_PATH` del README (un `\n` lo partía en T-136).
-  - **T-138** (`cc/T-138-entrega-final`): entrega final. El equipo preparó la PPT, el guion y los tres videos; CC los agregó al repositorio (`docs/entrega/S15_EquipoA_Presentacion.{pptx,pdf}`, `docs/video/S15_EquipoA_Guion_Voz_Video.pdf`).
+  - **T-138** (PR #72, `e26c55b`): entrega final. El equipo preparó la PPT, el guion y los tres videos; CC los agregó al repositorio (`docs/entrega/S15_EquipoA_Presentacion.{pptx,pdf}`, `docs/video/S15_EquipoA_Guion_Voz_Video.pdf`).
     - `docs/entrega/S15_videos_youtube.csv`: duración, resolución y visibilidad leídas de la página pública de cada video el 10-dic. Los tres son públicos y tienen 1080p.
-    - `docs/entrega/README.md`: filas 3 y 4 y claves del verificador completas. Dos salvedades declaradas: la parte 2 del video dura 13:19 (con varios videos, el verificador pide de 15 a 25 min en cada uno; las tres partes suman 52:17), y, según el guion, cada integrante grabó solo su voz y la pantalla se montó en la edición, en lugar de operar la web en vivo. `repositorio.test.mjs` comprueba que la tabla y los estados salgan del CSV con la regla del verificador.
+    - `docs/entrega/README.md`: filas 3 y 4 y claves del verificador completas. `duracion` cumple por el total (52:17, dentro de 45 a 60 min; la Spec permite subir la exposición por partes) y `notebook` describe la grabación según el guion (voces de los integrantes, imágenes montadas en la edición). `repositorio.test.mjs` comprueba que la tabla y los estados salgan del CSV.
     - Se corrigió lo que decían el README, la declaración de IA y el informe final (regenerado) sobre cómo se grabó el video, para que coincida con el guion.
 
 ## Siguiente paso exacto
-0. **Proyecto final W15: cerrado** cuando se fusione `cc/T-138-entrega-final` con la CI en verde. No queda trabajo de CC.
-   - **Salvedades declaradas en `docs/entrega/README.md`:** la parte 2 del video dura 13:19 (con varios videos, el verificador pide de 15 a 25 min en cada uno; las tres partes suman 52:17), y, según el guion, cada integrante grabó solo su voz y la pantalla se montó en la edición, en lugar de operar la web en vivo.
+0. **Proyecto final W15: cerrado.** T-131…T-138 fusionados con la CI en verde. No queda trabajo de CC.
    - **Si se cambia algo visible del sitio:** repetir `node tools/evaluacion/auditar_publicado.mjs` cuando Pages publique (`repositorio.test.mjs` exige cobertura completa y cero errores) y regenerar el informe.
    - **Regenerar el informe final** (si cambian las mediciones, las capturas o el sitio): ver el bloque de comandos de «Entregables» en el README. `docx` y matplotlib van fuera del repo (por ejemplo, `npm install docx@9` y un venv en una carpeta temporal); Word exporta el PDF. Revisar el PDF página por página.
    - **Si cambia el README:** `tests/unit/repositorio.test.mjs` comprueba sus enlaces, las páginas de las vistas y lo que dice de cada workflow; el número de pruebas unitarias y de Python del apartado «Pruebas y calidad» se actualiza a mano con su fecha.

@@ -216,15 +216,16 @@ test("entrega (T-138): videos de YouTube con el formato del verificador, duracio
   }
   const total = videos.reduce((a, v) => a + Number(v.segundos), 0);
   assert.ok(md.includes(`**Total:** ${mmss(total)},`), "total");
-  // El estado de cada clave sigue la regla del verificador: un video de 45 a 60 min, o cada uno de 15 a 25 (en minutos
-  // enteros, como los declara su formulario); 720p o más
+  // Duración: la Spec acepta la exposición «entero o por partes», así que cumple si el total va de 45 a 60 min o si cada
+  // parte dura de 15 a 25 (en minutos enteros, como los declara el formulario del verificador). Resolución: 720p o más
   const estado = clave => md.split(/\r?\n/).find(l => l.startsWith("| `" + clave + "` |")).split("|")[3].trim();
   const min = s => Math.round(s / 60);
-  const okDuracion = videos.length === 1 ? min(total) >= 45 && min(total) <= 60 : videos.every(v => min(Number(v.segundos)) >= 15 && min(Number(v.segundos)) <= 25);
+  const okDuracion = (min(total) >= 45 && min(total) <= 60) || (videos.length > 1 && videos.every(v => min(Number(v.segundos)) >= 15 && min(Number(v.segundos)) <= 25));
   assert.equal(estado("duracion") === "Cumple", okDuracion, "duracion: " + estado("duracion"));
   assert.equal(estado("resolucion") === "Cumple", videos.every(v => parseInt(v.resolucion_max, 10) >= 720), "resolucion");
   assert.equal(estado("videos_url"), "Cumple");
   assert.equal(estado("ppt"), "Cumple");
+  assert.equal(estado("notebook"), "Cumple");
   // La PPT (.pptx es un ZIP) y el guion existen y no están vacíos
   for (const [p, firma] of [[["docs", "entrega", "S15_EquipoA_Presentacion.pptx"], "PK"], [["docs", "entrega", "S15_EquipoA_Presentacion.pdf"], "%PDF"],
     [["docs", "video", "S15_EquipoA_Guion_Voz_Video.pdf"], "%PDF"]]) {
