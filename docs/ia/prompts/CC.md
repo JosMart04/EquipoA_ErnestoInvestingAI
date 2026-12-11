@@ -604,3 +604,24 @@ Respuesta a «¿Reviso la CI del #70, lo fusiono si está en verde y corro la au
 ```text
 Sí, fusiona y sigue
 ```
+
+## 2026-12-08 · Claude Code · Claude Opus 5.5
+
+Respuesta a «¿Reviso la CI del #71 y lo fusiono si está en verde?»:
+
+```text
+Sí, fusiónalo
+```
+
+## 2026-12-10 · Claude Code · Claude Opus 5.5
+
+Mensaje de Josué (adjuntó `S15_EquipoA_Presentacion.pptx`, `S15_EquipoA_Presentacion.pdf` y `S15_EquipoA_Guion_Voz_Video.pdf`):
+
+```text
+Te adjunto lo que faltaba, ya para cerrar el proyecto, te adjunto la presentación en .pptx y .pdf y el guion y estos son los 3 videos de youtube, te adjunto los enlaces:
+Video 1: https://youtu.be/qLuWVvirhCY
+Video 2: https://youtu.be/pqJ_A8JQRkQ
+Video 3: https://youtu.be/tgeDHG-OlbE
+
+Ya este es el último commit que realizarás
+```

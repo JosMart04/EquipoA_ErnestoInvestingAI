@@ -23,9 +23,10 @@ Claude Code (Opus 5.5) planificó y ejecutó por bloques lo que pide el Lab 15, 
 - **Documentación (T-135):** la sección del proyecto final del README, `requirements.txt` y el mapa de temas T03–T14 ([`docs/curso/`](../curso/)).
 - **Informe final (T-136):** generado desde el repositorio con `tools/informe/generar_informe_s15.cjs`, que lee las cifras de los CSV, los JSON, los workflows, git y las pruebas. La carátula es la del informe de la Semana 13. También esta sección y la carpeta [`docs/entrega/`](../entrega/).
 - **Auditoría del sitio publicado y medición final (T-137):** una herramienta recorre la URL de GitHub Pages en todas las páginas, modos, idiomas y anchos, y los casos de ruta; encontró un detalle de la 404 en rutas profundas, que se corrigió con evidencia antes y después. También la medición final de las 18 páginas ([`docs/web/`](../web/S15_auditoria_sitio_publicado.md), [`docs/rendimiento/`](../rendimiento/README.md)). Es una prueba automática, no con personas.
+- **Registro de la entrega (T-138):** agregó al repositorio la PPT, el guion y los enlaces de los videos que le pasó el equipo, leyó de YouTube la duración, la resolución y la visibilidad de cada video ([`S15_videos_youtube.csv`](../entrega/S15_videos_youtube.csv)) y completó la autoevaluación del verificador 15.2 con sus salvedades ([`docs/entrega/`](../entrega/README.md)).
 - **Traducciones** de los textos nuevos a 12 idiomas, generadas por la IA.
 
-**Lo que no hizo la IA en la Semana 15:** la PPT, el guion y el video los preparan los integrantes. **El video lo graban y narran los integrantes, operando la web en vivo**, como pide la guía; no se genera con IA (ni con NotebookLM ni con Gemini).
+**Lo que no hizo Claude Code en la Semana 15:** la PPT, el guion y los tres videos de exposición los preparó el equipo; Claude Code solo los incorporó al repositorio (T-138). Según el guion, cada integrante grabó su propia voz, y las imágenes del sitio, del código, de GitHub y de las láminas se montaron en la edición. Si el equipo se apoyó en otras herramientas de IA para la PPT o el guion, lo declara el equipo: la Spec lo permite, declarándolo, en todo salvo en generar el video con NotebookLM o Gemini.
 
 ## Qué hizo la IA en la Semana 14
 

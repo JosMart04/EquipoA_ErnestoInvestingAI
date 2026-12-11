@@ -1,6 +1,22 @@
-# Video de 3 minutos y verificación de entregables (Spec W14 G.7)
+# Videos del equipo
 
-## Video (entregable 8)
+## Proyecto final (Semana 15): videos de exposición
+
+Tres videos públicos en YouTube, con la PPT y el guion de voz. La duración y la resolución de cada uno, y la tabla de
+lo que cubre cada parte, están en la [entrega del proyecto final](../entrega/README.md#videos-ppt-y-guion), que las lee
+de [`S15_videos_youtube.csv`](../entrega/S15_videos_youtube.csv).
+
+- **Parte 1, presentación y demo del sitio:** <https://youtu.be/qLuWVvirhCY>
+- **Parte 2, arquitectura y código:** <https://youtu.be/pqJ_A8JQRkQ>
+- **Parte 3, despliegue y temas del curso:** <https://youtu.be/tgeDHG-OlbE>
+- **Guion de voz por integrante:** [`S15_EquipoA_Guion_Voz_Video.pdf`](S15_EquipoA_Guion_Voz_Video.pdf). Según el guion,
+  cada integrante grabó su propia voz, y las imágenes del sitio, del código, de GitHub y de las láminas se montaron en la
+  edición.
+- **PPT:** [.pdf](../entrega/S15_EquipoA_Presentacion.pdf) y [.pptx](../entrega/S15_EquipoA_Presentacion.pptx).
+
+## Semana 14: video de 3 minutos y verificación de entregables (Spec W14 G.7)
+
+### Video (entregable 8)
 
 - **Carpeta en Google Drive:** https://drive.google.com/drive/folders/1lRqhANUvznp3mICN_ExrVjgyMNTeDrbO
 - **Con voz (2:51):** https://drive.google.com/file/d/1mDSwScJwRRTBg-mJsQdU9VqDvcRd-VOr/view
@@ -22,7 +38,7 @@ Se grabó el sitio publicado en GitHub Pages con un navegador automatizado (Play
 direcciones de arriba se agregó al editar, con la URL real de cada momento, y se pone amarilla cuando la URL cambia. La
 narración es una voz sintética (`es-PE-CamilaNeural`); está declarado en [`docs/ia/DECLARACION_USO_IA.md`](../ia/DECLARACION_USO_IA.md).
 
-## Verificación de los nueve entregables (4-dic-2026)
+### Verificación de los nueve entregables (4-dic-2026)
 
 | N.° | Entregable | Formato | Estado | Dónde está |
 |---|---|---|---|---|
