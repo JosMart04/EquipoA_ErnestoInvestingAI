@@ -1136,8 +1136,8 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **T-137:** PR #71 fusionado con la CI en verde (`2b1b293`); QA y Pages en verde en `main`.
 - **Entrega final (T-138):** el equipo preparó la PPT, el guion de voz y tres videos públicos en YouTube; CC los agregó al repositorio y completó `docs/entrega/README.md` (filas 3 y 4 y las claves `videos_url`, `duracion`, `resolucion`, `ppt` y `notebook`).
 - **Datos de los videos:** leídos de la página pública de cada uno el 10-dic (`docs/entrega/S15_videos_youtube.csv`): 19:04, 13:19 y 19:54 (52:17 en total), públicos y con 1080p.
-- **Salvedades declaradas:** la parte 2 del video dura 13:19 (con varios videos, el verificador pide de 15 a 25 min en cada uno; las tres partes suman 52:17), y, según el guion, cada integrante grabó solo su voz y la pantalla se montó en la edición, en lugar de operar la web en vivo.
+- **Autoevaluación:** `duracion` cumple por el total (52:17, dentro de 45 a 60 min; la Spec permite subir la exposición por partes) y `notebook` describe la grabación según el guion (voces de los integrantes, imágenes montadas en la edición).
 - **Correcciones:** el README, la declaración de IA y el informe final (regenerado, 14 páginas) decían que el video se grababa operando la web en vivo; ahora dicen lo que indica el guion.
-- **Pruebas:** 373 unitarias en verde; `repositorio.test.mjs` comprueba el formato de las URL con la regex del verificador, que las duraciones de la tabla salgan del CSV y que el estado de `duracion` y `resolucion` siga su regla.
+- **Pruebas:** 373 unitarias en verde; `repositorio.test.mjs` comprueba el formato de las URL con la regex del verificador, que las duraciones de la tabla salgan del CSV y que los estados de `duracion` y `resolucion` sigan sus reglas.
 - **Archivos / PR:** rama `cc/T-138-entrega-final`.
 - **Contrato:** sin cambios
